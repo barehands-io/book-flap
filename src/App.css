@@ -1,10 +1,12 @@
 /* Top: language switch and page dots */
 .top {
-  width: min(100%,1000px);
+  position: fixed;
+  top: var(--mt);
+  left: var(--ml);
+  z-index: 6;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
 }
 
 .langs {
@@ -44,19 +46,22 @@
 }
 
 .stage {
-  width: min(100%,1000px,calc((100vh - 200px) / .95));
-  container-type: inline-size;
-  perspective: 1600px;
-  position: relative;
+  position: fixed;
+  inset: 0;
 }
 
 /* Buttons */
+/* Bottom left, beside the flap corner */
 .bar {
+  position: fixed;
+  left: var(--ml);
+  bottom: var(--mb);
+  width: calc(100vw - 2 * var(--w) - var(--ml) - var(--mr) - var(--m));
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
-  justify-content: center;
-  position: relative;
+  justify-content: flex-start;
+  align-items: center;
   z-index: 6;
 }
 
@@ -73,6 +78,13 @@
   box-shadow: 0 3px 8px rgba(0,0,0,.18);
 }
 
+.bar button svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+  fill: currentColor;
+}
+
 .bar button:disabled {
   opacity: .35;
   cursor: default;
@@ -81,4 +93,95 @@
 .bar button:focus-visible, .langs button:focus-visible {
   outline: 3px solid #1a5fd6;
   outline-offset: 2px;
+}
+
+/* Full-screen background */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  object-fit: cover;
+  object-position: 50% 100%;
+  z-index: -1;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Landscape only. Browsers can't lock rotation, so upright screens get this cover instead. */
+.rotate {
+  display: none;
+}
+
+@media (orientation: portrait) {
+  .rotate {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 24px;
+    background: var(--bg);
+    text-align: center;
+  }
+
+  .rotate svg {
+    width: min(40vw, 160px);
+    height: auto;
+  }
+
+  .rotate .device {
+    fill: var(--flap);
+    stroke: var(--ink);
+    stroke-width: 4;
+    transform-origin: 60px 60px;
+    animation: turn 2.4s ease-in-out infinite;
+  }
+
+  .rotate .arrow {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .rotate p {
+    margin: 0;
+    font-size: clamp(20px, 6vw, 30px);
+    font-weight: 700;
+  }
+}
+
+@keyframes turn {
+  0%, 25% { transform: rotate(0); }
+  55%, 100% { transform: rotate(-90deg); }
+}
+
+/* Short screens (phones held sideways): one row of buttons and smaller words.
+   "Again" is dropped here; tapping the flap closes it too. */
+@media (max-height: 450px) {
+  .bar {
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+
+  .bar button {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 14px;
+    font-size: 15px;
+  }
+
+  .bar #again {
+    display: none;
+  }
+
+  .words {
+    --u: calc(var(--w) * .8);
+    top: calc(var(--mt) + 48px);
+  }
 }

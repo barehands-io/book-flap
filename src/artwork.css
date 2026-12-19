@@ -16,15 +16,13 @@
   transform: translate(var(--rx,0),var(--ry,0)) scale(1);
 }
 
+/* Animals wait behind the flap (a little clue peeks out), then step up when it opens */
 .animal.front {
-  opacity: 0;
-  transform: translateY(25%) scale(.6);
-  transition: transform .8s cubic-bezier(.3,1.6,.5,1) .35s,opacity .3s .35s;
+  transform: translateY(4%) scale(.94);
+  transition: transform .8s cubic-bezier(.3,1.6,.5,1) .35s;
 }
 
 .open .animal.front {
-  z-index: 3;
-  opacity: 1;
   transform: none;
 }
 
@@ -52,6 +50,30 @@
   50% {
     transform: translate(var(--rx,0),calc(var(--ry,0%) - 3%)) rotate(3deg);
   }
+}
+
+/* The peeking clue remains visible until the flap moves, then the whole animal appears. */
+.animal.hidden-until-open {
+  opacity: 0;
+  transition: opacity .2s, transform .8s cubic-bezier(.3,1.6,.5,1) .25s;
+}
+
+.open .animal.hidden-until-open {
+  opacity: 1;
+  transition-delay: .18s, .25s;
+}
+
+.ground, .scenery {
+  z-index: 0;
+}
+
+.clue {
+  z-index: 2;
+  transition: opacity .12s;
+}
+
+.open .clue {
+  opacity: 0;
 }
 
 /* Placeholder art for pages not drawn yet */
@@ -86,47 +108,4 @@
 
 .animal.placeholder span {
   font-size: 6cqw;
-}
-
-/* Yellow "surprise" marks */
-.pop {
-  position: absolute;
-  left: 85%;
-  top: 40%;
-  z-index: 3;
-  width: 6cqw;
-  opacity: 0;
-  transform: scale(.4);
-  transition: .3s 1s;
-}
-
-.open .pop {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.pop i {
-  position: absolute;
-  display: block;
-  width: 1.2cqw;
-  height: 3.4cqw;
-  background: #ffe23b;
-  border-radius: 1cqw;
-  bottom: 0;
-  transform-origin: 50% 100%;
-}
-
-.pop i:nth-child(1) {
-  left: 0;
-  transform: rotate(-30deg);
-}
-
-.pop i:nth-child(2) {
-  left: 2.4cqw;
-  height: 4cqw;
-}
-
-.pop i:nth-child(3) {
-  left: 4.8cqw;
-  transform: rotate(30deg);
 }

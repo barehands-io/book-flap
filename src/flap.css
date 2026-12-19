@@ -1,15 +1,8 @@
-/* The lift-the-flap */
-.under {
-  height: 38cqw;
-}
-
+/* The lift-the-flap. The flap IS the hiding spot (bush, tree, basket...), placed where the
+   spot sits in the scene. Hinged on its left edge, it swings open to the left like a door. */
 .flap {
   position: absolute;
-  left: 51%;
-  width: 40%;
-  top: calc(56.55cqw - 37cqw);
-  height: 37cqw;
-  transform-origin: 50% 100%;
+  transform-origin: 0% 50%;
   transform-style: preserve-3d;
   transition: transform 1s cubic-bezier(.45,.05,.3,1);
   z-index: 5;
@@ -19,10 +12,11 @@
   background: none;
   font: inherit;
   color: inherit;
+  container-type: size;
 }
 
 .open .flap {
-  transform: rotateX(-180deg);
+  transform: rotateY(-180deg);
 }
 
 .face {
@@ -30,69 +24,97 @@
   inset: 0;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 6cqw 3cqw 3cqw;
 }
 
-.face svg {
+/* Front: the hiding spot's own picture, so closed it is just part of the scene */
+.front img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 .4cqw .5cqw rgba(75,65,39,.12));
+}
+
+/* A little rounded tab on the free (right) edge for small fingers to grab */
+.tab {
+  position: absolute;
+  right: -6cqw;
+  top: 50%;
+  width: 12cqw;
+  height: 22cqh;
+  min-height: 14cqw;
+  transform: translateY(-50%);
+  border-radius: 0 999px 999px 0;
+  background: var(--back, #fff6d8);
+  box-shadow: 0 .4cqw .8cqw rgba(0,0,0,.2), inset 0 0 0 .6cqw rgba(255,255,255,.7);
   z-index: -1;
-  filter: drop-shadow(0 .6cqw 1cqw rgba(0,0,0,.25));
 }
 
+/* Back: a plain colour in the same outline (mirrored, as the back of a cut-out is), with the answer */
 .back {
-  transform: rotateX(180deg);
-  padding: 3cqw 3cqw 6cqw;
+  transform: rotateY(180deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.front b {
-  font-size: 4.4cqw;
-  font-weight: 700;
+.back .shape {
+  position: absolute;
+  inset: 0;
+  background: var(--back);
+  -webkit-mask: var(--mask) center / 100% 100% no-repeat;
+  mask: var(--mask) center / 100% 100% no-repeat;
+  transform: scaleX(-1);
+  filter: drop-shadow(0 .4cqw .6cqw rgba(75,65,39,.14));
 }
 
-.front span {
-  font-size: 2.6cqw;
-  margin-top: 1cqw;
+.back .lines {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 10cqw;
+  color: var(--ink);
+  line-height: 1.15;
 }
 
 .back span {
-  font-size: 2.6cqw;
-}
-
-.back svg {
-  transform: scaleY(-1);
+  font-size: min(6.2cqw, 10cqh);
+  white-space: nowrap;
 }
 
 .back b {
-  font-size: 4.2cqw;
+  font-size: min(12cqw, 17cqh);
   font-weight: 700;
-  margin: .6cqw 0;
+  margin: .3em 0;
 }
 
 .back em {
-  font-size: 3.4cqw;
+  font-size: min(9.5cqw, 13cqh);
 }
 
+.last:lang(ig) .back em {
+  font-size: min(7.5cqw, 11cqh);
+}
+
+/* A gentle wiggle on the hinge invites a tap */
 .hint {
   animation: nudge 2.4s ease-in-out infinite;
 }
 
 @keyframes nudge {
   0%, 80%, 100% {
-    transform: rotateX(0);
+    transform: rotateY(0);
   }
   88% {
-    transform: rotateX(-14deg);
+    transform: rotateY(-7deg);
   }
   94% {
-    transform: rotateX(-4deg);
+    transform: rotateY(-2deg);
   }
 }
 
@@ -104,7 +126,29 @@
   outline: none;
 }
 
-.flap:focus-visible .front svg {
+.flap:focus-visible .front img {
   filter: drop-shadow(0 0 .8cqw #1a5fd6);
 }
 
+/* Keep the basket's answer on its solid woven body, below the handle. */
+.scene-basket .back .lines {
+  transform: translateY(12cqh);
+}
+
+/* A door handle supplies the affordance on the coop; the other flaps use a small paper tab. */
+.scene-pen .tab {
+  display: none;
+}
+
+.scene-pen .back span {
+  white-space: normal;
+}
+
+/* The answer sits within the dense lower part of the grass silhouette. */
+.scene-grass .back .lines {
+  transform: translateY(15cqh);
+}
+
+.scene-grass .back span {
+  font-size: 5.5cqw;
+}

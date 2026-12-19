@@ -1,3 +1,5 @@
+export type AudioStep = string | { say: string };
+
 export interface StoryPage {
   id: 'bush' | 'tree' | 'grass' | 'basket' | 'pen';
   closed: string[];
@@ -7,7 +9,7 @@ export interface StoryPage {
   ask: string;
   reply: string;
   /** Recorded clips played in order. 'sound' / 'sound2' play the page's animal sound from scenes.ts. */
-  audio?: { closed?: string[]; open?: string[]; dialogue?: string[]; ending?: string[] };
+  audio?: { closed?: AudioStep[]; open?: AudioStep[]; dialogue?: AudioStep[]; ending?: AudioStep[] };
 }
 
 export interface Story {
@@ -25,5 +27,6 @@ export type Piece = {
   width: number;
   tint?: string;
   front?: boolean;
+  hideUntilOpen?: boolean;
   reveal?: { x: number; y: number };
 } & ({ src: string; alt: string } | { emoji: string; label: string });
