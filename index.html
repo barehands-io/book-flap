@@ -6,25 +6,9 @@
   <title>Where Is the Hen?</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,700;1,7..72,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header class="top">
-    <div class="langs" id="langs" role="group" aria-label="Language"></div>
-    <div class="dots" id="dots" aria-hidden="true"></div>
-  </header>
-
-  <!-- Every page is built here by src/main.ts from src/story-*.ts and src/scenes.ts -->
-  <main class="stage" id="stage" aria-live="polite"></main>
-
-
-  <nav class="bar">
-    <button id="back" aria-label="Back">◀</button>
-    <button id="read">Read to me</button>
-    <button id="again" hidden>Again</button>
-    <button id="next" aria-label="Next">▶</button>
-  </nav>
-
-  <script type="module" src="./src/main.ts"></script>
+  <div id="root"></div>
+  <script type="module" src="./src/main.tsx"></script>
 </body>
 </html>

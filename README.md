@@ -17,21 +17,26 @@ and `npm run preview` to serve the production build locally.
 
 ## Folders
 
-- `index.html` – the book (every page is built from the files below)
+- `index.html` and `src/main.tsx` – Vite entry and React mount
 - `src/story-en.ts` – **all the English words**, one entry per page. Edit text here.
 - `src/story-ijaw.ts` – the Ijaw words, same shape. Empty lines fall back to English (shown with a dotted underline).
 - `src/scenes.ts` – which pictures each page uses and where they sit. Pages without art show placeholders.
-- `src/main.ts` – builds the pages: page turns, lift-the-flap, read-aloud, language switch
+- `src/App.tsx` – navigation, language switch and read-aloud
+- `src/BookPage.tsx` – artwork, flap and reveal animations
+- `src/story.ts` – page text and English fallback
 - `src/types.ts` – shared story, page and artwork types
-- `css/style.css` – layout and animation
+- `src/global.css` – shared colors, base layout and reduced motion
+- `src/App.css` – language switch, page dots, stage and controls
+- `src/BookPage.css` – page layout, dialogue and page turns
+- `src/artwork.css` – animals, hiding spots, placeholders and reveal effects
+- `src/flap.css` – flap faces, hint and opening animation
 - `script.md` – the story, page by page
-- `assets/svg/` – game vectors: background, goat, hut, pig, duck, tall-grass
+- `assets/svg/` – background, hiding spots and animals for all five pages
 - `assets/pages/` – full page drawings (Page 3, the duck, two options)
 - [Background pieces](assets/svg/background/) – transparent SVGs for the sun, clouds, trees, flowers, foliage and grass. The original scene is unchanged.
 - `assets/reference/` – original pig pages (English and Ijaw), goat page drawings, sprite preview, duck and grass cut-outs
 
 ## Next steps
 
-- Draw the bush, tree, basket, cat, pen, hen and chicks art, then point `src/scenes.ts` at the new SVGs
 - Fill in the Ijaw text in `src/story-ijaw.ts` and record Ijaw audio (browsers have no Ijaw voice)
 - Move to Phaser later for the iPad app

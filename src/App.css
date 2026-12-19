@@ -1,0 +1,84 @@
+/* Top: language switch and page dots */
+.top {
+  width: min(100%,1000px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.langs {
+  display: flex;
+  gap: 6px;
+}
+
+.langs button {
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 2px solid var(--flap-edge);
+  background: #fff;
+  color: var(--ink);
+  font: 600 15px Literata,Georgia,serif;
+  cursor: pointer;
+}
+
+.langs button[aria-pressed=true] {
+  background: var(--flap);
+}
+
+.dots {
+  display: flex;
+  gap: 8px;
+}
+
+.dots i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #e6e0cf;
+}
+
+.dots i.on {
+  background: var(--accent);
+}
+
+.stage {
+  width: min(100%,1000px,calc((100vh - 200px) / .95));
+  container-type: inline-size;
+  perspective: 1600px;
+  position: relative;
+}
+
+/* Buttons */
+.bar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  position: relative;
+  z-index: 6;
+}
+
+.bar button {
+  min-height: 52px;
+  min-width: 52px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--flap);
+  color: var(--ink);
+  font: 600 17px Literata,Georgia,serif;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(0,0,0,.18);
+}
+
+.bar button:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+.bar button:focus-visible, .langs button:focus-visible {
+  outline: 3px solid #1a5fd6;
+  outline-offset: 2px;
+}

@@ -30,7 +30,7 @@ const ijaw: Story = {
       sound: 'Oink! Oink!',
       ask: '',
       reply: '',
-      audio: { closed: '', open: '' },
+      audio: { closed: [], open: ['sound'] }, // add recorded Ijaw clips here
     },
     { id: 'tree', closed: [], open: [], sound: '', ask: '', reply: '' },
     { id: 'grass', closed: [], open: [], sound: '', ask: '', reply: '' },

@@ -7,9 +7,12 @@
 // ask     – the child's question to the animal
 // reply   – the animal's answer
 // (On the last page, `ask` and `reply` hold the chicks lines, then "The End." is added.)
-// audio   – optional recorded voice files for later (closed / open), e.g. 'assets/audio/en/p1-open.mp3'
+// audio   – recorded narration (ElevenLabs, "Cozy Storyteller" voice), played in order.
+//           'sound' / 'sound2' play the animal sound set for that page in scenes.ts.
 
 import type { Story } from './types';
+
+const clip = (name: string) => new URL(`../assets/audio/en/${name}.mp3`, import.meta.url).href;
 
 const english: Story = {
   lang: 'en',
@@ -34,6 +37,7 @@ const english: Story = {
       sound: 'Oink! Oink!',
       ask: '“Pig, have you seen the hen?”',
       reply: '“Not me! Look behind the tree!”',
+      audio: { closed: [clip('p1-bush-closed')], open: [clip('p1-bush-open'), 'sound', clip('p1-bush-talk')] },
     },
     {
       id: 'tree',
@@ -42,6 +46,7 @@ const english: Story = {
       sound: 'Maa! Maa!',
       ask: '“Goat, have you seen the hen?”',
       reply: '“Not me! Look in the tall grass!”',
+      audio: { closed: [clip('p2-tree-closed')], open: [clip('p2-tree-open'), 'sound', clip('p2-tree-talk')] },
     },
     {
       id: 'grass',
@@ -50,6 +55,7 @@ const english: Story = {
       sound: 'Quack! Quack!',
       ask: '“Duck, have you seen the hen?”',
       reply: '“Not me! Look behind the basket!”',
+      audio: { closed: [clip('p3-grass-closed')], open: [clip('p3-grass-open'), 'sound', clip('p3-grass-talk')] },
     },
     {
       id: 'basket',
@@ -58,6 +64,7 @@ const english: Story = {
       sound: 'Meow! Meow!',
       ask: '“Cat, have you seen the hen?”',
       reply: '“Shh! Listen… what’s that sound?”',
+      audio: { closed: [clip('p4-basket-closed')], open: [clip('p4-basket-open'), 'sound', clip('p4-basket-talk')] },
     },
     {
       id: 'pen',
@@ -66,6 +73,10 @@ const english: Story = {
       sound: 'Cluck! Cluck!',
       ask: 'And look… her little chicks!',
       reply: 'Cheep! Cheep! Cheep!',
+      audio: {
+        closed: [clip('p5-pen-closed')],
+        open: [clip('p5-pen-open'), 'sound', clip('p5-pen-chicks'), 'sound2', clip('the-end')],
+      },
     },
   ],
 };

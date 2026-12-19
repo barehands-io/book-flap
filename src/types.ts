@@ -5,7 +5,8 @@ export interface StoryPage {
   sound: string;
   ask: string;
   reply: string;
-  audio?: { closed?: string; open?: string };
+  /** Recorded clips played in order. 'sound' / 'sound2' play the page's animal sound from scenes.ts. */
+  audio?: { closed?: string[]; open?: string[] };
 }
 
 export interface Story {

@@ -1,0 +1,171 @@
+/* The lift-the-flap */
+.under {
+  height: 38cqw;
+}
+
+.flap {
+  position: absolute;
+  left: 51%;
+  width: 40%;
+  top: calc(56.55cqw - 37cqw);
+  height: 37cqw;
+  transform-origin: 50% 100%;
+  transform-style: preserve-3d;
+  transition: transform 1s cubic-bezier(.45,.05,.3,1);
+  z-index: 5;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+}
+
+.open .flap {
+  transform: rotateX(-180deg);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6cqw 3cqw 3cqw;
+}
+
+.face svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  filter: drop-shadow(0 .6cqw 1cqw rgba(0,0,0,.25));
+}
+
+.back {
+  transform: rotateX(180deg);
+  padding: 3cqw 3cqw 6cqw;
+}
+
+.front b {
+  font-size: 4.4cqw;
+  font-weight: 700;
+}
+
+.front span {
+  font-size: 2.6cqw;
+  margin-top: 1cqw;
+}
+
+.back span {
+  font-size: 2.6cqw;
+}
+
+.back svg {
+  transform: scaleY(-1);
+}
+
+.back b {
+  font-size: 4.2cqw;
+  font-weight: 700;
+  margin: .6cqw 0;
+}
+
+.back em {
+  font-size: 3.4cqw;
+}
+
+.hint {
+  animation: nudge 2.4s ease-in-out infinite;
+}
+
+@keyframes nudge {
+  0%, 80%, 100% {
+    transform: rotateX(0);
+  }
+  88% {
+    transform: rotateX(-14deg);
+  }
+  94% {
+    transform: rotateX(-4deg);
+  }
+}
+
+.open .hint {
+  animation: none;
+}
+
+.flap:focus-visible {
+  outline: none;
+}
+
+.flap:focus-visible .front svg {
+  filter: drop-shadow(0 0 .8cqw #1a5fd6);
+}
+
+/* The die-cut window. Same box as the closed flap, so the flap covers it exactly. */
+.window-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.window {
+  --win-left: 51;
+  --win-width: 40;
+  --win-top: 34.57; /* 19.55cqw of a 56.55cqw-tall page */
+  --win-height: 65.43;
+  position: absolute;
+  left: calc(var(--win-left) * 1%);
+  width: calc(var(--win-width) * 1%);
+  top: calc(var(--win-top) * 1%);
+  height: calc(var(--win-height) * 1%);
+  z-index: 2;
+}
+
+/* The window's scalloped hole. */
+.window-clip {
+  position: absolute;
+  inset: 0;
+  clip-path: url(#flap-window);
+  background: linear-gradient(rgba(40,70,20,.12), rgba(40,70,20,0) 35%);
+}
+
+/* A page-sized layer inside the hole, so scene positions stay in page percentages. */
+.window-scene {
+  position: absolute;
+  left: calc(var(--win-left) / var(--win-width) * -100%);
+  width: calc(100 / var(--win-width) * 100%);
+  top: calc(var(--win-top) / var(--win-height) * -100%);
+  height: calc(100 / var(--win-height) * 100%);
+}
+
+.window-rim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.window-rim path {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.window-rim .rim-shadow {
+  stroke: rgba(40,40,20,.28);
+  stroke-width: 5;
+  transform: translate(0, 1.5px);
+}
+
+.window-rim .rim-cut {
+  stroke: rgba(255,253,240,.95);
+  stroke-width: 2;
+}

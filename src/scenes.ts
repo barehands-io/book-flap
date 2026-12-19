@@ -9,31 +9,37 @@
 import type { Piece, StoryPage } from './types';
 
 const svg = (name: string) => new URL(`../assets/svg/${name}.svg`, import.meta.url).href;
+// Animal sound effects (ElevenLabs), shared by every language.
+const sfx = (name: string) => new URL(`../assets/audio/sfx/${name}.mp3`, import.meta.url).href;
 
 export default {
   background: svg('background'),
   pages: {
     bush: {
-      // Placeholder: the tall grass stands in for the bush until bush art is drawn.
-      spot: { src: svg('tall-grass'), alt: 'A green bush', left: 52, bottom: 2, width: 38, tint: 'hue-rotate(18deg) saturate(.9) brightness(.92)' },
+      sound: sfx('oink'),
+      spot: { src: svg('bush'), alt: 'A leafy bush with coral flowers', left: 52, bottom: 2, width: 38 },
       animal: { src: svg('pig'), alt: 'A smiling pink pig', left: 59, bottom: 4, width: 26, front: true },
     },
     tree: {
-      // The goat art shows the hut, while the script says tree. Swap to a tree when it is drawn.
-      spot: { src: svg('hut'), alt: 'A round hut with a straw roof', left: 52, bottom: 4, width: 36 },
+      sound: sfx('maa'),
+      spot: { src: svg('tree'), alt: 'A broad green shade tree', left: 50, bottom: 3, width: 37 },
       animal: { src: svg('goat'), alt: 'A smiling baby goat', left: 58, bottom: 6, width: 27, reveal: { x: 58, y: 0 } },
     },
     grass: {
+      sound: sfx('quack'),
       spot: { src: svg('tall-grass'), alt: 'A clump of tall grass', left: 52, bottom: 2, width: 38 },
       animal: { src: svg('duck'), alt: 'A smiling white duck', left: 60, bottom: 4, width: 24, front: true },
     },
     basket: {
-      spot: { emoji: '🧺', label: 'basket (art to come)', left: 56, bottom: 6, width: 26 },
-      animal: { emoji: '🐱', label: 'cat (art to come)', left: 61, bottom: 30, width: 16, front: true },
+      sound: sfx('meow'),
+      spot: { src: svg('basket'), alt: 'A woven basket with a curved handle', left: 52, bottom: 4, width: 28 },
+      animal: { src: svg('cat'), alt: 'A smiling ginger kitten', left: 56, bottom: 5, width: 23, reveal: { x: 84, y: 0 } },
     },
     pen: {
-      spot: { emoji: '🪵', label: 'pen (art to come)', left: 55, bottom: 6, width: 28 },
-      animal: { emoji: '🐔🐥🐥', label: 'hen and chicks (art to come)', left: 58, bottom: 36, width: 22, front: true },
+      sound: sfx('cluck'), sound2: sfx('cheep'),
+      spot: { src: svg('pen'), alt: 'A wooden chicken pen', left: 53, bottom: 4, width: 36 },
+      animal: { src: svg('rooster'), alt: 'A smiling rooster with a bright red comb perched on the pen', left: 60, bottom: 26, width: 24, front: true },
+      chicks: { src: svg('chicks'), alt: 'Three fluffy yellow chicks', left: 61, bottom: 2, width: 21, front: true },
     },
-  } satisfies Record<StoryPage['id'], { spot: Piece; animal: Piece }>,
+  } satisfies Record<StoryPage['id'], { spot: Piece; animal: Piece; chicks?: Piece; sound?: string; sound2?: string }>,
 };

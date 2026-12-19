@@ -1,0 +1,132 @@
+/* Hiding spot (in front) and animal (behind it) */
+.spot {
+  position: absolute;
+  z-index: 2;
+  transform-origin: 50% 100%;
+}
+
+.animal {
+  position: absolute;
+  z-index: 1;
+  transform: translate(0,0) scale(.9);
+  transition: transform .9s cubic-bezier(.3,1.6,.5,1) .35s;
+}
+
+.open .animal {
+  transform: translate(var(--rx,0),var(--ry,0)) scale(1);
+}
+
+.animal.front {
+  opacity: 0;
+  transform: translateY(25%) scale(.6);
+  transition: transform .8s cubic-bezier(.3,1.6,.5,1) .35s,opacity .3s .35s;
+}
+
+.open .animal.front {
+  z-index: 3;
+  opacity: 1;
+  transform: none;
+}
+
+.open .animal.front.bob {
+  animation: bob-up 1.6s ease-in-out infinite;
+}
+
+@keyframes bob-up {
+  0%, 100% {
+    transform: rotate(0);
+  }
+  50% {
+    transform: translateY(-3%) rotate(3deg);
+  }
+}
+
+.open .animal.bob:not(.front) {
+  animation: bob 1.6s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%, 100% {
+    transform: translate(var(--rx,0),var(--ry,0)) rotate(0);
+  }
+  50% {
+    transform: translate(var(--rx,0),calc(var(--ry,0%) - 3%)) rotate(3deg);
+  }
+}
+
+/* Placeholder art for pages not drawn yet */
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1/.75;
+  border-radius: 3cqw;
+  border: .4cqw dashed rgba(43,38,34,.35);
+  background: rgba(255,255,255,.55);
+  text-align: center;
+  padding: 1cqw;
+}
+
+.placeholder span {
+  font-size: 9cqw;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.placeholder small {
+  font-size: 1.6cqw;
+  opacity: .7;
+}
+
+.animal.placeholder {
+  aspect-ratio: auto;
+  background: rgba(255,255,255,.85);
+}
+
+.animal.placeholder span {
+  font-size: 6cqw;
+}
+
+/* Yellow "surprise" marks */
+.pop {
+  position: absolute;
+  left: 85%;
+  top: 40%;
+  z-index: 3;
+  width: 6cqw;
+  opacity: 0;
+  transform: scale(.4);
+  transition: .3s 1s;
+}
+
+.open .pop {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.pop i {
+  position: absolute;
+  display: block;
+  width: 1.2cqw;
+  height: 3.4cqw;
+  background: #ffe23b;
+  border-radius: 1cqw;
+  bottom: 0;
+  transform-origin: 50% 100%;
+}
+
+.pop i:nth-child(1) {
+  left: 0;
+  transform: rotate(-30deg);
+}
+
+.pop i:nth-child(2) {
+  left: 2.4cqw;
+  height: 4cqw;
+}
+
+.pop i:nth-child(3) {
+  left: 4.8cqw;
+  transform: rotate(30deg);
+}

@@ -20,8 +20,6 @@ A lift-the-flap picture book for children aged 5 and under.
 "Goat, have you seen the hen?"
 "Not me! Look in the tall grass!"
 
-> Note: the current goat drawing shows the goat at the hut, not the tree. Match the art or the text.
-
 ## Page 3 — The Tall Grass
 
 **Flap closed:** Where is the hen? Is she in the tall grass?

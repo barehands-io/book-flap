@@ -1,0 +1,114 @@
+/* The book page */
+.book {
+  position: relative;
+}
+
+.page {
+  position: relative;
+  aspect-ratio: 2048/1158;
+  border-radius: 3cqw;
+  overflow: hidden;
+  box-shadow: 0 1cqw 2.4cqw rgba(0,0,0,.18);
+  background: #cfe9f5;
+}
+
+.page img {
+  position: absolute;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.bg {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ask {
+  position: absolute;
+  left: 2%;
+  top: 24%;
+  width: 50%;
+  text-align: center;
+  margin: 0;
+  font-weight: 500;
+  font-size: 4.2cqw;
+  line-height: 1.25;
+  text-shadow: 0 0 1cqw rgba(255,250,230,.8);
+}
+
+.ask small {
+  display: block;
+  font-size: 3.1cqw;
+  margin-top: .6cqw;
+}
+
+.talk .end {
+  margin-top: 1.4cqw;
+  font-size: 3.6cqw;
+  font-weight: 700;
+  animation-delay: 1.2s;
+}
+
+/* Lines not translated yet show in English, marked with a dotted underline */
+.missing {
+  text-decoration: underline dotted rgba(43,38,34,.45);
+  text-underline-offset: .3em;
+}
+
+/* The child and animal talking, shown on the left page after the flap opens */
+.talk {
+  position: absolute;
+  left: 4%;
+  top: 55%;
+  width: 46%;
+  margin: 0;
+  text-align: center;
+  font-size: 2.7cqw;
+  line-height: 1.3;
+  z-index: 3;
+  text-shadow: 0 0 1cqw rgba(255,250,230,.9);
+}
+
+.talk span {
+  display: block;
+  animation: fade .5s ease both;
+}
+
+.talk span + span {
+  animation-delay: .6s;
+  font-weight: 700;
+  margin-top: .6cqw;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* Page turns */
+.turn-next .book {
+  animation: in-right .45s ease both;
+}
+
+.turn-back .book {
+  animation: in-left .45s ease both;
+}
+
+@keyframes in-right {
+  from {
+    opacity: 0;
+    transform: translateX(6%) rotateY(-8deg);
+  }
+}
+
+@keyframes in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-6%) rotateY(8deg);
+  }
+}
