@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 360">
+  <title>Ginger kitten with white socks and a curled tail</title>
+  <g fill="none" stroke-linecap="round">
+    <path stroke="#df6528" stroke-width="44" d="M195 296C324 342 330 200 282 207Q260 210 269 233"/>
+    <path stroke="#ffad42" stroke-width="34" d="M198 291C318 333 323 200 282 207Q260 210 269 233"/>
+    <path stroke="#e56a28" stroke-width="36" stroke-dasharray="1 44" d="M253 297L254 296M292 268L293 267"/>
+    <path stroke="#fff1d1" stroke-width="39" d="M286 207Q260 208 269 233"/>
+  </g>
+  <path fill="#f88d32" d="M100 163Q96 202 68 251C33 323 92 337 154 329C232 346 285 315 245 243Q213 207 208 163Z"/>
+  <path fill="#e36527" d="M71 246Q119 249 106 262Q92 265 63 264ZM234 230Q191 254 218 253L247 246ZM255 265Q206 275 237 281L258 283Z"/>
+  <path fill="#fff1d1" d="M103 178C92 227 108 307 156 321C201 292 222 220 204 181Z"/>
+  <path fill="#ffae45" d="M86 213Q88 263 104 320L144 324Q147 277 127 232M219 210Q227 252 207 322L166 325Q163 267 184 234"/>
+  <path fill="#e3792c" d="M96 281Q120 291 142 281L144 297Q121 303 99 294ZM170 281Q188 289 218 279L214 293Q192 302 168 295Z"/>
+  <g fill="#fff2d8">
+    <path d="M99 304Q124 293 145 306Q166 350 118 345Q68 343 99 304M166 305Q190 295 212 304Q238 343 193 345Q149 349 166 305"/>
+  </g>
+  <path fill="none" stroke="#f1c291" stroke-width="4" stroke-linecap="round" d="M105 342L106 333M122 344L123 334M185 344L184 334M203 342L201 332"/>
+  <path fill="#ed802c" d="M45 103C33 68 34 6 48 7Q65 4 112 45L195 46Q241 2 258 9Q272 19 263 102Z"/>
+  <path fill="#ff9b87" d="M56 89Q44 30 54 26Q63 25 94 57ZM217 56Q242 26 253 26Q259 33 249 88Z"/>
+  <path fill="#ffae45" d="M28 128C26 74 81 34 148 36C224 32 279 78 278 131L291 144L273 148L281 160C256 196 211 214 154 213C92 214 43 193 23 160L33 151L15 144Z"/>
+  <path fill="#e76b27" d="M103 42Q115 83 128 75Q133 70 122 38ZM140 36Q151 105 164 36ZM181 37Q165 88 186 71L201 42ZM29 111Q87 124 29 129ZM273 105Q227 121 278 123Z"/>
+  <path fill="#fff1d5" d="M60 169Q68 141 110 140C137 139 136 102 153 102C173 102 169 139 198 140Q235 141 247 168Q234 209 154 213Q80 212 60 169"/>
+  <g fill="#ff8d73">
+    <ellipse cx="72" cy="140" rx="15" ry="10"/><ellipse cx="233" cy="140" rx="15" ry="10"/>
+  </g>
+  <path stroke="#442428" stroke-width="8" fill="none" stroke-linecap="round" d="M78 121C81 97 110 96 115 118M190 118C195 96 225 97 228 121"/>
+  <path fill="#682d30" d="M130 160Q154 156 177 160C176 199 134 202 130 160"/>
+  <path fill="#ff7875" d="M138 181Q154 166 170 181Q155 199 138 181"/>
+  <path fill="#fff1d5" stroke="#713a30" stroke-width="5" stroke-linecap="round" d="M118 154Q136 174 153 149Q171 174 189 154"/>
+  <path fill="#ad4941" d="M140 139C139 132 167 132 166 139Q153 161 140 139"/>
+  <path stroke="#854330" stroke-width="4" fill="none" stroke-linecap="round" d="M68 157L9 150M71 168L16 182M237 157L296 149M235 169L291 183"/>
+</svg>

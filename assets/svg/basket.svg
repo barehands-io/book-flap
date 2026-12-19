@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 324">
+  <title>Handwoven basket with a curved handle and a red diamond band</title>
+  <defs>
+    <linearGradient id="straw">
+      <stop stop-color="#b45921"/><stop offset=".23" stop-color="#f7ab41"/>
+      <stop offset=".58" stop-color="#ffca65"/><stop offset="1" stop-color="#bb5b20"/>
+    </linearGradient>
+    <pattern id="weave" width="48" height="28" patternUnits="userSpaceOnUse">
+      <path fill="#914019" opacity=".35" d="M0 0H48V4H0ZM0 14H48V18H0ZM19 0H24V14H19ZM43 14H48V28H43Z"/>
+      <path fill="#fff2a0" opacity=".5" d="M0 5H16L14 8H0ZM25 5H44L42 8H25ZM2 19H38L35 22H2Z"/>
+    </pattern>
+    <pattern id="diamonds" width="60" height="40" patternUnits="userSpaceOnUse">
+      <path fill="#b74322" d="M0 20L30 0L60 20L30 40Z"/>
+      <path fill="#ffe890" d="M19 20L30 12L41 20L30 28Z"/>
+    </pattern>
+    <path id="bowl" d="M19 149Q30 277 91 301Q176 326 277 303Q341 280 361 149Z"/>
+  </defs>
+  <path fill="none" stroke="#9a451e" stroke-width="32" d="M45 153C47 -22 330 -22 335 153"/>
+  <path fill="none" stroke="#ec9637" stroke-width="24" d="M45 153C47 -28 330 -28 335 153"/>
+  <path fill="none" stroke="#ffcd67" stroke-width="21" stroke-dasharray="12 9" d="M45 153C47 -33 330 -33 335 153"/>
+  <use href="#bowl" fill="url(#straw)"/>
+  <use href="#bowl" fill="url(#weave)"/>
+  <path fill="#91451c" d="M24 173Q185 215 355 171L351 193Q196 229 29 194Z"/>
+  <path fill="#ffde78" d="M35 215H345Q339 240 328 255H52Z"/>
+  <path fill="url(#diamonds)" d="M35 215H345Q339 240 328 255H52Z" transform="translate(0 -15)" />
+  <path fill="none" stroke="#b45b21" stroke-width="7" d="M32 199H348M45 241H334M85 296Q191 319 295 295"/>
+  <ellipse cx="190" cy="149" rx="183" ry="44" fill="#bb5b24"/>
+  <ellipse cx="190" cy="144" rx="182" ry="40" fill="#ffcf63"/>
+  <ellipse cx="190" cy="144" rx="160" ry="26" fill="#7a351c"/>
+  <path fill="#98461d" d="M47 156Q184 121 333 156Q198 184 47 156"/>
+  <path fill="none" stroke="#ffed99" stroke-linecap="round" stroke-width="5" stroke-dasharray="11 10" d="M22 148C43 187 335 187 358 148"/>
+  <path fill="#c16123" d="M30 117L62 114L65 154Q48 169 31 154ZM318 114L349 117L348 154Q330 169 315 154Z"/>
+  <path fill="none" stroke="#ffd166" stroke-width="7" d="M31 126L61 121M32 138L62 133M33 150L63 145M318 121L348 126M317 133L347 138M316 145L346 150"/>
+</svg>

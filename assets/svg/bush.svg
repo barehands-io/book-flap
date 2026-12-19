@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 298">
+  <title>Round leafy bush dotted with little coral flowers</title>
+  <defs>
+    <g id="sprig">
+      <path fill="#c8dc36" d="M0 0Q-41 -1 -42 -34Q-11 -34 0 0M3 0Q1 -37 35 -43Q37 -11 3 0"/>
+      <path fill="#91bb29" d="M0 0Q-26 -1 -36 -28ZM3 0Q31 -12 32 -36Z"/>
+    </g>
+    <g id="bloom">
+      <path fill="#ff7150" d="M0 -10C12 -34 28 -8 12 -4C36 2 17 23 7 11C11 34 -16 28 -9 10C-31 25 -32 -4 -14 -4C-33 -21 -3 -32 0 -10"/>
+      <circle r="8" fill="#ffdf55"/>
+    </g>
+  </defs>
+  <path fill="#427d32" d="M29 249Q-27 190 35 154Q3 74 98 83Q119 23 169 49C187 -13 292 -6 303 65Q394 37 384 136C450 124 445 210 411 224Q443 276 340 279Q113 312 29 249"/>
+  <path fill="#78a928" d="M29 230Q-27 173 51 151Q15 66 107 94Q114 40 176 54C206 -12 282 4 301 76Q391 43 375 150Q451 151 413 217Q380 178 326 223Q267 164 207 211Q153 157 101 206Q61 181 29 230"/>
+  <path fill="#a4c826" d="M40 125Q36 73 107 94Q116 43 174 55Q230 -25 287 48Q231 26 213 80Q151 61 148 117Q115 101 98 136Q65 108 40 125M260 137Q261 78 305 82Q372 51 375 139Q337 119 326 150Q288 116 260 137"/>
+  <path fill="#59932f" d="M33 250Q37 186 103 204Q127 147 191 179Q242 113 290 191Q345 151 379 216Q424 211 414 255Q348 299 281 271Q218 308 138 273Q79 291 33 250"/>
+  <use href="#sprig" transform="translate(85 173) rotate(-24) scale(.75)"/>
+  <use href="#sprig" transform="translate(207 120) rotate(15)"/>
+  <use href="#sprig" transform="translate(332 183) rotate(-10) scale(.7)"/>
+  <use href="#sprig" transform="translate(147 248) rotate(-20) scale(.84)"/>
+  <use href="#sprig" transform="translate(292 261) rotate(30) scale(.8)"/>
+  <use href="#bloom" transform="translate(138 135) rotate(-15)"/>
+  <use href="#bloom" transform="translate(273 100) scale(.74)"/>
+  <use href="#bloom" transform="translate(57 219) scale(.72)"/>
+  <use href="#bloom" transform="translate(364 233) rotate(22)"/>
+  <use href="#bloom" transform="translate(222 215) scale(.65)"/>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 160">
+  <title>Three fluffy yellow chicks</title>
+  <defs>
+    <g id="chick">
+      <path fill="none" stroke="#d86b20" stroke-width="6" stroke-linecap="round" d="M47 110L47 134L35 137M47 134L54 139M82 110L82 135L70 138M82 135L89 139"/>
+      <path fill="#ffb323" d="M23 66Q5 121 63 124Q118 128 124 70L111 75L115 61Q99 77 77 66Z"/>
+      <path fill="#ffdf42" d="M32 34Q16 0 47 19Q52 0 65 24C115 29 118 83 83 94Q79 115 54 117C18 122 8 97 15 81Q-5 55 32 34"/>
+      <path fill="#fff3a0" d="M28 50Q18 36 49 34Q33 40 28 50M23 89Q43 103 62 94Q48 117 28 105Z"/>
+      <path fill="#ffda3a" d="M67 92Q79 66 112 81Q108 93 101 93Q101 101 90 103Q71 108 67 92"/>
+      <path fill="#ef8a21" d="M71 98Q93 107 109 86Q100 112 81 107Z"/>
+      <path fill="#ff8626" d="M29 65L5 74L30 85Q43 75 29 65"/>
+      <path fill="#ffab67" d="M8 74L29 65L35 73Z"/>
+      <ellipse cx="57" cy="78" rx="11" ry="7" fill="#ff9675"/>
+      <path fill="none" stroke="#45241f" stroke-width="5" stroke-linecap="round" d="M37 64Q46 48 56 62"/>
+    </g>
+  </defs>
+  <use href="#chick" transform="translate(130 17) scale(-.94 .94)"/>
+  <use href="#chick" transform="translate(135 0) scale(1.08)"/>
+  <use href="#chick" transform="translate(291 22) scale(.92)"/>
+</svg>
