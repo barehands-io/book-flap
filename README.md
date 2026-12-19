@@ -19,6 +19,7 @@ and `npm run preview` to serve the production build locally.
 
 - `index.html` and `src/main.tsx` – Vite entry and React mount
 - `src/story-en.ts` – **all the English words**, one entry per page. Edit text here.
+  Set `showDialogue: false` on a page to skip the question, reply and their `audio.dialogue` clips. The reveal, animal sound and ending still play. Other languages inherit this setting unless they override it.
 - `src/story-ijaw.ts` – the Ijaw words, same shape. Empty lines fall back to English (shown with a dotted underline).
 - `src/scenes.ts` – which pictures each page uses and where they sit. Pages without art show placeholders.
 - `src/App.tsx` – navigation, language switch and read-aloud

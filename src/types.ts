@@ -3,10 +3,11 @@ export interface StoryPage {
   closed: string[];
   open: string[];
   sound: string;
+  showDialogue?: boolean;
   ask: string;
   reply: string;
   /** Recorded clips played in order. 'sound' / 'sound2' play the page's animal sound from scenes.ts. */
-  audio?: { closed?: string[]; open?: string[] };
+  audio?: { closed?: string[]; open?: string[]; dialogue?: string[]; ending?: string[] };
 }
 
 export interface Story {

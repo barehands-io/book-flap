@@ -23,11 +23,8 @@ function Artwork({ piece, className }: { piece: Piece; className: string }) {
   );
 }
 
-// One scalloped outline, used for both the die-cut window in the page and the flap that covers it,
-// like the board book: the flap is the window's cut-out, folded down at its flat hinge edge.
-// SHAPE is in a 400 x 370 box; SHAPE_BOX is the same outline scaled to 0–1 for clip-path.
+// The flap's scalloped cloud outline (400 x 370 box), with a flat hinge edge along the bottom.
 const SHAPE = 'M18 370 A46.48 46.48 0 0 1 6 296 A49.13 49.13 0 0 1 20 218 A46.61 46.61 0 0 1 56 152 A44.79 44.79 0 0 1 104 98 A41.44 41.44 0 0 1 156 56 A54.56 54.56 0 0 1 244 56 A41.44 41.44 0 0 1 296 98 A44.79 44.79 0 0 1 344 152 A46.61 46.61 0 0 1 380 218 A49.13 49.13 0 0 1 394 296 A46.48 46.48 0 0 1 382 370 Z';
-const SHAPE_BOX = 'M0.045 1 A0.1162 0.1256 0 0 1 0.015 0.8 A0.1228 0.1328 0 0 1 0.05 0.5892 A0.1165 0.126 0 0 1 0.14 0.4108 A0.112 0.1211 0 0 1 0.26 0.2649 A0.1036 0.112 0 0 1 0.39 0.1514 A0.1364 0.1475 0 0 1 0.61 0.1514 A0.1036 0.112 0 0 1 0.74 0.2649 A0.112 0.1211 0 0 1 0.86 0.4108 A0.1165 0.126 0 0 1 0.95 0.5892 A0.1228 0.1328 0 0 1 0.985 0.8 A0.1162 0.1256 0 0 1 0.955 1 Z';
 
 function Cloud() {
   return (
@@ -78,23 +75,9 @@ export default function BookPage({ text, lift, tap, ending, isOpen, onToggle }: 
         <p {...mark(text.closed, 'ask')}>
           {first}{rest.map((line, i) => <small key={i}>{line}</small>)}
         </p>
-        {/* The die-cut window: the hiding place and the animal show through this scalloped hole. */}
-        <svg className="window-defs" aria-hidden="true" focusable="false">
-          <clipPath id="flap-window" clipPathUnits="objectBoundingBox"><path d={SHAPE_BOX} /></clipPath>
-        </svg>
-        <div className="window">
-          <div className="window-clip">
-            <div className="window-scene">
-              <Artwork piece={scene.animal} className={bob ? 'animal bob' : 'animal'} />
-              <Artwork piece={scene.spot} className="spot" />
-              {'chicks' in scene && <Artwork piece={scene.chicks} className={bob ? 'animal bob' : 'animal'} />}
-            </div>
-          </div>
-          <svg className="window-rim" viewBox="0 0 400 370" preserveAspectRatio="none" aria-hidden="true">
-            <path className="rim-shadow" d={SHAPE} />
-            <path className="rim-cut" d={SHAPE} />
-          </svg>
-        </div>
+        <Artwork piece={scene.animal} className={bob ? 'animal bob' : 'animal'} />
+        <Artwork piece={scene.spot} className="spot" />
+        {'chicks' in scene && <Artwork piece={scene.chicks} className={bob ? 'animal bob' : 'animal'} />}
         <p className="talk" aria-live="polite">
           {isOpen && talk && <>
             {text.ask.value && <span {...mark(text.ask)}>{text.ask.value}</span>}
