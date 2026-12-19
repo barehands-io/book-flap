@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Where is the hen?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,700;1,7..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="stage" id="stage">
+    <div class="page">
+      <img class="bg" src="assets/svg/background.svg" alt="">
+      <p class="ask">Where is the hen?<small>The hen must be behind the hut!</small></p>
+      <img class="goat" id="goat" src="assets/svg/goat.svg" alt="A smiling baby goat">
+      <img class="hut" src="assets/svg/hut.svg" alt="A round hut with a straw roof">
+      <div class="pop" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+    <div class="under"></div>
+    <button class="flap hint" id="flap" aria-label="Lift the flap">
+      <div class="face front">
+        <svg viewBox="0 0 400 370" preserveAspectRatio="none" aria-hidden="true"><path id="cloud" d="M20 370 V250 a42 42 0 0 1 0-80 a43 43 0 0 1 45-70 a53 53 0 0 1 85-60 a52 52 0 0 1 100 0 a53 53 0 0 1 85 60 a43 43 0 0 1 45 70 a42 42 0 0 1 0 80 V370 Z" fill="var(--flap)" stroke="var(--flap-edge)" stroke-width="4"/></svg>
+        <b>Lift the flap!</b>
+        <span>Tap to look</span>
+      </div>
+      <div class="face back">
+        <svg viewBox="0 0 400 370" preserveAspectRatio="none" aria-hidden="true"><use href="#cloud"/></svg>
+        <span>Oh no! That’s not the hen.</span>
+        <b>It’s a goat!</b>
+        <em>Maa! Maa!</em>
+      </div>
+    </button>
+  </div>
+  <div class="bar">
+    <button id="read">Read to me</button>
+    <button id="again" hidden>Again</button>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

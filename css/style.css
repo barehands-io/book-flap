@@ -1,0 +1,50 @@
+:root{color-scheme:light dark;--bg:light-dark(#77736f,#3c3a38);--ink:#2b2622;--flap:#fbeea6;--flap-edge:#ecd77a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);font:17px/1.4 Literata,Georgia,serif;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+
+/* The book page */
+.stage{width:min(100%,1000px,calc((100vh - 120px) / .95 * 1));container-type:inline-size;perspective:1600px;position:relative}
+.page{position:relative;aspect-ratio:2048/1158;border-radius:3cqw;overflow:hidden;box-shadow:0 1.2cqw 3cqw rgba(0,0,0,.35);background:#cfe9f5}
+.page img{position:absolute;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.bg{inset:0;width:100%;height:100%}
+.ask{position:absolute;left:2%;top:24%;width:50%;text-align:center;margin:0;font-weight:500;font-size:4.2cqw;line-height:1.25;text-shadow:0 0 1cqw rgba(255,250,230,.8)}
+.ask small{display:block;font-size:3.1cqw;margin-top:.6cqw}
+
+/* Characters */
+.hut{left:52%;width:36%;bottom:4%;z-index:2;transform-origin:50% 100%}
+.goat{left:58%;width:27%;bottom:6%;z-index:1;transform:translateX(0) scale(.9);transition:transform .9s cubic-bezier(.3,1.6,.5,1) .35s}
+.open .goat{transform:translateX(58%) scale(1)}
+.open .goat.bob{animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateX(58%) rotate(0)}50%{transform:translateX(58%) translateY(-3%) rotate(3deg)}}
+
+/* Yellow "surprise" marks */
+.pop{position:absolute;left:85%;top:47%;z-index:3;width:6cqw;opacity:0;transform:scale(.4);transition:.3s 1s}
+.open .pop{opacity:1;transform:scale(1)}
+.pop i{position:absolute;display:block;width:1.2cqw;height:3.4cqw;background:#ffe23b;border-radius:1cqw;bottom:0;transform-origin:50% 100%}
+.pop i:nth-child(1){left:0;transform:rotate(-30deg)}.pop i:nth-child(2){left:2.4cqw;height:4cqw}.pop i:nth-child(3){left:4.8cqw;transform:rotate(30deg)}
+
+/* The lift-the-flap */
+.under{height:38cqw}
+.flap{position:absolute;left:51%;width:40%;top:calc(56.55cqw - 37cqw);height:37cqw;transform-origin:50% 100%;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.45,.05,.3,1);z-index:5;cursor:pointer;border:0;padding:0;background:none;font:inherit;color:inherit}
+.open .flap{transform:rotateX(-180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6cqw 3cqw 3cqw}
+.face svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;filter:drop-shadow(0 .6cqw 1cqw rgba(0,0,0,.3))}
+.back{transform:rotateX(180deg);padding:3cqw 3cqw 6cqw}
+.front b{font-size:4.4cqw;font-weight:700}
+.front span{font-size:2.6cqw;margin-top:1cqw}
+.back span{font-size:2.6cqw}
+.back svg{transform:scaleY(-1)}
+.back b{font-size:4.6cqw;font-weight:700;margin:.6cqw 0}
+.back em{font-size:3.8cqw}
+.hint{animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{0%,80%,100%{transform:rotateX(0)}88%{transform:rotateX(-14deg)}94%{transform:rotateX(-4deg)}}
+.open .hint{animation:none}
+.flap:focus-visible{outline:none}.flap:focus-visible .front svg{filter:drop-shadow(0 0 0 #000) drop-shadow(0 0 .8cqw #1a5fd6)}
+
+/* Buttons */
+.bar{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap;justify-content:center}
+.bar button{min-height:48px;padding:0 22px;border-radius:999px;border:0;background:#fbeea6;color:#2b2622;font:600 17px Literata,Georgia,serif;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.bar button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
