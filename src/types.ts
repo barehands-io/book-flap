@@ -1,0 +1,27 @@
+export interface StoryPage {
+  id: 'bush' | 'tree' | 'grass' | 'basket' | 'pen';
+  closed: string[];
+  open: string[];
+  sound: string;
+  ask: string;
+  reply: string;
+  audio?: { closed?: string; open?: string };
+}
+
+export interface Story {
+  lang: string;
+  name: string;
+  speechLang: string | null;
+  title: string;
+  ui: Record<'lift' | 'tap' | 'read' | 'again' | 'next' | 'back' | 'restart' | 'theEnd', string>;
+  pages: StoryPage[];
+}
+
+export type Piece = {
+  left: number;
+  bottom: number;
+  width: number;
+  tint?: string;
+  front?: boolean;
+  reveal?: { x: number; y: number };
+} & ({ src: string; alt: string } | { emoji: string; label: string });
