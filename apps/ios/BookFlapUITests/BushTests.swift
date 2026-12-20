@@ -2,15 +2,56 @@ import XCTest
 
 final class BushTests: XCTestCase {
     @MainActor
+    private func launchReader(largeText: Bool = false) -> XCUIApplication {
+        let app = XCUIApplication()
+        if largeText {
+            app.launchArguments = ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"]
+        }
+        app.launch()
+        XCUIDevice.shared.orientation = .landscapeLeft
+        XCTAssertTrue(app.buttons["English"].waitForExistence(timeout: 5))
+        app.buttons["English"].tap()
+        return app
+    }
+
+    @MainActor
+    func testWholeBook() {
+        let device = XCUIDevice.shared
+        let original = device.orientation
+        defer { device.orientation = original }
+        let app = launchReader()
+        let next = app.buttons["Next"]
+        let back = app.buttons["Back"]
+        let flap = app.buttons["flap"]
+        XCTAssertFalse(back.isEnabled)
+        next.tap()
+        back.tap()
+        XCTAssertTrue(app.staticTexts["Is she in the bush?"].exists)
+        for (index, answer) in ["It's a goat!", "It's a duck!", "It's a cat!", "We found the hen!"].enumerated() {
+            next.tap()
+            XCTAssertEqual(flap.value as? String, "Collapsed")
+            XCTAssertFalse(app.staticTexts[answer].exists)
+            if index == 3 { next.tap() } else { flap.tap() }
+            XCTAssertTrue(app.staticTexts[answer].waitForExistence(timeout: 3))
+            capture("page-\(index + 2)")
+        }
+        XCTAssertTrue(app.staticTexts["The End."].exists)
+        app.buttons["Igbo"].tap()
+        XCTAssertFalse(app.staticTexts["The End."].exists)
+        flap.tap()
+        XCTAssertTrue(app.staticTexts["Ọgwụgwụ."].waitForExistence(timeout: 3))
+        capture("page-5-ig")
+        app.buttons["Gụọ ya ọzọ"].tap()
+        XCTAssertTrue(app.staticTexts["Ọ nọ n’ime ọhịa ahụ?"].exists)
+        app.buttons["English"].tap()
+    }
+
+    @MainActor
     func testReadingSheetAndBackground() {
         let device = XCUIDevice.shared
         let original = device.orientation
         defer { device.orientation = original }
-        device.orientation = .landscapeLeft
-        let app = XCUIApplication()
-        app.launchArguments = ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"]
-        app.launch()
-        app.buttons["English"].tap()
+        let app = launchReader(largeText: true)
         let flap = app.buttons["flap"]
         XCTAssertEqual(flap.value as? String, "Collapsed")
         let sheet = app.buttons["Read text"]
@@ -47,10 +88,7 @@ final class BushTests: XCTestCase {
         let device = XCUIDevice.shared
         let original = device.orientation
         defer { device.orientation = original }
-        device.orientation = .landscapeLeft
-        let app = XCUIApplication()
-        app.launch()
-        app.buttons["English"].tap()
+        let app = launchReader()
         let read = app.buttons["Read to me"]
         let stop = app.buttons["Stop reading"]
         read.tap()
@@ -63,6 +101,7 @@ final class BushTests: XCTestCase {
         XCTAssertFalse(stop.exists)
         app.terminate()
         app.launch()
+        device.orientation = .landscapeLeft
         XCTAssertTrue(app.buttons["Gụọ m akụkọ a"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.staticTexts["Ọ bụ ezi!"].exists)
         capture("ig-closed")
@@ -78,12 +117,9 @@ final class BushTests: XCTestCase {
         let device = XCUIDevice.shared
         let original = device.orientation
         defer { device.orientation = original }
-        device.orientation = .landscapeLeft
-        let app = XCUIApplication()
-        app.launch()
+        let app = launchReader()
         let flap = app.buttons["flap"]
         XCTAssertTrue(flap.waitForExistence(timeout: 5))
-        app.buttons["English"].tap()
         let answer = app.staticTexts["It's a pig!"]
         XCTAssertFalse(answer.exists)
         capture("closed")

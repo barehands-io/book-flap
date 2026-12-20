@@ -29,6 +29,14 @@ struct BookContent {
         let page: BookLocale.Page
         let closedAudio: [AudioSource]
         let openAudio: [AudioSource]
+
+        var ending: [String] {
+            var lines = page.showDialogue ? [page.ask, page.reply].filter { !$0.isEmpty } : []
+            if page.audio.ending?.isEmpty == false, let end = locale.ui["theEnd"] {
+                lines.append(end)
+            }
+            return lines
+        }
     }
 
     enum AudioSource: Equatable {

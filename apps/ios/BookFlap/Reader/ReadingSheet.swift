@@ -21,7 +21,7 @@ struct ReadingSheet: View {
                     lines(page.closed)
                     if open {
                         Divider()
-                        lines(page.open + [page.sound])
+                        lines(page.open + [page.sound] + edition.ending)
                     }
                 }
                 .font(.custom(BookTheme.fontName(bold: false), size: 26, relativeTo: .title2))

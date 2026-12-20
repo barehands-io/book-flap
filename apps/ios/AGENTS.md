@@ -8,4 +8,6 @@ Before changing this native app, read [the SwiftUI bush-page plan](../../book/do
 - Keep implementation under this folder and generated resource staging/review evidence under `output/ios/`.
 - Update the plan when an implementation decision changes. Report the completed gate, validation results, screenshots and remaining limitations at handoff.
 
-Gates 1 through 4 are complete. Gate 5 simulator checks passed; physical-device review is pending. See [setup, evidence and remaining checks](README.md) before continuing.
+The bush milestone has expanded to all five pages. Preserve manifest order,
+localized panel variants and navigation behavior in [the reader guide](README.md).
+Physical-device review is pending.

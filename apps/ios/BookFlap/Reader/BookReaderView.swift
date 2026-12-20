@@ -43,7 +43,7 @@ struct BookReaderView: View {
             guard phase == .open, voiceOver, scenePhase == .active, !showingText,
                   !model.audio.isReading else { return }
             let page = model.edition.page
-            let reveal = (page.open + [page.sound]).joined(separator: " ")
+            let reveal = (page.open + [page.sound] + model.edition.ending).joined(separator: " ")
             AccessibilityNotification.Announcement(locale.spokenText(reveal)).post()
         }
         .task(id: model.generation) { [token = model.generation] in
@@ -73,9 +73,7 @@ struct BookReaderView: View {
     private var header: some View {
         HStack {
             Text(locale.spokenText(locale.title)).font(.headline)
-            if let index = book.manifest.scenes.firstIndex(where: { $0.id == book.scene.id }) {
-                Text("\(index + 1) / \(book.manifest.scenes.count)").font(.caption)
-            }
+            Text("\(book.index + 1) / \(book.pages.count)").font(.caption)
             Spacer()
             ForEach(book.manifest.locales, id: \.id) { item in
                 Button {
@@ -101,11 +99,12 @@ struct BookReaderView: View {
 
     private var controls: some View {
         HStack(spacing: 12) {
-            Button {} label: {
+            Button { model.go(to: book.index - 1) } label: {
                 Image(systemName: "chevron.left").frame(width: 44, height: 44)
             }
             .accessibilityLabel(locale.ui["back"] ?? "Back")
-            .disabled(true)
+            .keyboardShortcut(.leftArrow, modifiers: [])
+            .disabled(book.index == 0)
             ForEach(book.manifest.scenes, id: \.id) { entry in
                 Circle().fill(BookTheme.accent.opacity(entry.id == book.scene.id ? 1 : 0.25))
                     .frame(width: 8, height: 8)
@@ -140,11 +139,14 @@ struct BookReaderView: View {
                 .disabled(model.phase.moving)
             }
             Spacer()
-            Button {} label: {
-                Image(systemName: "chevron.right").frame(width: 44, height: 44)
+            let restart = book.isLast && model.phase.revealsAnswer
+            Button { model.next(reduceMotion: reduceMotion) } label: {
+                Image(systemName: restart ? "arrow.clockwise" : "chevron.right")
+                    .frame(width: 44, height: 44)
             }
-            .accessibilityLabel(locale.ui["next"] ?? "Next")
-            .disabled(true)
+            .accessibilityLabel(restart ? (locale.ui["restart"] ?? "Read it again") : (locale.ui["next"] ?? "Next"))
+            .keyboardShortcut(.rightArrow, modifiers: [])
+            .disabled(book.isLast && model.phase.moving)
         }
         .frame(height: 44)
     }
@@ -153,7 +155,8 @@ struct BookReaderView: View {
         TimelineView(.animation(paused: !model.phase.moving)) { _ in
             let time = model.started.duration(to: .now).components
             let elapsed = Double(time.seconds) + Double(time.attoseconds) / 1e18
-            let frame = FlapFrame(phase: model.phase, elapsed: elapsed, duration: model.duration)
+            let frame = FlapFrame(phase: model.phase, elapsed: elapsed, duration: model.duration,
+                                  door: book.scene.flap.motion.kind == "swing-left")
             PaintedSceneView(book: book, edition: model.edition, frame: frame, compact: compact)
         }
         .overlay {
@@ -161,12 +164,15 @@ struct BookReaderView: View {
                 let layout = book.scene.layout
                 let open = model.phase.revealsAnswer
                 let rect = SceneLayout.rect(open ? layout.openHotspot : layout.closedHotspot, in: proxy.size)
+                let door = book.scene.flap.motion.kind == "swing-left"
                 if model.phase == .closed {
-                    Image(systemName: "arrow.down")
+                    Image(systemName: door ? "arrow.left" : "arrow.down")
                         .font(.system(size: proxy.size.width * 0.016, weight: .semibold))
                         .foregroundStyle(BookTheme.ink)
-                        .position(x: rect.minX + rect.width * 0.53,
-                                  y: rect.minY + rect.height * 0.01 + proxy.size.width * 0.019)
+                        .padding(4)
+                        .background(door ? BookTheme.background : .clear, in: Circle())
+                        .position(x: rect.minX + rect.width * (door ? 0.82 : 0.53),
+                                  y: rect.minY + rect.height * (door ? 0.59 : 0.01) + proxy.size.width * 0.019)
                         .accessibilityHidden(true)
                 }
                 Button {

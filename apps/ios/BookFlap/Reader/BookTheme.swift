@@ -1,6 +1,7 @@
 import SwiftUI
 
 enum BookTheme {
+    static let moonlight = Color(red: 1, green: 241/255, blue: 189/255)
     static let background = Color(red: 250/255, green: 245/255, blue: 233/255)
     static let ink = Color(red: 78/255, green: 75/255, blue: 50/255)
     static let accent = Color(red: 82/255, green: 101/255, blue: 62/255)

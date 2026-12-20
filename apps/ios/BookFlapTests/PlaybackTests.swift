@@ -31,6 +31,30 @@ extension XCTestCase {
 
 final class PlaybackTests: XCTestCase {
     @MainActor
+    func testPageChangeCancelsFoldAndAudioAndKeepsLanguage() throws {
+        let output = TestPlayback()
+        let reader = try makeReader(BookContentLoader.bundled(), output: output)
+        reader.select("ig")
+        reader.toggle(reduceMotion: false)
+        let token = reader.generation
+        reader.next(reduceMotion: false)
+        reader.finish(token)
+        output.completions[0](true)
+        XCTAssertEqual(output.clips.count, 1)
+        XCTAssertEqual(reader.phase, .closed)
+        XCTAssertEqual(reader.edition.locale.lang, "ig")
+        XCTAssertEqual(reader.edition.page.id, "tree")
+        reader.go(to: 4)
+        reader.next(reduceMotion: true)
+        XCTAssertEqual(reader.phase, .open)
+        XCTAssertEqual(reader.edition.ending.last, "Ọgwụgwụ.")
+        reader.next(reduceMotion: true)
+        XCTAssertEqual(reader.book.index, 0)
+        XCTAssertEqual(reader.phase, .closed)
+        XCTAssertFalse(reader.audio.isReading)
+    }
+
+    @MainActor
     func testInterruptionDoesNotResumeOrAdvanceQueue() throws {
         let output = TestPlayback()
         let reader = try makeReader(BookContentLoader.bundled(), output: output)

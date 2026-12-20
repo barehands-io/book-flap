@@ -1,5 +1,11 @@
 # BookFlap for iPhone and iPad
 
+The native reader now covers all five scenes in manifest order. Back and
+Next (or the arrow keys) stop narration and start each new page closed.
+On the last page Next opens the coop; the restart arrow then returns to
+the beginning. Switching language keeps the current page and closes it.
+The final scene uses the shared hen or rooster artwork for that language.
+
 The app targets iOS/iPadOS 17+. From the repository root, prepare resources
 before the first build and whenever the shared book changes:
 
@@ -17,23 +23,28 @@ then run `xcodegen generate --spec apps/ios/project.yml` (XcodeGen 2.44.1).
 
 ## Clean verification
 
-Tested with Xcode 26.2 on iPhone 17 Pro and iPad Pro 11-inch (M5) simulators, OS 26.2:
+Tested with Xcode 26.2 on iPhone 17 and iPad Pro 11-inch (M5) simulators, OS 26.2:
 
 ```sh
 xcodebuild clean test -project apps/ios/BookFlap.xcodeproj -scheme BookFlap \
-  -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=26.2' \
+  -destination 'platform=iOS Simulator,name=iPhone 17,OS=26.2' \
   -destination 'platform=iOS Simulator,name=iPad Pro 11-inch (M5),OS=26.2' \
   -derivedDataPath output/ios/DerivedData -parallel-testing-enabled NO
 diff -qr output/book-bundle output/ios/DerivedData/Build/Products/Debug-iphonesimulator/BookFlap.app/BookContent
 ```
 
-Twelve unit tests and three UI tests passed on each device: packaged crops and English audio decoding, Igbo fallback
+Fourteen unit tests and four UI tests passed on each device: all five scenes,
+Back, Next, restart, localized endings, English audio decoding, Igbo fallback
 and shared effect, missing artwork, invalid crop/hotspot rejection,
 coordinate mapping, static scene rendering with bundled Literata, interrupted
 transitions, fold timing, reveal/reset, playback, cancellation, saved language,
 interruption notifications, sheet disclosure, accessibility audits and backgrounding.
 All 37 packaged files matched the export. XCTest results are under
 `output/ios/DerivedData/Logs/Test/`.
+
+The sections below document the original bush milestone. Screenshots are
+local review artifacts, not tracked files. `testWholeBook` also attaches
+the four additional reveals and the Igbo ending to the Xcode test report.
 
 ## Gate 2: static previews
 

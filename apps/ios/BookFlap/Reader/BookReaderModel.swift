@@ -10,7 +10,7 @@ final class BookReaderModel {
         var revealsAnswer: Bool { self == .opening || self == .open }
     }
 
-    let book: BookContent
+    private(set) var book: BookContent
     let audio: BookAudioPlayer
     private let preferences: UserDefaults
     private(set) var edition: BookContent.Edition
@@ -71,6 +71,24 @@ final class BookReaderModel {
         preferences.set(language, forKey: "bookLanguage")
         generation += 1
         phase = .closed
+        edition = next
+    }
+
+    func next(reduceMotion: Bool) {
+        if book.isLast && phase == .closed {
+            toggle(reduceMotion: reduceMotion)
+        } else {
+            go(to: book.isLast ? 0 : book.index + 1)
+        }
+    }
+
+    func go(to index: Int) {
+        guard book.pages.indices.contains(index), index != book.index,
+              let next = book.pages[index].editions[edition.locale.lang] else { return }
+        audio.stop()
+        generation += 1
+        phase = .closed
+        book.move(to: index)
         edition = next
     }
 

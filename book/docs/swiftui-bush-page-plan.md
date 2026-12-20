@@ -1,6 +1,6 @@
 # SwiftUI bush page: implementation plan
 
-Status: Gates 1 through 4 complete. Gate 5 simulator review passed; manual device checks remain. [Native setup, screenshots and verification](../../apps/ios/README.md).
+Status: The original bush milestone below is historical. The native reader now includes all five pages with Back, Next and restart. Manual device checks remain. [Native setup, screenshots and verification](../../apps/ios/README.md).
 
 Build the approved bush page as a native SwiftUI reader, with the same artwork, words, hiding clue and reveal as the web book. This is the reference implementation for later SwiftUI pages. Keep content portable so Kotlin can consume the same book bundle later.
 
