@@ -1,5 +1,7 @@
 node_modules/
 dist/
+/output/android/
+/output/android-screens/
 /output/ios/BookContent/
 /output/ios/DerivedData/
 /output/ios/review/

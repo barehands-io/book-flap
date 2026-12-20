@@ -8,6 +8,7 @@ A lift-the-flap picture book for children aged 5 and under. The content is share
 - [scripts/](scripts/) validates the source and exports the portable book.
 - [output/book-bundle/](output/book-bundle/) is generated. The web reader uses this bundle, and a Swift, Kotlin or TV reader can package the same folder. Start at `manifest.json`; resolve media IDs through `assets/catalog.json` relative to the bundle root.
 - [apps/web/](apps/web/) contains the React reader. Keep platform-specific rendering and controls in the reader, not in the shared book.
+- [apps/android/](apps/android/) contains the native Kotlin/Jetpack Compose bush-page reader. Run `sh apps/android/prepare-content.sh` before building it.
 - [SwiftUI bush-page plan](book/docs/swiftui-bush-page-plan.md) defines the first native milestone and the handoff contract for agents implementing it.
 
 ## Run it
@@ -33,6 +34,7 @@ The home page now uses the approved painted designs as an interactive five-page 
 - `book/assets/source/raster/` contains the approved painted PNG masters and generation prompts; `book/assets/runtime/raster/` contains descriptively named JPEG runtime assets.
 - The English ending uses the hen artwork; the existing Igbo rooster edition uses its matching rooster variant. The changed English coop question uses browser narration pending a replacement recording. Igbo speech requires recordings or an installed Igbo browser voice; otherwise available animal sounds still play.
 - The original closed/open design review remains at `/output/design/index.html` in development.
+- The Android reader consumes the same portable bundle. Its current milestone is the bush page in English and Igbo; see [apps/android/README.md](apps/android/README.md).
 
 ## Folders
 
