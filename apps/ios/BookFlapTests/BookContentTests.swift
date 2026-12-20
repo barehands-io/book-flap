@@ -6,10 +6,11 @@ final class BookContentTests: XCTestCase {
     func testAppBundleResolvesTheBushAndPlayableEnglishFiles() throws {
         let book = try BookContentLoader.bundled()
         XCTAssertEqual(book.scene.storyPageId, "bush")
-        XCTAssertEqual(book.closedPanel.width, 1076)
-        XCTAssertEqual(book.closedPanel.height, 532)
-        XCTAssertEqual(book.openPanel.width, 1076)
-        XCTAssertEqual(book.openPanel.height, 702)
+        let panels = try XCTUnwrap(book.editions["en"]?.panels)
+        XCTAssertEqual(panels.closed.width, 1076)
+        XCTAssertEqual(panels.closed.height, 532)
+        XCTAssertEqual(panels.open.width, 1076)
+        XCTAssertEqual(panels.open.height, 702)
         let english = try XCTUnwrap(book.editions["en"])
         XCTAssertEqual(english.page.closed.first, "Where is the hen?")
         let files = try (english.closedAudio + english.openAudio).map { step in
@@ -18,6 +19,18 @@ final class BookContentTests: XCTestCase {
             return url.lastPathComponent
         }
         XCTAssertEqual(files, ["narration-bush-question-en.mp3", "narration-bush-reveal-en.mp3", "sound-pig-oink.mp3"])
+    }
+
+    func testSceneOrderAndLocalizedCoop() throws {
+        let book = try BookContentLoader.bundled()
+        XCTAssertEqual(book.pages.map(\.scene.storyPageId), ["bush", "tree", "grass", "basket", "pen"])
+        for page in book.pages {
+            let en = try XCTUnwrap(page.editions["en"])
+            let ig = try XCTUnwrap(page.editions["ig"])
+            XCTAssertEqual(en.page.id, page.scene.storyPageId)
+            XCTAssertEqual(ig.page.id, page.scene.storyPageId)
+            XCTAssertEqual(en.panels.open === ig.panels.open, page.scene.storyPageId != "pen")
+        }
     }
 
     func testIgboUsesItsOwnFallbackAndSharedEffectWithoutDialogue() throws {

@@ -36,21 +36,41 @@ struct BookContentLoader {
     func load() throws -> BookContent {
         let manifest: BookManifest = try decode("manifest.json")
         guard manifest.schemaVersion == 1, !manifest.id.isEmpty,
-              let entry = manifest.scenes.first(where: { $0.storyPageId == "bush" }),
-              entry.id == "scene-bush-morning" else {
-            throw InvalidContent("Unsupported manifest or missing bush scene.")
+              !manifest.scenes.isEmpty,
+              Set(manifest.scenes.map(\.id)).count == manifest.scenes.count,
+              Set(manifest.scenes.compactMap(\.storyPageId)).count == manifest.scenes.count else {
+            throw InvalidContent("Unsupported manifest or invalid scene list.")
         }
-        let scene: BookScene = try decode(entry.file)
-        guard scene.schemaVersion == 1, scene.id == entry.id, scene.storyPageId == entry.storyPageId,
-              scene.rendering.activeMode == "painted-panels" else {
-            throw InvalidContent("Invalid painted scene: \(entry.file)")
-        }
-        try validateGeometry(scene)
         let catalog: AssetCatalog = try decode(manifest.assetCatalog)
         guard catalog.schemaVersion == 1, catalog.pathBase == "bundle-root",
               Set(catalog.assets.map(\.id)).count == catalog.assets.count else {
             throw InvalidContent("Invalid asset catalog.")
         }
+        var locales: [BookLocale] = []
+        for item in manifest.locales {
+            let locale: BookLocale = try decode(item.file)
+            guard locale.schemaVersion == 1, locale.lang == item.id,
+                  !locales.contains(where: { $0.lang == item.id }) else {
+                throw InvalidContent("Invalid locale: \(item.file)")
+            }
+            locales.append(locale)
+        }
+        guard locales.contains(where: { $0.lang == manifest.defaultLocale }) else {
+            throw InvalidContent("Missing default language.")
+        }
+        let pages = try manifest.scenes.map { try loadPage($0, catalog: catalog, locales: locales) }
+        return BookContent(manifest: manifest, pages: pages)
+    }
+
+    private func loadPage(_ entry: BookManifest.Entry, catalog: AssetCatalog,
+                          locales: [BookLocale]) throws -> BookContent.Page {
+        let scene: BookScene = try decode(entry.file)
+        guard scene.schemaVersion == 1, !scene.id.isEmpty, scene.id == entry.id,
+              !scene.storyPageId.isEmpty, scene.storyPageId == entry.storyPageId,
+              scene.rendering.activeMode == "painted-panels" else {
+            throw InvalidContent("Invalid painted scene: \(entry.file)")
+        }
+        try validateGeometry(scene)
         func assetURL(_ id: String, type: String) throws -> URL? {
             guard !id.isEmpty, let asset = catalog.assets.first(where: { $0.id == id }),
                   asset.type == type else { throw InvalidContent("Unknown \(type) asset: \(id)") }
@@ -60,19 +80,24 @@ struct BookContentLoader {
         }
 
         let rendering = scene.rendering
-        guard let file = try assetURL(rendering.panelAssetId, type: "scene-panels"),
-              let image = UIImage(contentsOfFile: file.path), image.imageOrientation == .up,
-              let sheet = image.cgImage, sheet.width == rendering.sourceCanvas.width,
-              sheet.height == rendering.sourceCanvas.height else {
-            throw InvalidContent("Missing or invalid artwork: \(rendering.panelAssetId)")
-        }
-        func crop(_ values: [Int]) throws -> CGImage {
+        func crop(_ values: [Int], from sheet: CGImage) throws -> CGImage {
             guard values.count == 4, values[0] >= 0, values[1] >= 0,
                   values[2] > 0, values[3] > 0,
                   values[0] <= sheet.width - values[2], values[1] <= sheet.height - values[3],
                   let panel = sheet.cropping(to: CGRect(x: values[0], y: values[1], width: values[2], height: values[3]))
             else { throw InvalidContent("Invalid panel crop in \(scene.id).") }
             return panel
+        }
+        var panels: [String: BookContent.Panels] = [:]
+        for id in Set(rendering.languagePanelVariants.values).union([rendering.panelAssetId]) {
+            guard let file = try assetURL(id, type: "scene-panels"),
+                  let image = UIImage(contentsOfFile: file.path), image.imageOrientation == .up,
+                  let sheet = image.cgImage, sheet.width == rendering.sourceCanvas.width,
+                  sheet.height == rendering.sourceCanvas.height else {
+                throw InvalidContent("Missing or invalid artwork: \(id)")
+            }
+            panels[id] = try BookContent.Panels(closed: crop(rendering.panels.closed, from: sheet),
+                                                open: crop(rendering.panels.open, from: sheet))
         }
 
         func resolve(_ step: BookLocale.Step) throws -> BookContent.AudioSource {
@@ -95,23 +120,21 @@ struct BookContentLoader {
         }
 
         var editions: [String: BookContent.Edition] = [:]
-        for item in manifest.locales {
-            let locale: BookLocale = try decode(item.file)
-            guard locale.schemaVersion == 1, locale.lang == item.id, editions[item.id] == nil,
+        for locale in locales {
+            let id = rendering.languagePanelVariants[locale.lang] ?? rendering.panelAssetId
+            guard let artwork = panels[id],
                   let page = locale.pages.first(where: { $0.id == scene.storyPageId }),
                   !page.closed.isEmpty, !page.open.isEmpty else {
-                throw InvalidContent("Invalid bush page in \(item.file).")
+                throw InvalidContent("Invalid \(scene.storyPageId) page in \(locale.lang).")
             }
             let dialogue = page.showDialogue ? (page.audio.dialogue ?? []) : []
             let reveal = page.audio.open + dialogue + (page.audio.ending ?? [])
-            editions[item.id] = try BookContent.Edition(
-                locale: locale, page: page, closedAudio: page.audio.closed.map(resolve),
+            editions[locale.lang] = try BookContent.Edition(
+                panels: artwork, locale: locale, page: page, closedAudio: page.audio.closed.map(resolve),
                 openAudio: reveal.map(resolve)
             )
         }
-        guard editions[manifest.defaultLocale] != nil else { throw InvalidContent("Missing default language.") }
-        return try BookContent(manifest: manifest, scene: scene, editions: editions,
-                               closedPanel: crop(rendering.panels.closed), openPanel: crop(rendering.panels.open))
+        return BookContent.Page(scene: scene, editions: editions)
     }
 
     private func validateGeometry(_ scene: BookScene) throws {
@@ -126,7 +149,9 @@ struct BookContentLoader {
               }),
               flap.prototypeClipPolygon.count >= 3,
               points.allSatisfy({ $0.count == 2 && $0.allSatisfy { (0...1).contains($0) } }),
-              flap.hinge.edge == "bottom", flap.motion.kind == "fold-down", flap.motion.durationMs > 0
+              (flap.hinge.edge == "bottom" && flap.motion.kind == "fold-down")
+                || (flap.hinge.edge == "left" && flap.motion.kind == "swing-left"),
+              flap.motion.durationMs > 0
         else { throw InvalidContent("Invalid flap geometry in \(scene.id).") }
     }
 }

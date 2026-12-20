@@ -2,12 +2,29 @@ import UIKit
 
 struct BookContent {
     let manifest: BookManifest
-    let scene: BookScene
-    let editions: [String: Edition]
-    let closedPanel: CGImage
-    let openPanel: CGImage
+    let pages: [Page]
+    private(set) var index = 0
+    var scene: BookScene { pages[index].scene }
+    var editions: [String: Edition] { pages[index].editions }
+    var isLast: Bool { index == pages.count - 1 }
+
+    mutating func move(to destination: Int) {
+        precondition(pages.indices.contains(destination))
+        index = destination
+    }
+
+    struct Page {
+        let scene: BookScene
+        let editions: [String: Edition]
+    }
+
+    struct Panels {
+        let closed: CGImage
+        let open: CGImage
+    }
 
     struct Edition {
+        let panels: Panels
         let locale: BookLocale
         let page: BookLocale.Page
         let closedAudio: [AudioSource]
@@ -62,6 +79,7 @@ struct BookScene: Decodable {
         }
         let activeMode: String
         let panelAssetId: String
+        let languagePanelVariants: [String: String]
         let sourceCanvas: Canvas
         let panels: Panels
     }
@@ -95,6 +113,7 @@ struct BookScene: Decodable {
     let schemaVersion: Int
     let id: String
     let storyPageId: String
+    let night: Bool
     let rendering: Rendering
     let layout: Layout
     let flap: Flap

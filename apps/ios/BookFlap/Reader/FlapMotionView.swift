@@ -32,15 +32,16 @@ struct FlapFrame {
 
 struct FlapMotionView: View {
     let book: BookContent
+    let panels: BookContent.Panels
     let frame: FlapFrame
     let size: CGSize
 
     var body: some View {
         let flap = book.scene.flap
         let hinge = flap.hinge.point
-        let closed = Image(decorative: book.closedPanel, scale: 1)
+        let closed = Image(decorative: panels.closed, scale: 1)
             .resizable().frame(width: size.width, height: size.height)
-        Image(decorative: book.openPanel, scale: 1)
+        Image(decorative: panels.open, scale: 1)
             .resizable().frame(width: size.width, height: size.height)
         closed.opacity(frame.closedOpacity)
         if frame.foldOpacity > 0 {

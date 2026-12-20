@@ -14,7 +14,7 @@ struct PaintedSceneView: View {
             let size = proxy.size
             let width = size.width
             let question = width * (igbo ? 0.031 : 0.0355)
-            FlapMotionView(book: book, frame: frame, size: size)
+            FlapMotionView(book: book, panels: edition.panels, frame: frame, size: size)
             VStack(spacing: question * 0.86 * 0.18) {
                 ForEach(page.closed.indices, id: \.self) { index in
                     line(page.closed[index], size: question * (index == 0 ? 1 : 0.86),

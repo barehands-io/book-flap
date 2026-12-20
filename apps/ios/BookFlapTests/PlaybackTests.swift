@@ -114,7 +114,7 @@ final class PlaybackTests: XCTestCase {
         await fulfillment(of: [finished], timeout: 12)
         let audio = BookAudioPlayer(output: device)
         let missing = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-        let edition = BookContent.Edition(locale: english.locale, page: english.page,
+        let edition = BookContent.Edition(panels: english.panels, locale: english.locale, page: english.page,
                                           closedAudio: [.file(missing)], openAudio: [])
         audio.read(edition, open: false)
         XCTAssertFalse(audio.isReading)
