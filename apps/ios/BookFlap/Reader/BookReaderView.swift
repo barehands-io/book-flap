@@ -16,27 +16,47 @@ struct BookReaderView: View {
 
     var body: some View {
         GeometryReader { proxy in
-            let layout = SceneLayout(size: proxy.size)
-            if layout.needsRotation {
-                ContentUnavailableView("Turn your device sideways", systemImage: "rotate.right")
-                    .onAppear { model.suspend() }
-            } else {
-                VStack(spacing: layout.compact ? 4 : 12) {
-                    header.dynamicTypeSize(...DynamicTypeSize.xLarge)
-                    scene(compact: layout.compact)
-                        .aspectRatio(layout.ratio, contentMode: .fit)
-                        .shadow(color: .brown.opacity(0.14), radius: 12, y: 6)
-                    footer(buttonSize: layout.compact ? 60 : 84)
-                        .dynamicTypeSize(...DynamicTypeSize.xLarge)
+            // Capture the real safe area before expanding the painted canvas.
+            // Ignoring it on this reader would zero the insets on notched phones.
+            let insets = proxy.safeAreaInsets
+            let size = CGSize(width: proxy.size.width + insets.leading + insets.trailing,
+                              height: proxy.size.height + insets.top + insets.bottom)
+            let layout = SceneLayout(size: size, safeAreaInsets: insets, storyPageId: book.scene.storyPageId)
+            Group {
+                if layout.needsRotation {
+                    ContentUnavailableView("Turn your device sideways", systemImage: "rotate.right")
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .onAppear { model.suspend() }
+                } else {
+                    ZStack(alignment: .topLeading) {
+                        PaintedBackdrop(book: book, panels: model.edition.panels, layout: layout)
+                        scene(compact: layout.compact)
+                            .frame(width: layout.contentFrame.width, height: layout.contentFrame.height)
+                            .position(x: layout.contentFrame.midX, y: layout.contentFrame.midY)
+                            .accessibilityElement(children: .contain)
+                            .accessibilityLabel("\(book.index + 1) / \(book.pages.count)")
+                            .accessibilityIdentifier("book-artwork")
+                        options
+                            .frame(width: layout.menuFrame.width, height: layout.menuFrame.height)
+                            .position(x: layout.menuFrame.midX, y: layout.menuFrame.midY)
+                            .dynamicTypeSize(...DynamicTypeSize.xLarge)
+                        controls(layout: layout)
+                            .frame(width: layout.controlsFrame.width, height: layout.controlsFrame.height)
+                            .position(x: layout.controlsFrame.midX, y: layout.controlsFrame.midY)
+                            .dynamicTypeSize(...DynamicTypeSize.xLarge)
+                    }
+                    .clipped()
                 }
-                .padding(layout.compact ? 6 : 18)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
+            .frame(width: size.width, height: size.height)
+            .offset(x: -insets.leading, y: -insets.top)
         }
         .background(BookTheme.background.ignoresSafeArea())
         .foregroundStyle(BookTheme.ink)
         .tint(BookTheme.accent)
         .preferredColorScheme(.light)
+        .statusBarHidden(true)
+        .persistentSystemOverlays(.hidden)
         .sheet(isPresented: $showingText) {
             ReadingSheet(edition: model.edition, open: model.phase == .open)
         }
@@ -71,87 +91,110 @@ struct BookReaderView: View {
         .onDisappear { model.suspend() }
     }
 
-    private var header: some View {
-        HStack {
-            Text(locale.spokenText(locale.title)).font(.headline)
-            Text("\(book.index + 1) / \(book.pages.count)").font(.caption)
-            Spacer()
-            ForEach(book.manifest.locales, id: \.id) { item in
-                Button {
-                    model.select(item.id)
-                } label: {
-                    Text(book.editions[item.id]?.locale.name ?? item.id)
-                        .frame(minWidth: 44, minHeight: 44)
-                        .contentShape(Rectangle())
-                }
-                    .fontWeight(locale.lang == item.id ? .bold : .regular)
+    private var options: some View {
+        Menu {
+            Section("Language") {
+                ForEach(book.manifest.locales, id: \.id) { item in
+                    Button {
+                        model.select(item.id)
+                    } label: {
+                        let name = book.editions[item.id]?.locale.name ?? item.id
+                        if locale.lang == item.id {
+                            Label(name, systemImage: "checkmark")
+                        } else {
+                            Text(name)
+                        }
+                    }
                     .accessibilityAddTraits(locale.lang == item.id ? .isSelected : [])
+                }
             }
+            Button("Read text", systemImage: "text.book.closed", action: showReadingSheet)
+                .keyboardShortcut("t", modifiers: .command)
+            if model.phase.revealsAnswer {
+                Button(locale.ui["again"] ?? "Again", systemImage: "arrow.counterclockwise") {
+                    model.toggle(reduceMotion: reduceMotion)
+                }
+                .disabled(model.phase.moving)
+            }
+        } label: {
+            Image(systemName: "ellipsis")
+                .font(.system(size: 23, weight: .bold, design: .rounded))
+                .frame(width: 48, height: 48)
+                .background(BookTheme.background.opacity(0.95), in: Circle())
+                .overlay(Circle().strokeBorder(.white.opacity(0.65), lineWidth: 1))
+                .shadow(color: .black.opacity(0.08), radius: 5, y: 2)
+                .contentShape(Circle())
         }
+        .menuStyle(.borderlessButton)
+        .tint(BookTheme.accent)
+        .accessibilityLabel("Book options")
+        .accessibilityIdentifier("reader-menu")
     }
 
-    private func footer(buttonSize: CGFloat) -> some View {
-        ViewThatFits(in: .horizontal) {
-            controls(buttonSize: buttonSize).labelStyle(.titleAndIcon)
-            controls(buttonSize: buttonSize).labelStyle(.iconOnly)
-        }
-        .frame(maxWidth: .infinity)
-    }
-
-    private func controls(buttonSize: CGFloat) -> some View {
-        HStack(spacing: 12) {
+    private func controls(layout: SceneLayout) -> some View {
+        HStack(spacing: 16) {
             Button { model.go(to: book.index - 1) } label: {
-                pageArrow("chevron.left", size: buttonSize)
+                pageArrow("chevron.left", size: layout.buttonSize)
             }
             .buttonStyle(.plain)
             .opacity(book.index == 0 ? 0.35 : 1)
             .accessibilityLabel(locale.ui["back"] ?? "Back")
+            .accessibilityIdentifier("page-back")
             .keyboardShortcut(.leftArrow, modifiers: [])
             .disabled(book.index == 0)
-            ForEach(book.manifest.scenes, id: \.id) { entry in
-                Circle().fill(BookTheme.accent.opacity(entry.id == book.scene.id ? 1 : 0.25))
-                    .frame(width: 8, height: 8)
-            }
-            Spacer()
-            if let notice = model.audio.notice {
-                Text(notice).font(.caption).lineLimit(3).minimumScaleFactor(0.85)
-            }
-            Button {
-                model.audio.stop()
-                showingText = true
-            } label: {
-                Label("Read text", systemImage: "text.book.closed")
-                    .frame(minWidth: 44, minHeight: 44)
-            }
-            .keyboardShortcut("t", modifiers: .command)
-            let reading = model.audio.isReading
-            let stop = locale.lang == "ig" ? "Kwụsị" : "Stop reading"
-            Button(action: model.readOrStop) {
-                Label(reading ? stop : (locale.ui["read"] ?? "Read to me"),
-                      systemImage: reading ? "stop.fill" : "speaker.wave.2.fill")
-                    .frame(minWidth: 44, minHeight: 44)
-            }
-            .layoutPriority(1)
-            if model.phase.revealsAnswer {
-                Button {
-                    model.toggle(reduceMotion: reduceMotion)
-                } label: {
-                    Label(locale.ui["again"] ?? "Again", systemImage: "arrow.counterclockwise")
-                        .frame(minWidth: 44, minHeight: 44)
+
+            VStack(spacing: layout.compact ? 4 : 7) {
+                HStack(spacing: 8) {
+                    ForEach(book.manifest.scenes, id: \.id) { entry in
+                        Circle()
+                            .fill(entry.id == book.scene.id ? BookTheme.accent : BookTheme.background)
+                            .frame(width: 8, height: 8)
+                            .overlay(Circle().strokeBorder(BookTheme.accent.opacity(0.3), lineWidth: 1))
+                    }
                 }
-                .disabled(model.phase.moving)
+                .shadow(color: .black.opacity(0.15), radius: 2, y: 1)
+                .accessibilityHidden(true)
+
+                let reading = model.audio.isReading
+                let stop = locale.lang == "ig" ? "Kwụsị" : "Stop reading"
+                let label = reading ? stop : (locale.ui["read"] ?? "Read to me")
+                Button(action: model.readOrStop) {
+                    Label(label, systemImage: reading ? "stop.fill" : "speaker.wave.2.fill")
+                        .font(.system(size: layout.compact ? 16 : 18, weight: .medium))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                        .padding(.horizontal, layout.compact ? 16 : 22)
+                        .frame(minHeight: 44)
+                        .background(BookTheme.background.opacity(0.95), in: Capsule())
+                        .overlay(Capsule().strokeBorder(.white.opacity(0.7), lineWidth: 1))
+                        .contentShape(Capsule())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(label)
+                .accessibilityIdentifier("read-aloud")
+
+                if let notice = model.audio.notice {
+                    Text(notice)
+                        .font(.system(size: layout.compact ? 10 : 12))
+                        .multilineTextAlignment(.center)
+                        .lineLimit(2)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 2)
+                        .background(BookTheme.background.opacity(0.95), in: Capsule())
+                }
             }
-            Spacer()
+            .frame(maxWidth: .infinity)
+
             let restart = book.isLast && model.phase.revealsAnswer
             Button { model.next(reduceMotion: reduceMotion) } label: {
-                pageArrow(restart ? "arrow.clockwise" : "chevron.right", size: buttonSize)
+                pageArrow(restart ? "arrow.clockwise" : "chevron.right", size: layout.buttonSize)
             }
             .buttonStyle(.plain)
             .accessibilityLabel(restart ? (locale.ui["restart"] ?? "Read it again") : (locale.ui["next"] ?? "Next"))
+            .accessibilityIdentifier("page-next")
             .keyboardShortcut(.rightArrow, modifiers: [])
             .disabled(book.isLast && model.phase.moving)
         }
-        .frame(height: buttonSize)
     }
 
     private func pageArrow(_ symbol: String, size: CGFloat) -> some View {
@@ -160,7 +203,14 @@ struct BookReaderView: View {
             .foregroundStyle(.white)
             .frame(width: size, height: size)
             .background(BookTheme.accent, in: Circle())
+            .overlay(Circle().strokeBorder(.white.opacity(0.7), lineWidth: 1.5))
+            .shadow(color: .black.opacity(0.12), radius: 4, y: 2)
             .contentShape(Rectangle())
+    }
+
+    private func showReadingSheet() {
+        model.suspend()
+        showingText = true
     }
 
     private func scene(compact: Bool) -> some View {
@@ -202,8 +252,61 @@ struct BookReaderView: View {
                 .accessibilityHint(open ? (locale.ui["again"] ?? "Again") : (locale.ui["tap"] ?? "Tap to look"))
                 .accessibilitySortPriority(1)
                 .accessibilityIdentifier("flap")
+                if model.phase == .open {
+                    ForEach(model.edition.soundTargets.indices, id: \.self) { index in
+                        let target = model.edition.soundTargets[index]
+                        let area = SceneLayout.rect(target.bounds, in: proxy.size)
+                        Button { model.playSound(target) } label: {
+                            Color.clear.contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .frame(width: max(44, area.width), height: max(44, area.height))
+                        .position(x: area.midX, y: area.midY)
+                        .accessibilityLabel(Text(locale.spokenText(target.label)))
+                        .accessibilityIdentifier("animal-sound-\(index)")
+                    }
+                }
             }
             .accessibilityElement(children: .contain)
         }
+    }
+}
+
+private struct PaintedBackdrop: View {
+    let book: BookContent
+    let panels: BookContent.Panels
+    let layout: SceneLayout
+
+    var body: some View {
+        let image = panels.closed
+        let extensionHeight = layout.size.height - layout.contentFrame.maxY
+        ZStack(alignment: .topLeading) {
+            Image(decorative: image, scale: 1)
+                .resizable()
+                .scaledToFill()
+                .frame(width: layout.size.width, height: layout.size.height)
+                .blur(radius: 28)
+                .scaleEffect(1.12)
+            Group {
+                if let ground = book.readerGround {
+                    Image(decorative: ground, scale: 1)
+                        .resizable()
+                        .scaledToFill()
+                } else {
+                    BookTheme.accent
+                }
+            }
+                .colorMultiply(book.scene.night ? Color(red: 0.6, green: 0.7, blue: 0.85)
+                               : book.scene.storyPageId == "basket" ? Color(red: 1, green: 0.86, blue: 0.72) : .white)
+                .overlay(book.scene.night ? Color(red: 0.04, green: 0.13, blue: 0.22).opacity(0.35) : .clear)
+                .frame(width: layout.size.width, height: extensionHeight + 32)
+                .clipped()
+                .position(x: layout.size.width / 2,
+                          y: layout.contentFrame.maxY + extensionHeight / 2 - 8)
+        }
+        .frame(width: layout.size.width, height: layout.size.height)
+        .clipped()
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
     }
 }

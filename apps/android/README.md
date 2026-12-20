@@ -3,6 +3,7 @@
 The Android reader is a native Kotlin/Jetpack Compose implementation of the
 bush-page milestone. It reads the same portable book bundle as the web and iOS
 apps; it does not need a server or network connection at runtime.
+Tap the revealed pig to replay the oink without closing the flap or repeating narration.
 
 From the repository root, stage the current shared content before building and
 after changes to `book/`:

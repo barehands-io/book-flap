@@ -4,6 +4,7 @@ All shared layout numbers use a top-left coordinate space: x increases rightward
 
 - Layout rectangles: `[x, y, width, height]` in normalized 0–1 units. Example `[0.52, 0.10, 0.44, 0.81]` means 52% from the left, 10% from the top, 44% wide and 81% tall.
 - Hinge points and prototype polygon vertices: `[x, y]`, normalized to the scene.
+- On the open panel, `layout.animalHotspot` replays only `audio.primaryEffectId` (or `audio.languagePrimaryEffectIds[lang]`). Optional `layout.chickHotspots` take priority over the adult and play `audio.secondaryEffectId`. These normalized rectangles never toggle the flap.
 - Painted panel crops: `[x, y, width, height]` in source-image pixels, inside `sourceCanvas`.
 - Future vector layer placements: normalized rectangles, initially `null` until the redraw is measured. Source SVG geometry uses each asset's local `viewBox`.
 - `zIndex` sets stacking. Visibility is `always`, `closed`, or `open`. A parent reference attaches cloth or another decoration to the moving flap.

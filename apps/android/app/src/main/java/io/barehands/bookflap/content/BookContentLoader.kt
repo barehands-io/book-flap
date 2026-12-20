@@ -131,7 +131,7 @@ internal class BookContentLoader(private val assets: AssetManager) {
     private fun validateGeometry(scene: BookScene) {
         val layout = scene.layout
         val flap = scene.flap
-        val rectangles = listOf(layout.closedHotspot, layout.openHotspot, layout.answerBounds)
+        val rectangles = listOfNotNull(layout.closedHotspot, layout.openHotspot, layout.answerBounds, layout.animalHotspot)
         val points = flap.prototypeClipPolygon + listOf(flap.hinge.point)
         requireContent(
             layout.coordinates == "normalized-top-left" &&

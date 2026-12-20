@@ -6,6 +6,8 @@ final class BookContentTests: XCTestCase {
     func testAppBundleResolvesTheBushAndPlayableEnglishFiles() throws {
         let book = try BookContentLoader.bundled()
         XCTAssertEqual(book.scene.storyPageId, "bush")
+        let ground = try XCTUnwrap(book.readerGround)
+        XCTAssertGreaterThan(ground.width, ground.height)
         let panels = try XCTUnwrap(book.editions["en"]?.panels)
         XCTAssertEqual(panels.closed.width, 1076)
         XCTAssertEqual(panels.closed.height, 532)

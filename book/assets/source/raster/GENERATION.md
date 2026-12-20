@@ -38,3 +38,16 @@ Edit this text-free two-panel children's book artwork. Preserve the entire upper
 ## Basket page fireflies
 
 `scene-basket-sunset-panels-fireflies-master.png` is the basket master with its seven golden dots replaced by seven painted fireflies, in the same spots in both panels. One generated firefly cut-out was placed seven times. The earlier dot version, `scene-basket-sunset-panels-master.png`, is kept but no longer used.
+
+## Reader meadow extension
+
+`environment-reader-meadow-extension.png` is the shared painted ground behind
+the immersive reader's floating controls. Created with the built-in image
+generation tool, using the bush panel sheet as a style/palette reference.
+The PNG is bundled directly; it contains no animals or counting objects.
+Readers may tint this decorative texture for sunset/night scenes. It does
+not replace the planned production meadow vectors.
+
+Final prompt:
+
+> Use case: illustration-story. Asset: a reusable, text-free painted meadow ground texture for the narrow bottom control area of a toddler picture-book reader. Reference image: style and palette only. Match its soft painterly children's book finish and fresh tender green foliage. Generate ONE wide panoramic image, 3:1 landscape composition, without margins or border. This is a CLOSE VIEW LOOKING DOWN at a quiet patch of grassy meadow, not a whole scene. The ENTIRE image is ground, with a soft moss-green base, subtle painted texture, scattered short curved blades of grass, a few very small rounded simple leaves at the far edges. All objects must be small compared with the image. Keep the central 70% calm and uncluttered for floating app controls. The color and detail should stay gentle and consistent across the whole width. Soft diffuse daylight, no hard shadows, no horizon or sky. Suitable for adapting darker in a nighttime theme. No flowers, buds, butterflies, insects, animals, people, characters, animal parts, feet, snouts, feathers, eggs, paths, puddles, baskets, trees, coop, flap, story text, letters, symbols, icons, buttons, watermarks, UI, or device frames. Only clean painted green meadow ground. Make it beautifully cohesive with the reference, not a photographic turf texture.

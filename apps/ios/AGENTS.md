@@ -10,4 +10,7 @@ Before changing this native app, read [the SwiftUI bush-page plan](../../book/do
 
 The bush milestone has expanded to all five pages. Preserve manifest order,
 localized panel variants and navigation behavior in [the reader guide](README.md).
+Its Immersive layout section supersedes the original plan's header/footer,
+fixed viewport ratio and card styling. Keep floating controls below the
+story content rectangle; they must never cover an answer or coop ending.
 Physical-device review is pending.

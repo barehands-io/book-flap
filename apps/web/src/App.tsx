@@ -167,7 +167,12 @@ export default function App() {
         ignoreTapUntil.current = Date.now() + 350;
       }}>
       <BookPage key={`${lang.lang}-${text.id}`} text={text} lift={ui('lift')} tap={ui('tap')}
-        ending={last ? ui('theEnd') : ''} isOpen={isOpen} onToggle={toggle} />
+        ending={last ? ui('theEnd') : ''} isOpen={isOpen} onToggle={toggle}
+        onSound={src => {
+          if (Date.now() < ignoreTapUntil.current) return;
+          stopReading();
+          void playClips([src]);
+        }} />
     </main>
     <footer className="book-footer">
       <nav className="page-dots" aria-label="Story pages">

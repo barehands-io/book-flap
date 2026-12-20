@@ -43,6 +43,12 @@
       0.23,
       0.56
     ],
+    "animalHotspot": [0.63, 0.30, 0.25, 0.45],
+    "chickHotspots": [
+      [0.715, 0.48, 0.08, 0.13],
+      [0.64, 0.615, 0.08, 0.16],
+      [0.74, 0.63, 0.09, 0.16]
+    ],
     "openHotspot": [
       0.37,
       0.31,
@@ -103,6 +109,7 @@
   },
   "audio": {
     "primaryEffectId": "sound-hen-cluck",
+    "languagePrimaryEffectIds": { "ig": "sound-rooster-crow" },
     "secondaryEffectId": "sound-chicks-cheep"
   },
   "vectorPlan": {

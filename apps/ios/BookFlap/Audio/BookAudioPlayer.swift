@@ -20,9 +20,12 @@ final class BookAudioPlayer {
     }
 
     func read(_ edition: BookContent.Edition, open: Bool) {
+        play(open ? edition.openAudio : edition.closedAudio, locale: edition.locale)
+    }
+
+    func play(_ queue: [BookContent.AudioSource], locale: BookLocale) {
         stop()
-        let queue = open ? edition.openAudio : edition.closedAudio
-        advance(queue[...], language: edition.locale.speechLang ?? edition.locale.lang)
+        advance(queue[...], language: locale.speechLang ?? locale.lang)
     }
 
     func stop() {

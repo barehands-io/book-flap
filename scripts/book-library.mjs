@@ -102,6 +102,15 @@ export async function validateBook(root = repositoryRoot) {
       check(await outline(front) === await outline(back), `Flap front/back cut-out mismatch: ${scene.id}`);
     }
     assetRef(scene.audio.primaryEffectId,scene.id,true);
+    if (scene.layout.animalHotspot) normalizedRect(scene.layout.animalHotspot, `${scene.id} animal`);
+    for (const rect of scene.layout.chickHotspots ?? []) {
+      normalizedRect(rect, `${scene.id} chick`);
+      check(scene.audio.secondaryEffectId, `Missing chick effect: ${scene.id}`);
+    }
+    for (const [lang, id] of Object.entries(scene.audio.languagePrimaryEffectIds ?? {})) {
+      check(manifest.locales.some(locale => locale.id === lang), `Unknown effect locale: ${lang}`);
+      check(assetRef(id, scene.id, true).type === 'sound-effect', `Invalid animal effect: ${id}`);
+    }
     if (scene.audio.secondaryEffectId) assetRef(scene.audio.secondaryEffectId,scene.id,true);
     for (const layer of scene.vectorPlan.layers) {
       assetRef(layer.assetId,scene.id);

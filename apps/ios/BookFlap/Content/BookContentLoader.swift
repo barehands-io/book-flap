@@ -59,7 +59,15 @@ struct BookContentLoader {
             throw InvalidContent("Missing default language.")
         }
         let pages = try manifest.scenes.map { try loadPage($0, catalog: catalog, locales: locales) }
-        return BookContent(manifest: manifest, pages: pages)
+        // Presentation art is optional so older portable bundles still open.
+        // Resolve its canonical ID exactly like every other bundled image.
+        var ground: CGImage?
+        if let asset = catalog.assets.first(where: { $0.id == "environment-reader-meadow-extension" }),
+           asset.type == "environment", asset.available, let path = asset.path,
+           let image = UIImage(contentsOfFile: try url(path).path), image.imageOrientation == .up {
+            ground = image.cgImage
+        }
+        return BookContent(manifest: manifest, pages: pages, readerGround: ground)
     }
 
     private func loadPage(_ entry: BookManifest.Entry, catalog: AssetCatalog,
@@ -100,6 +108,13 @@ struct BookContentLoader {
                                                 open: crop(rendering.panels.open, from: sheet))
         }
 
+        func effectSource(_ id: String?) throws -> BookContent.AudioSource {
+            guard let id, let file = try assetURL(id, type: "sound-effect") else {
+                throw InvalidContent("Missing sound effect in \(scene.id).")
+            }
+            return .file(file)
+        }
+
         func resolve(_ step: BookLocale.Step) throws -> BookContent.AudioSource {
             switch (step.recordingId, step.say, step.effect) {
             case let (id?, nil, nil):
@@ -110,10 +125,7 @@ struct BookContentLoader {
                 return .speech(text)
             case let (nil, nil, effect?) where effect == "primary" || effect == "secondary":
                 let id = effect == "primary" ? scene.audio.primaryEffectId : scene.audio.secondaryEffectId
-                guard let id, let file = try assetURL(id, type: "sound-effect") else {
-                    throw InvalidContent("Missing \(effect) effect in \(scene.id).")
-                }
-                return .file(file)
+                return try effectSource(id)
             default:
                 throw InvalidContent("Invalid audio instruction in \(scene.id).")
             }
@@ -129,9 +141,17 @@ struct BookContentLoader {
             }
             let dialogue = page.showDialogue ? (page.audio.dialogue ?? []) : []
             let reveal = page.audio.open + dialogue + (page.audio.ending ?? [])
+            var targets: [BookContent.Edition.SoundTarget] = []
+            if let bounds = scene.layout.animalHotspot {
+                let effect = scene.audio.languagePrimaryEffectIds?[locale.lang] ?? scene.audio.primaryEffectId
+                targets.append(.init(bounds: bounds, label: page.sound, source: try effectSource(effect)))
+            }
+            for bounds in scene.layout.chickHotspots ?? [] {
+                targets.append(.init(bounds: bounds, label: page.reply, source: try effectSource(scene.audio.secondaryEffectId)))
+            }
             editions[locale.lang] = try BookContent.Edition(
                 panels: artwork, locale: locale, page: page, closedAudio: page.audio.closed.map(resolve),
-                openAudio: reveal.map(resolve)
+                openAudio: reveal.map(resolve), soundTargets: targets
             )
         }
         return BookContent.Page(scene: scene, editions: editions)
@@ -140,7 +160,9 @@ struct BookContentLoader {
     private func validateGeometry(_ scene: BookScene) throws {
         let layout = scene.layout
         let flap = scene.flap
-        let rectangles = [layout.closedHotspot, layout.openHotspot, layout.answerBounds]
+        var rectangles = [layout.closedHotspot, layout.openHotspot, layout.answerBounds]
+        if let animal = layout.animalHotspot { rectangles.append(animal) }
+        rectangles += layout.chickHotspots ?? []
         let points = flap.prototypeClipPolygon + [flap.hinge.point]
         guard layout.coordinates == "normalized-top-left",
               rectangles.allSatisfy({ r in

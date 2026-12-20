@@ -1,11 +1,48 @@
 # BookFlap for iPhone and iPad
 
+Tap a revealed animal to interrupt narration and play only its sound.
+The coop chicks cheep separately from the hen or rooster. Tap the flap back to close it.
+
 The native reader now covers all five scenes in manifest order. Back and
 Next (or the arrow keys) stop narration and start each new page closed.
 Both arrows have 84-point targets, or 60 points in compact landscape.
 On the last page Next opens the coop; the restart arrow then returns to
 the beginning. Switching language keeps the current page and closes it.
 The final scene uses the shared hen or rooster artwork for that language.
+
+## Immersive layout
+
+The reader follows the [approved closed/open layout concept](../../output/design/immersive-reader-concept.png).
+Artwork reaches the screen edges, with no cream header, card border or shadow.
+A small top-right Book options menu contains English/Igbo, Read text and Again.
+When the menu sits over tablet artwork, it moves down the right edge on the
+tree, basket and night pages to keep the sun, clouds and stars visible.
+The five progress dots and Read to me / Stop reading float between the large
+navigation arrows. The separate title and numeric counter are removed.
+
+`SceneLayout` reserves a lower control area (84 points on compact phones,
+120 on tablets, plus the bottom safe inset). All story artwork, questions,
+answers, endings, hinges and flap targets use the same content rectangle
+above it. The story fills that area when its aspect ratio is between 1.55
+and 1.95 (2.1 on compact phones); extreme wide or tall windows center it
+within those bounds. This keeps complete flaps and counting details visible.
+
+The decorative background fills the entire window, using a softened version
+of the current painted panel outside the story and the shared
+`environment-reader-meadow-extension` texture behind the controls. The
+texture contains no animals, flowers or other counting objects; sunset and
+night pages tint it to match their lighting.
+Canonical illustrations, crops and shared scene coordinates are unchanged.
+The system status bar and persistent overlays are requested hidden while
+reading. Controls remain inside the safe area. Read text stops playback and
+settles any transition before opening the existing accessible reading sheet.
+
+The original milestone screenshots below document the previous layout.
+Current review evidence belongs under `output/ios/review/`; the updated UI
+suite checks text/control separation in all five reveals and the Igbo ending.
+See the current iPad [closed bush](../../output/ios/review/immersive-iPad-bush-closed.png),
+[open bush](../../output/ios/review/immersive-iPad-bush-open.png), and
+[night ending](../../output/ios/review/immersive-iPad-coop-open.png).
 
 The app targets iOS/iPadOS 17+. From the repository root, prepare resources
 before the first build and whenever the shared book changes:
@@ -34,14 +71,19 @@ xcodebuild clean test -project apps/ios/BookFlap.xcodeproj -scheme BookFlap \
 diff -qr output/book-bundle output/ios/DerivedData/Build/Products/Debug-iphonesimulator/BookFlap.app/BookContent
 ```
 
-Fourteen unit tests and four UI tests passed on each device: all five scenes,
+Fifteen unit tests and four UI tests passed on each device: all five scenes,
 Back, Next, restart, localized endings, English audio decoding, Igbo fallback
 and shared effect, missing artwork, invalid crop/hotspot rejection,
 coordinate mapping, static scene rendering with bundled Literata, interrupted
 transitions, fold timing, reveal/reset, playback, cancellation, saved language,
 interruption notifications, sheet disclosure, accessibility audits and backgrounding.
-All 37 packaged files matched the export. XCTest results are under
+All 38 packaged files matched the export. XCTest results are under
 `output/ios/DerivedData/Logs/Test/`.
+
+The immersive layout's full 38-run simulator result is also saved at
+`output/ios/review/ImmersiveLayout-release-check.xcresult`. The subsequent
+menu-placement/whole-book check is at
+`output/ios/review/ImmersiveLayout-menu-review.xcresult`.
 
 The sections below document the original bush milestone. Screenshots are
 local review artifacts, not tracked files. `testWholeBook` also attaches
@@ -66,6 +108,12 @@ xcodebuild -exportArchive -archivePath output/ios/DerivedData/BookFlap.xcarchive
   -exportOptionsPlist apps/ios/TestFlight.plist \
   -exportPath output/ios/DerivedData/TestFlight -allowProvisioningUpdates
 ```
+
+After processing, verify the uploaded build number in App Store Connect and
+assign it to the existing **BookFlap Internal** group. Confirm its status is
+**Testing**, with that group listed, before reporting it available to testers.
+An upload success or **Ready to Test** status alone does not distribute the
+build to the group. Testers then update to the new build in TestFlight.
 
 ## Gate 2: static previews
 

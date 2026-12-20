@@ -3,6 +3,7 @@ import UIKit
 struct BookContent {
     let manifest: BookManifest
     let pages: [Page]
+    let readerGround: CGImage?
     private(set) var index = 0
     var scene: BookScene { pages[index].scene }
     var editions: [String: Edition] { pages[index].editions }
@@ -24,11 +25,18 @@ struct BookContent {
     }
 
     struct Edition {
+        struct SoundTarget {
+            let bounds: [Double]
+            let label: String
+            let source: AudioSource
+        }
+
         let panels: Panels
         let locale: BookLocale
         let page: BookLocale.Page
         let closedAudio: [AudioSource]
         let openAudio: [AudioSource]
+        let soundTargets: [SoundTarget]
 
         var ending: [String] {
             var lines = page.showDialogue ? [page.ask, page.reply].filter { !$0.isEmpty } : []
@@ -96,6 +104,8 @@ struct BookScene: Decodable {
         let coordinates: String
         let closedHotspot: [Double]
         let openHotspot: [Double]
+        let animalHotspot: [Double]?
+        let chickHotspots: [[Double]]?
         let answerBounds: [Double]
     }
 
@@ -116,6 +126,7 @@ struct BookScene: Decodable {
     struct Audio: Decodable {
         let primaryEffectId: String
         let secondaryEffectId: String?
+        let languagePrimaryEffectIds: [String: String]?
     }
 
     let schemaVersion: Int

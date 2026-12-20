@@ -45,6 +45,11 @@ final class BookReaderModel {
         if reduceMotion { settle() }
     }
 
+    func playSound(_ target: BookContent.Edition.SoundTarget) {
+        guard phase == .open else { return }
+        audio.play([target.source], locale: edition.locale)
+    }
+
     func readOrStop() {
         if audio.isReading {
             audio.stop()

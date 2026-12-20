@@ -211,6 +211,7 @@ internal fun BookReader(content: BookContent) {
                             page = page,
                             phase = phase,
                             frame = frame,
+                            onAnimal = { audio.playAnimal(content, locale) },
                             onToggle = {
                                 if (phase == FlapPhase.Closed) {
                                     audio.read(content, locale, page, open = true)
@@ -409,6 +410,7 @@ private fun PaintedBushScene(
     page: BookLocale.Page,
     phase: FlapPhase,
     frame: FlapFrame,
+    onAnimal: () -> Unit,
     onToggle: () -> Unit,
 ) {
     BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -498,6 +500,16 @@ private fun PaintedBushScene(
         }
 
         val opened = phase == FlapPhase.Open
+        val animal = content.scene.layout.animalHotspot
+        if (opened && animal != null) {
+            Box(
+                Modifier
+                    .offset(width * animal[0].toFloat(), height * animal[1].toFloat())
+                    .size(width * animal[2].toFloat(), height * animal[3].toFloat())
+                    .semantics { contentDescription = page.sound }
+                    .clickable(role = Role.Button, onClick = onAnimal),
+            )
+        }
         val bounds = if (opened) content.scene.layout.openHotspot else content.scene.layout.closedHotspot
         val targetWidth = maxOf(width * bounds[2].toFloat(), 44.dp)
         val targetHeight = maxOf(height * bounds[3].toFloat(), 44.dp)

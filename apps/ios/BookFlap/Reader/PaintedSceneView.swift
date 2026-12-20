@@ -17,6 +17,11 @@ struct PaintedSceneView: View {
             let question = width * (igbo ? 0.031 : night ? 0.0335 : 0.0355)
             let detail = question * (night ? 0.91 : 0.86)
             FlapMotionView(book: book, panels: edition.panels, frame: frame, size: size)
+                // Exclude the panel sheet's pale lower edge when joining the
+                // illustration to its painted background extension.
+                .mask(Rectangle().padding(.bottom, size.height * 4 / CGFloat(edition.panels.open.height)))
+                .accessibilityElement(children: .ignore)
+                .accessibilityHidden(true)
             VStack(spacing: detail * 0.18) {
                 ForEach(page.closed.indices, id: \.self) { index in
                     line(page.closed[index], size: index == 0 ? question : detail,
@@ -26,6 +31,8 @@ struct PaintedSceneView: View {
             .foregroundStyle(night ? BookTheme.moonlight : BookTheme.story)
             .frame(width: width * (night ? 0.44 : 0.43))
             .offset(x: width * (night ? 0.035 : 0.055), y: size.height * (night ? 0.05 : 0.075))
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("story-question")
             .accessibilitySortPriority(2)
             if frame.answerOpacity > 0 {
                 let rect = SceneLayout.rect(book.scene.layout.answerBounds, in: size)
@@ -47,6 +54,8 @@ struct PaintedSceneView: View {
                 .opacity(frame.answerOpacity)
                 .offset(y: 4 * (1 - frame.answerOpacity))
                 .accessibilityHidden(!frame.disclosed)
+                .accessibilityElement(children: .contain)
+                .accessibilityIdentifier("story-answer")
                 if frame.disclosed && !edition.ending.isEmpty {
                     VStack(spacing: width * 0.004) {
                         ForEach(edition.ending.indices, id: \.self) { index in
@@ -58,13 +67,15 @@ struct PaintedSceneView: View {
                     .foregroundStyle(BookTheme.moonlight)
                     .frame(width: width * 0.33)
                     .offset(x: width * 0.03, y: size.height * 0.73)
+                    .accessibilityElement(children: .contain)
+                    .accessibilityIdentifier("story-ending")
                 }
             }
         }
         .multilineTextAlignment(.center)
         .foregroundStyle(BookTheme.story)
         .environment(\.locale, Locale(identifier: edition.locale.lang))
-        .clipShape(RoundedRectangle(cornerRadius: compact ? 12 : 18))
+        .clipped()
     }
 
     private func line(_ text: String, size: CGFloat, height: CGFloat, bold: Bool = false) -> some View {

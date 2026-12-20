@@ -17,6 +17,10 @@
 .paper-motion { position: absolute; inset: 0; opacity: 0; pointer-events: none; transform-style: preserve-3d; backface-visibility: hidden; }
 .is-open .paper-motion { animation: fold-down .8s cubic-bezier(.4,.05,.25,1) both; }
 .door.is-open .paper-motion { animation-name: swing-door; }
+@media (prefers-reduced-motion: no-preference) {
+  .animal-sound, .chick-sound { animation: reveal-sound-target .8s step-end; }
+  @keyframes reveal-sound-target { from { visibility: hidden; } to { visibility: visible; } }
+}
 @keyframes fold-down {
   0%, 12% { opacity: 1; transform: rotateX(0); }
   75% { opacity: .8; }

@@ -76,7 +76,6 @@ internal class BookAudioPlayer(context: Context) {
     }
 
     fun read(book: BookContent, locale: BookLocale, page: BookLocale.Page, open: Boolean) {
-        stop()
         val steps = if (open) {
             page.audio.open +
                 (if (page.showDialogue) page.audio.dialogue else emptyList()) +
@@ -84,6 +83,15 @@ internal class BookAudioPlayer(context: Context) {
         } else {
             page.audio.closed
         }
+        play(book, locale, steps)
+    }
+
+    fun playAnimal(book: BookContent, locale: BookLocale) {
+        play(book, locale, listOf(BookLocale.AudioStep(effect = "primary")))
+    }
+
+    private fun play(book: BookContent, locale: BookLocale, steps: List<BookLocale.AudioStep>) {
+        stop()
         items = steps.map { resolve(book, locale, it) }
         isReading = items.isNotEmpty()
         if (isReading) {

@@ -27,7 +27,7 @@ Development and type checking regenerate the bundle automatically. To prepare th
 
 ## Current HTML book
 
-The home page now uses the approved painted designs as an interactive five-page book. Tap a hiding place to reveal the animal and the HTML response text; tap its back to close it. Page dots, arrows, keyboard arrows and horizontal swipes change pages. “Read to me” starts narration, “Stop reading” cancels it, and the final page restarts the story. URLs such as `/?page=grass` open a particular page.
+The home page now uses the approved painted designs as an interactive five-page book. Tap a hiding place to reveal the animal. Tap the animal or a chick to replay just its sound, or tap the flap back to close it. Page dots, arrows, keyboard arrows and horizontal swipes change pages. “Read to me” starts narration, “Stop reading” cancels it, and the final page restarts the story. URLs such as `/?page=grass` open a particular page.
 
 - [The shared book library](book/README.md) owns stable asset IDs, scene geometry, story text, audio references and the vector-redraw inventory. `apps/web/src/paintedScenes.ts` adapts that data for the web.
 - `apps/web/src/BookPage.tsx` uses native SVG viewports for the closed/open painted panels and a clipped front animation. Story text remains HTML and supports the language switch.

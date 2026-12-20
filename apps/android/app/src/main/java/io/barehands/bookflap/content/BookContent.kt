@@ -80,6 +80,7 @@ data class BookScene(
         val coordinates: String,
         val closedHotspot: List<Double>,
         val openHotspot: List<Double>,
+        val animalHotspot: List<Double>? = null,
         val answerBounds: List<Double>,
     )
 

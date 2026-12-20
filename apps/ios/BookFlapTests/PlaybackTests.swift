@@ -31,6 +31,37 @@ extension XCTestCase {
 
 final class PlaybackTests: XCTestCase {
     @MainActor
+    func testAnimalTapReplacesNarrationWithoutClosingOrAdvancing() throws {
+        let output = TestPlayback()
+        let reader = try makeReader(BookContentLoader.bundled(), output: output)
+        for (index, name) in ["pig-oink", "goat-bleat", "duck-quack", "cat-meow", "hen-cluck"].enumerated() {
+            reader.go(to: index)
+            let animal = try XCTUnwrap(reader.edition.soundTargets.first)
+            let count = output.clips.count
+            reader.playSound(animal)
+            XCTAssertEqual(output.clips.count, count)
+            reader.toggle(reduceMotion: true)
+            let oldCompletion = try XCTUnwrap(output.completions.last)
+            reader.playSound(animal)
+            oldCompletion(true)
+            output.completions.last?(true)
+            XCTAssertEqual(output.clips.count, count + 2)
+            guard case .file(let url) = output.clips.last else { return XCTFail("Expected effect") }
+            XCTAssertEqual(url.lastPathComponent, "sound-\(name).mp3")
+            XCTAssertEqual(reader.phase, .open)
+            XCTAssertFalse(reader.audio.isReading)
+        }
+        reader.select("ig")
+        reader.toggle(reduceMotion: true)
+        XCTAssertEqual(reader.edition.soundTargets.count, 4)
+        for (index, target) in reader.edition.soundTargets.enumerated() {
+            reader.playSound(target)
+            guard case .file(let url) = output.clips.last else { return XCTFail("Expected effect") }
+            XCTAssertEqual(url.lastPathComponent, index == 0 ? "sound-rooster-crow.mp3" : "sound-chicks-cheep.mp3")
+        }
+    }
+
+    @MainActor
     func testPageChangeCancelsFoldAndAudioAndKeepsLanguage() throws {
         let output = TestPlayback()
         let reader = try makeReader(BookContentLoader.bundled(), output: output)
@@ -139,7 +170,7 @@ final class PlaybackTests: XCTestCase {
         let audio = BookAudioPlayer(output: device)
         let missing = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         let edition = BookContent.Edition(panels: english.panels, locale: english.locale, page: english.page,
-                                          closedAudio: [.file(missing)], openAudio: [])
+                                          closedAudio: [.file(missing)], openAudio: [], soundTargets: [])
         audio.read(edition, open: false)
         XCTAssertFalse(audio.isReading)
         XCTAssertNotNil(audio.notice)

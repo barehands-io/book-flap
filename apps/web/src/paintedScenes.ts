@@ -12,6 +12,9 @@ export interface PaintedScene {
   open: Rect;
   hitClosed: Rect;
   hitOpen: Rect;
+  animal?: Rect;
+  chicks: Rect[];
+  animalSounds: Record<string, string>;
   answer: Rect;
   clip: string;
   origin: string;
@@ -33,9 +36,10 @@ interface SharedScene {
     sourceCanvas: { width: number; height: number };
     panels: { closed: number[]; open: number[] };
   };
-  layout: { closedHotspot: number[]; openHotspot: number[]; answerBounds: number[] };
+  layout: { closedHotspot: number[]; openHotspot: number[]; answerBounds: number[];
+    animalHotspot?: number[]; chickHotspots?: number[][] };
   flap: { hinge: { point: number[] }; motion: { kind: string }; prototypeClipPolygon: number[][] };
-  audio: { primaryEffectId: string; secondaryEffectId?: string };
+  audio: { primaryEffectId: string; secondaryEffectId?: string; languagePrimaryEffectIds?: Record<string, string> };
 }
 const percent = (value: number) => Math.round(value * 100_000_000) / 1_000_000;
 const percentRect = (rect: number[]) => rect.map(percent) as unknown as Rect;
@@ -58,6 +62,10 @@ function adapt(scene: SharedScene): PaintedScene {
     open: scene.rendering.panels.open as unknown as Rect,
     hitClosed: percentRect(scene.layout.closedHotspot),
     hitOpen: percentRect(scene.layout.openHotspot),
+    ...(scene.layout.animalHotspot ? { animal: percentRect(scene.layout.animalHotspot) } : {}),
+    chicks: (scene.layout.chickHotspots ?? []).map(percentRect),
+    animalSounds: Object.fromEntries(Object.entries(scene.audio.languagePrimaryEffectIds ?? {})
+      .map(([lang, id]) => [lang, requireAssetUrl(id)])),
     answer: percentRect(scene.layout.answerBounds),
     clip: `polygon(${scene.flap.prototypeClipPolygon.map(point => point.map(value => `${percent(value)}%`).join(' ')).join(', ')})`,
     origin: scene.flap.hinge.point.map(value => `${percent(value)}%`).join(' '),

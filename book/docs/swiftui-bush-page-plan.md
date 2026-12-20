@@ -2,6 +2,13 @@
 
 Status: The original bush milestone below is historical. The native reader now includes all five pages with Back, Next and restart. Manual device checks remain. [Native setup, screenshots and verification](../../apps/ios/README.md).
 
+The user approved the [immersive layout concept](../../output/design/immersive-reader-concept.png).
+The [reader guide's Immersive layout section](../../apps/ios/README.md#immersive-layout)
+now owns presentation: full-screen painted background, a separate story
+rectangle above floating controls, and a top-right options menu. It supersedes
+the fixed scene aspect ratio, cream header/footer and rounded card specified
+below. Shared assets, story coordinates, text and playback rules still apply.
+
 Build the approved bush page as a native SwiftUI reader, with the same artwork, words, hiding clue and reveal as the web book. This is the reference implementation for later SwiftUI pages. Keep content portable so Kotlin can consume the same book bundle later.
 
 ## 1. Scope and source of truth

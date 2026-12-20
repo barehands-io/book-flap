@@ -4,6 +4,14 @@
   "pathBase": "bundle-root",
   "assets": [
     {
+      "id": "environment-reader-meadow-extension",
+      "type": "environment",
+      "format": "png",
+      "status": "approved-raster",
+      "available": true,
+      "path": "images/environment-reader-meadow-extension.png"
+    },
+    {
       "id": "scene-bush-morning-panels-master",
       "type": "scene-panels",
       "format": "png",
@@ -138,6 +146,14 @@
       "status": "recorded",
       "available": true,
       "path": "audio/effects/sound-hen-cluck.mp3"
+    },
+    {
+      "id": "sound-rooster-crow",
+      "type": "sound-effect",
+      "format": "mp3",
+      "status": "recorded",
+      "available": true,
+      "path": "audio/effects/sound-rooster-crow.mp3"
     },
     {
       "id": "sound-chicks-cheep",

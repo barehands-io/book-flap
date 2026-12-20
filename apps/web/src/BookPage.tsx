@@ -20,9 +20,10 @@ interface Props {
   ending: string;
   isOpen: boolean;
   onToggle: () => void;
+  onSound: (src: string) => void;
 }
 
-export default function BookPage({ text, lift, tap, ending, isOpen, onToggle }: Props) {
+export default function BookPage({ text, lift, tap, ending, isOpen, onToggle, onSound }: Props) {
   const scene = scenes.pages[text.id];
   const src = text.lang === 'ig' && scene.igSrc ? scene.igSrc : scene.src;
   const [first, ...rest] = text.closed.value.filter(Boolean);
@@ -52,6 +53,12 @@ export default function BookPage({ text, lift, tap, ending, isOpen, onToggle }: 
       aria-expanded={isOpen} aria-controls="answer" onClick={onToggle}>
       {!isOpen && <span className="tap-cue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6" /></svg></span>}
     </button>
+    {isOpen && scene.animal && <button type="button" className="flap-target animal-sound"
+      style={rectStyle(scene.animal)} aria-label={text.sound.value}
+      onClick={() => onSound(scene.animalSounds[text.lang] ?? scene.sound)} />}
+    {isOpen && scene.chicks.map((bounds, index) => <button key={index} type="button"
+      className="flap-target chick-sound" style={rectStyle(bounds)} aria-label={text.reply.value}
+      onClick={() => onSound('sound2')} />)}
     <div id="answer" className="story-answer" style={rectStyle(scene.answer)} aria-hidden={!isOpen}>
       <p className={text.open.missing ? 'answer-lead missing' : 'answer-lead'}>{lead}</p>
       {answer.map((line, i) => <p className={text.open.missing ? 'answer-name missing' : 'answer-name'} key={i}>{line}</p>)}

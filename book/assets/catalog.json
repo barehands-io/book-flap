@@ -4,6 +4,15 @@
   "pathBase": "book-root",
   "assets": [
     {
+      "id": "environment-reader-meadow-extension",
+      "type": "environment",
+      "format": "png",
+      "status": "approved-raster",
+      "sourcePath": "assets/source/raster/environment-reader-meadow-extension.png",
+      "bundlePath": "images/environment-reader-meadow-extension.png",
+      "description": "Painted decorative ground for floating reader controls; no characters or counting objects. Raster artwork, not a production vector."
+    },
+    {
       "id": "scene-bush-morning-panels-master",
       "type": "scene-panels",
       "format": "png",
@@ -150,6 +159,15 @@
       "status": "recorded",
       "sourcePath": "assets/source/audio/sfx/sound-hen-cluck.mp3",
       "bundlePath": "audio/effects/sound-hen-cluck.mp3"
+    },
+    {
+      "id": "sound-rooster-crow",
+      "type": "sound-effect",
+      "format": "mp3",
+      "status": "recorded",
+      "description": "Synthesized four-note rooster crow for the Igbo coop tap.",
+      "sourcePath": "assets/source/audio/sfx/sound-rooster-crow.mp3",
+      "bundlePath": "audio/effects/sound-rooster-crow.mp3"
     },
     {
       "id": "sound-chicks-cheep",

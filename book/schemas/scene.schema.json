@@ -144,6 +144,11 @@
           "minItems": 4,
           "maxItems": 4
         },
+        "animalHotspot": { "$ref": "#/properties/layout/properties/openHotspot" },
+        "chickHotspots": {
+          "type": "array",
+          "items": { "$ref": "#/properties/layout/properties/openHotspot" }
+        },
         "openHotspot": {
           "type": "array",
           "prefixItems": [
@@ -291,6 +296,10 @@
         "primaryEffectId": {
           "type": "string",
           "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+        },
+        "languagePrimaryEffectIds": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/properties/audio/properties/primaryEffectId" }
         },
         "secondaryEffectId": {
           "type": "string",
