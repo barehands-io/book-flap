@@ -4,7 +4,11 @@ internal enum class FlapPhase {
     Closed,
     Opening,
     Open,
-    Closing,
+    Closing;
+
+    val moving get() = this == Opening || this == Closing
+    val revealsAnswer get() = this == Opening || this == Open
+    val settled get() = if (revealsAnswer) Open else Closed
 }
 
 internal data class FlapFrame(
@@ -14,7 +18,7 @@ internal data class FlapFrame(
     val answerOpacity: Float,
 )
 
-internal fun flapFrame(phase: FlapPhase, elapsedMs: Long, durationMs: Int): FlapFrame {
+internal fun flapFrame(phase: FlapPhase, elapsedMs: Long, durationMs: Int, door: Boolean = false): FlapFrame {
     val fadeMs = 450f
     return when (phase) {
         FlapPhase.Closed -> FlapFrame(1f, 0f, 0f, 0f)
@@ -36,7 +40,7 @@ internal fun flapFrame(phase: FlapPhase, elapsedMs: Long, durationMs: Int): Flap
             FlapFrame(
                 closedOpacity = 1f - easeInOut((elapsedMs / fadeMs).coerceIn(0f, 1f)),
                 foldOpacity = foldOpacity,
-                rotationDegrees = -112f * foldProgress,
+                rotationDegrees = (if (door) -122f else -112f) * foldProgress,
                 answerOpacity = easeInOut(((elapsedMs - 450L) / 300f).coerceIn(0f, 1f)),
             )
         }

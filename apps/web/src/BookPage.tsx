@@ -36,7 +36,11 @@ export default function BookPage({ text, lift, tap, ending, isOpen, onToggle, on
     return () => window.clearTimeout(timer);
   }, [isOpen]);
 
-  return <section
+  return <>
+    <svg className="backdrop" viewBox={`0 0 ${scene.closed[2]} ${scene.closed[3]}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <image href={src} x={-scene.closed[0]} y={-scene.closed[1]} width={scene.canvas[0]} height={scene.canvas[1]} />
+    </svg>
+    <section
     className={`storybook scene-${text.id}${scene.night ? ' night' : ''}${scene.door ? ' door' : ''}${isOpen ? ' is-open' : ''}`}
     aria-label={text.lang === 'en' ? scene.label : text.closed.value.join(' ')}>
     <Picture scene={scene} crop={scene.open} src={src} className="painted-picture picture-open" />
@@ -71,5 +75,6 @@ export default function BookPage({ text, lift, tap, ending, isOpen, onToggle, on
     <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
       {isOpen ? [...text.open.value, text.sound.value, ...(showEnding && ending ? [text.ask.value, text.reply.value, ending] : [])].join(' ') : ''}
     </p>
-  </section>;
+    </section>
+  </>;
 }

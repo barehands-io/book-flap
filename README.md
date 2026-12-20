@@ -8,10 +8,14 @@ A lift-the-flap picture book for children aged 5 and under. The content is share
 - [scripts/](scripts/) validates the source and exports the portable book.
 - [output/book-bundle/](output/book-bundle/) is generated. The web reader uses this bundle, and a Swift, Kotlin or TV reader can package the same folder. Start at `manifest.json`; resolve media IDs through `assets/catalog.json` relative to the bundle root.
 - [apps/web/](apps/web/) contains the React reader. Keep platform-specific rendering and controls in the reader, not in the shared book.
-- [apps/android/](apps/android/) contains the native Kotlin/Jetpack Compose bush-page reader. Run `sh apps/android/prepare-content.sh` before building it.
+- [apps/android/](apps/android/) contains the native Kotlin/Jetpack Compose reader. Run `sh apps/android/prepare-content.sh` before building it.
 - [SwiftUI bush-page plan](book/docs/swiftui-bush-page-plan.md) defines the first native milestone and the handoff contract for agents implementing it.
 
 ## Run it
+
+The web and native readers use floating page arrows, page dots and a central
+speaker below the artwork. Open the top-right menu for language, automatic
+narration, a scrollable text view or Again when the flap is open.
 
 With Node.js 20.19+ (20.x) or 22.12+ installed, run from the repository root:
 

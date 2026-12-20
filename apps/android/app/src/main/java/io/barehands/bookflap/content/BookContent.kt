@@ -5,16 +5,33 @@ import kotlinx.serialization.Serializable
 
 data class BookContent(
     val manifest: BookManifest,
-    val scene: BookScene,
-    val editions: Map<String, BookLocale.Page>,
+    val pages: List<Page>,
     val locales: Map<String, BookLocale>,
-    val assets: Map<String, AssetCatalog.Asset>,
-    val closedPanel: Bitmap,
-    val openPanel: Bitmap,
-    val sceneIndex: Int,
+    val ground: Bitmap?,
 ) {
-    val primaryEffectId: String
-        get() = scene.audio.primaryEffectId
+    data class Page(val scene: BookScene, val editions: Map<String, Edition>)
+    data class Panels(val closed: Bitmap, val open: Bitmap)
+    data class SoundTarget(val bounds: List<Double>, val label: String, val clip: AudioItem.Recording)
+
+    data class Edition(
+        val locale: BookLocale,
+        val page: BookLocale.Page,
+        val panels: Panels,
+        val soundTargets: List<SoundTarget>,
+        val closedAudio: List<AudioItem>,
+        val openAudio: List<AudioItem>,
+    ) {
+        val ending = buildList {
+            if (page.showDialogue) addAll(listOf(page.ask, page.reply).filter(String::isNotBlank))
+            if (page.audio.ending.isNotEmpty()) locale.ui["theEnd"]?.let(::add)
+        }
+    }
+}
+
+sealed interface AudioItem {
+    data class Recording(val path: String) : AudioItem
+    data class Speech(val text: String, val language: String) : AudioItem
+    data class Unavailable(val isIgboSpeech: Boolean) : AudioItem
 }
 
 @Serializable
@@ -81,6 +98,7 @@ data class BookScene(
         val closedHotspot: List<Double>,
         val openHotspot: List<Double>,
         val animalHotspot: List<Double>? = null,
+        val chickHotspots: List<List<Double>> = emptyList(),
         val answerBounds: List<Double>,
     )
 
@@ -98,7 +116,11 @@ data class BookScene(
     data class Motion(val kind: String, val durationMs: Int)
 
     @Serializable
-    data class Audio(val primaryEffectId: String, val secondaryEffectId: String? = null)
+    data class Audio(
+        val primaryEffectId: String,
+        val secondaryEffectId: String? = null,
+        val languagePrimaryEffectIds: Map<String, String> = emptyMap(),
+    )
 }
 
 @Serializable

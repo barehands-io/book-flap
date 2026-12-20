@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import './App.css';
 import BookPage from './BookPage';
+import { requireAssetUrl } from './bookAssets';
 import scenes, { pageIds } from './paintedScenes';
 import { pageText } from './story';
 import en from './in8/story-en';
@@ -8,6 +9,7 @@ import igbo from './in8/ig';
 import type { AudioStep, Story } from './types';
 
 const languages = [en, igbo];
+const meadow = requireAssetUrl('environment-reader-meadow-extension');
 function initialPage() {
   const id = new URLSearchParams(location.search).get('page');
   const found = pageIds.findIndex(page => page === id);
@@ -30,6 +32,9 @@ export default function App() {
   const [isOpen, setOpen] = useState(false);
   const [isReading, setReading] = useState(false);
   const [audioNotice, setAudioNotice] = useState('');
+  const [automatic, setAutomatic] = useState(() => localStorage.getItem('book-auto') !== 'false');
+  const options = useRef<HTMLDivElement>(null);
+  const sheet = useRef<HTMLDialogElement>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const player = useRef<HTMLAudioElement | null>(null);
   const queue = useRef(0);
@@ -52,10 +57,15 @@ export default function App() {
     const preload = new Image();
     preload.src = next.src;
   }, [index]);
-  useEffect(() => () => {
-    queue.current += 1;
-    window.speechSynthesis?.cancel();
-    player.current?.pause();
+  useEffect(() => {
+    const suspend = () => { if (document.hidden) stopReading(); };
+    document.addEventListener('visibilitychange', suspend);
+    return () => {
+      document.removeEventListener('visibilitychange', suspend);
+      queue.current += 1;
+      window.speechSynthesis?.cancel();
+      player.current?.pause();
+    };
   }, []);
 
   function stopReading() {
@@ -63,11 +73,11 @@ export default function App() {
     window.speechSynthesis?.cancel();
     player.current?.pause();
     setReading(false);
+    setAudioNotice('');
   }
   async function playClips(clips: AudioStep[]) {
     const run = ++queue.current;
     setReading(true);
-    setAudioNotice('');
     try {
       for (const clip of clips) {
         if (run !== queue.current) return;
@@ -118,11 +128,10 @@ export default function App() {
     if (Date.now() < ignoreTapUntil.current) return;
     stopReading();
     setOpen(!isOpen);
-    if (!isOpen) void playClips(text.audio.open);
+    if (!isOpen && automatic) void playClips(text.audio.open);
   }
   function show(nextIndex: number) {
     stopReading();
-    setAudioNotice('');
     setOpen(false);
     setIndex(nextIndex);
   }
@@ -132,13 +141,15 @@ export default function App() {
   }
   function back() { if (index > 0) show(index - 1); }
   function selectLanguage(language: Story) {
+    options.current?.hidePopover();
+    if (language.lang === lang.lang) return;
     localStorage.setItem('book-lang', language.lang);
     setLangCode(language.lang);
     show(index);
   }
   useEffect(() => {
     function keydown(event: KeyboardEvent) {
-      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.altKey || event.ctrlKey || event.metaKey || sheet.current?.open || options.current?.matches(':popover-open')) return;
       if (event.key === 'ArrowRight') { event.preventDefault(); next(); }
       if (event.key === 'ArrowLeft') { event.preventDefault(); back(); }
       if (event.key === 'Escape') stopReading();
@@ -147,14 +158,40 @@ export default function App() {
     return () => document.removeEventListener('keydown', keydown);
   });
 
-  return <div className="book-app">
-    <header className="book-header">
-      <div className="book-brand"><Icon name="book" /><div><h1>{lang.title}</h1><small>{lang.lang === 'en' ? 'A little game of hide-and-seek' : 'Akụkọ ụmụaka'}</small></div></div>
-      <p className="page-count">{index + 1} / {pageIds.length}{lang.lang === 'en' && <span>{scene.time}</span>}</p>
+  return <div className="book-app" data-page={text.id}>
+    <h1 className="sr-only">{lang.title}</h1>
+    <div className="meadow" aria-hidden="true" style={{ backgroundImage: `url("${meadow}")` }} />
+    <button className="control options-toggle" popoverTarget="options" aria-label="Book options">•••</button>
+    <div id="options" ref={options} popover="auto">
       <div className="languages" role="group" aria-label="Language">
         {languages.map(language => <button key={language.lang} lang={language.lang} aria-pressed={lang.lang === language.lang} onClick={() => selectLanguage(language)}>{language.name}</button>)}
       </div>
-    </header>
+      <label><input type="checkbox" checked={automatic} onChange={event => {
+        const enabled = event.target.checked;
+        localStorage.setItem('book-auto', String(enabled));
+        setAutomatic(enabled);
+        if (!enabled) stopReading();
+      }} />Automatic narration</label>
+      <button onClick={() => {
+        options.current?.hidePopover();
+        stopReading();
+        sheet.current?.showModal();
+      }}><Icon name="book" />Read text</button>
+      {isOpen && <button onClick={() => { options.current?.hidePopover(); toggle(); }}>
+        <Icon name="again" />{ui('again')}</button>}
+    </div>
+    <dialog ref={sheet} aria-labelledby="reading-title">
+      <form method="dialog"><button className="control" aria-label="Close">×</button></form>
+      <h2 id="reading-title">{lang.title}</h2>
+      {text.closed.value.map((line, i) => <p key={i}>{line}</p>)}
+      {isOpen && <>
+        {text.open.value.map((line, i) => <p key={i}>{line}</p>)}
+        <p>{text.sound.value}</p>
+        {text.ask.value && <p>{text.ask.value}</p>}
+        {text.reply.value && <p>{text.reply.value}</p>}
+        {last && <strong>{ui('theEnd')}</strong>}
+      </>}
+    </dialog>
     <main id="stage" className="book-shell"
       onTouchStart={event => { const touch = event.touches[0]; touchStart.current = touch ? { x: touch.clientX, y: touch.clientY } : null; }}
       onTouchEnd={event => {
@@ -174,19 +211,16 @@ export default function App() {
           void playClips([src]);
         }} />
     </main>
-    <footer className="book-footer">
+    <footer className="reading-controls" aria-label="Reading controls">
+      <button id="back" className="control arrow" disabled={index === 0} aria-label={ui('back')} onClick={back}><Icon name="back" /></button>
       <nav className="page-dots" aria-label="Story pages">
         {pageIds.map((id, pageIndex) => <button key={id} aria-label={lang.lang === 'en' ? `Page ${pageIndex + 1}: ${scenes.pages[id].label}` : `${pageIndex + 1} / ${pageIds.length}`}
           aria-current={index === pageIndex ? 'page' : undefined} onClick={() => show(pageIndex)}><i /></button>)}
       </nav>
-      <nav className="reading-controls" aria-label="Reading controls">
-        <button id="back" className="control arrow" disabled={index === 0} aria-label={ui('back')} onClick={back}><Icon name="back" /></button>
-        <button id="read" className="control read" aria-label={isReading ? (lang.lang === 'en' ? 'Stop reading' : 'Kwụsị') : ui('read')}
-          onClick={() => isReading ? stopReading() : read(isOpen)}><Icon name={isReading ? 'stop' : 'sound'} /><span>{isReading ? (lang.lang === 'en' ? 'Stop reading' : 'Kwụsị') : ui('read')}</span></button>
-        {isOpen && <button className="control again" aria-label={ui('again')} onClick={toggle}><Icon name="again" /></button>}
-        <button id="next" className="control arrow" aria-label={ui(restart ? 'restart' : 'next')} onClick={next}><Icon name={restart ? 'restart' : 'next'} /></button>
-      </nav>
-      <p className="book-hint" role="status">{audioNotice || (isOpen ? (lang.lang === 'en' ? 'Tap the flap to play again' : ui('again')) : ui('tap'))}</p>
+      <button id="read" className="control" aria-label={isReading ? (lang.lang === 'en' ? 'Stop reading' : 'Kwụsị') : ui('read')}
+        onClick={() => isReading ? stopReading() : read(isOpen)}><Icon name={isReading ? 'stop' : 'sound'} /></button>
+      <button id="next" className="control arrow" aria-label={ui(restart ? 'restart' : 'next')} onClick={next}><Icon name={restart ? 'restart' : 'next'} /></button>
+      <p className="book-hint" role="status">{audioNotice}</p>
     </footer>
     <div className="rotate" role="alert">
       <svg viewBox="0 0 100 100" aria-hidden="true"><rect x="25" y="13" width="50" height="74" rx="8" transform="rotate(30 50 50)" /><path d="M25 7Q5 17 9 42M8 33L9 43L19 39" fill="none" /></svg>

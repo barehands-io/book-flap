@@ -6,6 +6,17 @@ import org.junit.Test
 
 class FlapFrameTest {
     @Test
+    fun coopDoorSwingsFurtherButKeepsDisclosureTiming() {
+        val start = flapFrame(FlapPhase.Opening, 0, 800, door = true)
+        val finish = flapFrame(FlapPhase.Opening, 800, 800, door = true)
+        assertEquals(0f, start.answerOpacity, 0f)
+        assertEquals(-122f, finish.rotationDegrees, 0f)
+        assertEquals(1f, finish.answerOpacity, 0f)
+        assertEquals(FlapPhase.Open, FlapPhase.Opening.settled)
+        assertEquals(FlapPhase.Closed, FlapPhase.Closing.settled)
+    }
+
+    @Test
     fun openingKeepsClosedImageAndRevealsAnswerOnSchedule() {
         val start = flapFrame(FlapPhase.Opening, elapsedMs = 0, durationMs = 800)
         val beforeAnswer = flapFrame(FlapPhase.Opening, elapsedMs = 449, durationMs = 800)

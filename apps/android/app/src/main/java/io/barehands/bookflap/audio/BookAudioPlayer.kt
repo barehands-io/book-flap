@@ -11,17 +11,10 @@ import android.speech.tts.UtteranceProgressListener
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import io.barehands.bookflap.content.BookContent
-import io.barehands.bookflap.content.BookLocale
+import io.barehands.bookflap.content.AudioItem
 import java.util.Locale
 
 internal class BookAudioPlayer(context: Context) {
-    private sealed interface AudioItem {
-        data class Recording(val path: String) : AudioItem
-        data class Speech(val text: String, val language: String) : AudioItem
-        data class Unavailable(val isIgboSpeech: Boolean = false) : AudioItem
-    }
-
     private data class PendingSpeech(val text: String, val language: String, val token: Int, val index: Int)
 
     private val appContext = context.applicationContext
@@ -75,24 +68,9 @@ internal class BookAudioPlayer(context: Context) {
         })
     }
 
-    fun read(book: BookContent, locale: BookLocale, page: BookLocale.Page, open: Boolean) {
-        val steps = if (open) {
-            page.audio.open +
-                (if (page.showDialogue) page.audio.dialogue else emptyList()) +
-                page.audio.ending
-        } else {
-            page.audio.closed
-        }
-        play(book, locale, steps)
-    }
-
-    fun playAnimal(book: BookContent, locale: BookLocale) {
-        play(book, locale, listOf(BookLocale.AudioStep(effect = "primary")))
-    }
-
-    private fun play(book: BookContent, locale: BookLocale, steps: List<BookLocale.AudioStep>) {
+    fun play(sequence: List<AudioItem>) {
         stop()
-        items = steps.map { resolve(book, locale, it) }
+        items = sequence
         isReading = items.isNotEmpty()
         if (isReading) {
             requestAudioFocus()
@@ -120,33 +98,6 @@ internal class BookAudioPlayer(context: Context) {
         stop()
         closed = true
         textToSpeech.shutdown()
-    }
-
-    private fun resolve(
-        book: BookContent,
-        locale: BookLocale,
-        step: BookLocale.AudioStep,
-    ): AudioItem {
-        val language = locale.speechLang ?: locale.lang
-        step.recordingId?.let { id ->
-            val asset = book.assets[id]
-            if (asset?.available == true && asset.path != null) return AudioItem.Recording(asset.path)
-            step.fallbackText?.takeIf(String::isNotBlank)?.let {
-                return AudioItem.Speech(it, language)
-            }
-            return AudioItem.Unavailable(isIgboSpeech = language.startsWith("ig"))
-        }
-        step.say?.takeIf(String::isNotBlank)?.let { return AudioItem.Speech(it, language) }
-        step.effect?.let { effect ->
-            val id = when (effect) {
-                "primary" -> book.scene.audio.primaryEffectId
-                "secondary" -> book.scene.audio.secondaryEffectId
-                else -> null
-            }
-            val asset = id?.let(book.assets::get)
-            if (asset?.available == true && asset.path != null) return AudioItem.Recording(asset.path)
-        }
-        return AudioItem.Unavailable()
     }
 
     private fun playItem(token: Int, index: Int) {

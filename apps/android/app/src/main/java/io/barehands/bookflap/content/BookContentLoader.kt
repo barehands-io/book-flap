@@ -17,6 +17,7 @@ internal class BookContentLoader(private val assets: AssetManager) {
             manifest.schemaVersion == 1 &&
                 manifest.id.isNotBlank() &&
                 manifest.scenes.isNotEmpty() &&
+                manifest.scenes.mapNotNull { it.storyPageId }.distinct().size == manifest.scenes.size &&
                 manifest.scenes.map { it.id }.distinct().size == manifest.scenes.size,
             "The book manifest is unsupported or invalid.",
         )
@@ -40,51 +41,92 @@ internal class BookContentLoader(private val assets: AssetManager) {
             "The book is missing its default language.",
         )
 
-        val sceneIndex = manifest.scenes.indexOfFirst { it.storyPageId == "bush" }
-        requireContent(sceneIndex >= 0, "The bush page is missing from the book.")
-        val sceneEntry = manifest.scenes[sceneIndex]
+        val pages = manifest.scenes.map { loadPage(it, catalogById, locales) }
+        val ground = catalogById["environment-reader-meadow-extension"]
+            ?.takeIf { it.available && it.type == "environment" }?.path?.let {
+                try {
+                    assets.open(root + safePath(it)).use(BitmapFactory::decodeStream)
+                } catch (_: IOException) {
+                    null
+                }
+            }
+        return BookContent(manifest, pages, locales, ground)
+    }
+
+    private fun loadPage(
+        sceneEntry: BookManifest.ManifestEntry,
+        catalog: Map<String, AssetCatalog.Asset>,
+        locales: Map<String, BookLocale>,
+    ): BookContent.Page {
         val scene = decode<BookScene>(sceneEntry.file)
         requireContent(
             scene.schemaVersion == 1 &&
                 scene.id == sceneEntry.id &&
-                scene.storyPageId == "bush" &&
+                scene.storyPageId == sceneEntry.storyPageId &&
                 scene.rendering.activeMode == "painted-panels",
-            "The bush scene is invalid or does not use approved painted panels.",
+            "Invalid painted scene: ${sceneEntry.file}.",
         )
         validateGeometry(scene)
 
-        val panelId = scene.rendering.languagePanelVariants[manifest.defaultLocale]
-            ?: scene.rendering.panelAssetId
-        val panel = catalogById[panelId]
-        requireContent(
-            panel != null && panel.type == "scene-panels" && panel.available && panel.path != null,
-            "Required bush artwork is missing: $panelId",
-        )
-        val panelPath = panel?.path ?: throw BookContentException("Required bush artwork is missing: $panelId")
-        val sheet = decodePanel(panelPath, scene)
-        val closed: Bitmap
-        val open: Bitmap
-        try {
-            closed = crop(sheet, scene.rendering.panels.closed, scene.id)
-            open = crop(sheet, scene.rendering.panels.open, scene.id)
-        } finally {
-            sheet.recycle()
+        fun assetPath(id: String, type: String): String? {
+            val asset = catalog[id]?.takeIf { it.type == type }
+                ?: throw BookContentException("Unknown $type asset: $id")
+            return asset.path?.takeIf { asset.available }?.let(::safePath)
+        }
+
+        val rendering = scene.rendering
+        val panels = (rendering.languagePanelVariants.values + rendering.panelAssetId).distinct().associateWith { id ->
+            val path = assetPath(id, "scene-panels") ?: throw BookContentException("Missing artwork: $id")
+            val sheet = decodePanel(path, scene)
+            try {
+                BookContent.Panels(
+                    crop(sheet, rendering.panels.closed, scene.id),
+                    crop(sheet, rendering.panels.open, scene.id),
+                )
+            } finally {
+                sheet.recycle()
+            }
+        }
+
+        fun effect(id: String?): AudioItem.Recording {
+            val path = id?.let { assetPath(it, "sound-effect") }
+                ?: throw BookContentException("Missing sound effect in ${scene.id}.")
+            return AudioItem.Recording(path)
         }
 
         val editions = locales.mapValues { (language, locale) ->
-            locale.pages.singleOrNull { it.id == scene.storyPageId }
-                ?: throw BookContentException("The bush page is missing from $language.")
+            val page = locale.pages.singleOrNull { it.id == scene.storyPageId }
+                ?: throw BookContentException("Missing ${scene.storyPageId} in $language.")
+            requireContent(page.closed.isNotEmpty() && page.open.isNotEmpty(), "Empty ${page.id} in $language.")
+            val primary = scene.audio.languagePrimaryEffectIds[language] ?: scene.audio.primaryEffectId
+            val targets = buildList {
+                scene.layout.animalHotspot?.let { add(BookContent.SoundTarget(it, page.sound, effect(primary))) }
+                scene.layout.chickHotspots.forEach {
+                    add(BookContent.SoundTarget(it, page.reply, effect(scene.audio.secondaryEffectId)))
+                }
+            }
+            fun resolve(step: BookLocale.AudioStep): AudioItem {
+                val voice = locale.speechLang ?: language
+                val invalid = "Invalid audio instruction in ${page.id}."
+                requireContent(listOfNotNull(step.recordingId, step.effect, step.say).size == 1, invalid)
+                return when {
+                    step.recordingId != null -> assetPath(step.recordingId, "narration")?.let(AudioItem::Recording)
+                        ?: step.fallbackText?.takeIf(String::isNotBlank)?.let { AudioItem.Speech(it, voice) }
+                        ?: AudioItem.Unavailable(language == "ig")
+                    !step.say.isNullOrBlank() -> AudioItem.Speech(step.say, voice)
+                    step.effect == "primary" -> effect(primary)
+                    step.effect == "secondary" -> effect(scene.audio.secondaryEffectId)
+                    else -> throw BookContentException(invalid)
+                }
+            }
+            val dialogue = if (page.showDialogue) page.audio.dialogue else emptyList()
+            BookContent.Edition(
+                locale, page, panels.getValue(rendering.languagePanelVariants[language] ?: rendering.panelAssetId),
+                targets, page.audio.closed.map(::resolve),
+                (page.audio.open + dialogue + page.audio.ending).map(::resolve),
+            )
         }
-        return BookContent(
-            manifest = manifest,
-            scene = scene,
-            editions = editions,
-            locales = locales,
-            assets = catalogById,
-            closedPanel = closed,
-            openPanel = open,
-            sceneIndex = sceneIndex,
-        )
+        return BookContent.Page(scene, editions)
     }
 
     private inline fun <reified T> decode(path: String): T {
@@ -105,13 +147,13 @@ internal class BookContentLoader(private val assets: AssetManager) {
         val bitmap = try {
             assets.open(root + safePath(path)).use(BitmapFactory::decodeStream)
         } catch (error: IOException) {
-            throw BookContentException("Could not read bush artwork: $path", error)
-        } ?: throw BookContentException("Could not decode bush artwork: $path")
+            throw BookContentException("Could not read artwork: $path", error)
+        } ?: throw BookContentException("Could not decode artwork: $path")
         if (bitmap.width != scene.rendering.sourceCanvas.width ||
             bitmap.height != scene.rendering.sourceCanvas.height
         ) {
             bitmap.recycle()
-            throw BookContentException("Bush artwork dimensions do not match the scene.")
+            throw BookContentException("Artwork dimensions do not match ${scene.id}.")
         }
         return bitmap
     }
@@ -131,7 +173,8 @@ internal class BookContentLoader(private val assets: AssetManager) {
     private fun validateGeometry(scene: BookScene) {
         val layout = scene.layout
         val flap = scene.flap
-        val rectangles = listOfNotNull(layout.closedHotspot, layout.openHotspot, layout.answerBounds, layout.animalHotspot)
+        val rectangles = listOfNotNull(layout.closedHotspot, layout.openHotspot, layout.answerBounds, layout.animalHotspot) +
+            layout.chickHotspots
         val points = flap.prototypeClipPolygon + listOf(flap.hinge.point)
         requireContent(
             layout.coordinates == "normalized-top-left" &&
@@ -144,8 +187,8 @@ internal class BookContentLoader(private val assets: AssetManager) {
                 } &&
                 flap.prototypeClipPolygon.size >= 3 &&
                 points.all { point -> point.size == 2 && point.all { it in 0.0..1.0 } } &&
-                flap.hinge.edge == "bottom" &&
-                flap.motion.kind == "fold-down" &&
+                ((flap.hinge.edge == "bottom" && flap.motion.kind == "fold-down") ||
+                    (flap.hinge.edge == "left" && flap.motion.kind == "swing-left")) &&
                 flap.motion.durationMs > 0,
             "Invalid flap geometry in ${scene.id}.",
         )
