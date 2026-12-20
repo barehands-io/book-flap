@@ -17,7 +17,9 @@ book/
     clues/                       # Ears, horn, foot, tail, feather
     environment/                 # Sky, hills, path, grass, leaves, moon, sun, trees
     counting/                    # One ant, flower, butterfly, fruit, bird, firefly, cloud, star
+  assets/source/audio/en/        # English narration
   assets/source/audio/ig/        # Reserved for reviewed Igbo narration
+  assets/source/audio/sfx/       # Animal sounds
   scenes/                        # Neutral geometry, asset references, hinges, layer plans
   locales/                       # English/Igbo words and declarative audio sequences
   schemas/                       # JSON Schema contracts for other tools
@@ -37,10 +39,12 @@ The approved visual design is painted raster art. There are **49 named vector re
 - `npm run assets:bundle` writes a self-contained, framework-free content bundle to `output/book-bundle/`.
 - `npm run build` runs the asset checks before the existing web build.
 
-The web adapters are `src/bookAssets.ts`, `src/bookContent.ts`, and `src/paintedScenes.ts`. Story module import paths remain unchanged.
+The web adapters in `apps/web/src/` (`bookAssets.ts`, `bookContent.ts`, `paintedScenes.ts`) consume the generated bundle, not the authoring catalog.
 
 ## Native handoff
 
+Start with the [SwiftUI bush-page implementation plan](docs/swiftui-bush-page-plan.md). It fixes the approved appearance, resource loading, geometry, flap state, audio behavior and review gates for the first native page.
+
 The portable bundle has relative paths, normalized scene coordinates, source-pixel crops, and plain JSON. It contains current raster assets and audio; missing vectors have `available: false` and no file path. Swift and Kotlin code can decode these same definitions. Platform-specific vector export and rendering code is a later step; no native exports are claimed yet.
 
-Referenced narration and sound-effect source files remain in `assets/audio/`, with canonical IDs and portable bundle filenames in the catalog. Approved painted files live in this library. Superseded artwork, old layouts and their unused source modules have been removed from the project; the current book and approved review proofs are retained.
+The source catalog uses `pathBase: "book-root"`: `sourcePath` and `authoringPath` are relative to this folder, not to the repository or the catalog file. `bundlePath` is the destination relative to the exported bundle. In the generated catalog, use `path` only when `available` is true.

@@ -17,7 +17,7 @@
       "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
     },
     "pathBase": {
-      "const": "repository-root"
+      "const": "book-root"
     },
     "assets": {
       "type": "array",

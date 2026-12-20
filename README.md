@@ -1,10 +1,18 @@
 # Book Game: Where is the hen?
 
-A lift-the-flap picture book for children aged 5 and under, built as a web page first.
+A lift-the-flap picture book for children aged 5 and under. The content is shared across platforms; React is the first reader.
+
+## Project layout
+
+- [book/](book/) is the source of truth. Edit story text, scenes, artwork and recordings here.
+- [scripts/](scripts/) validates the source and exports the portable book.
+- [output/book-bundle/](output/book-bundle/) is generated. The web reader uses this bundle, and a Swift, Kotlin or TV reader can package the same folder. Start at `manifest.json`; resolve media IDs through `assets/catalog.json` relative to the bundle root.
+- [apps/web/](apps/web/) contains the React reader. Keep platform-specific rendering and controls in the reader, not in the shared book.
+- [SwiftUI bush-page plan](book/docs/swiftui-bush-page-plan.md) defines the first native milestone and the handoff contract for agents implementing it.
 
 ## Run it
 
-With Node.js 20.19+ (20.x) or 22.12+ installed, run:
+With Node.js 20.19+ (20.x) or 22.12+ installed, run from the repository root:
 
 ```sh
 npm ci
@@ -14,31 +22,32 @@ npm run dev
 Open the local URL printed by Vite. Run `npm run typecheck` to check TypeScript,
 `npm run build` to type-check and generate `dist/`,
 and `npm run preview` to serve the production build locally.
+Development and type checking regenerate the bundle automatically. To prepare the book without building React, use `npm run assets:bundle`.
 
 ## Current HTML book
 
 The home page now uses the approved painted designs as an interactive five-page book. Tap a hiding place to reveal the animal and the HTML response text; tap its back to close it. Page dots, arrows, keyboard arrows and horizontal swipes change pages. “Read to me” starts narration, “Stop reading” cancels it, and the final page restarts the story. URLs such as `/?page=grass` open a particular page.
 
-- [The shared book library](book/README.md) owns stable asset IDs, scene geometry, story text, audio references and the vector-redraw inventory. `src/paintedScenes.ts` adapts that data for the web.
-- `src/BookPage.tsx` uses native SVG viewports for the closed/open painted panels and a clipped front animation. Story text remains HTML and supports the language switch.
+- [The shared book library](book/README.md) owns stable asset IDs, scene geometry, story text, audio references and the vector-redraw inventory. `apps/web/src/paintedScenes.ts` adapts that data for the web.
+- `apps/web/src/BookPage.tsx` uses native SVG viewports for the closed/open painted panels and a clipped front animation. Story text remains HTML and supports the language switch.
 - `book/assets/source/raster/` contains the approved painted PNG masters and generation prompts; `book/assets/runtime/raster/` contains descriptively named JPEG runtime assets.
 - The English ending uses the hen artwork; the existing Igbo rooster edition uses its matching rooster variant. The changed English coop question uses browser narration pending a replacement recording. Igbo speech requires recordings or an installed Igbo browser voice; otherwise available animal sounds still play.
 - The original closed/open design review remains at `/output/design/index.html` in development.
 
 ## Folders
 
-- `index.html` and `src/main.tsx` – Vite entry and React mount
-- `book/locales/en.json` – **all the English words**, one entry per page. `src/in8/story-en.ts` keeps the existing import path stable.
+- `apps/web/index.html` and `apps/web/src/main.tsx` – Vite entry and React mount
+- `book/locales/en.json` – **all the English words**, one entry per page.
   Set `showDialogue: false` on a page to skip the question, reply and their `audio.dialogue` clips. The reveal, animal sound and ending still play. Other languages inherit this setting unless they override it.
-- `book/locales/ig.json` – Igbo draft and recording fallbacks. `src/in8/ig.ts` loads this shared file. Add reviewed recordings under `book/assets/source/audio/ig/` using the reserved IDs in the catalog; missing recordings use a matching device voice when available.
-- `src/App.tsx` – navigation, language switch and read-aloud
-- `src/BookPage.tsx` – artwork, flap and reveal animations
-- `src/story.ts` – page text and English fallback
-- `src/types.ts` – shared story, page and artwork types
-- `src/global.css` – shared colors, base layout and reduced motion
-- `src/App.css` – language switch, page dots, stage and controls
-- `src/BookPage.css` – the approved painted page layout and reveal animation
-- `assets/audio/` – referenced narration recordings and animal sounds
+- `book/locales/ig.json` – Igbo draft and recording fallbacks. Add reviewed recordings under `book/assets/source/audio/ig/` using the reserved IDs in the catalog; missing recordings use a matching device voice when available.
+- `apps/web/src/App.tsx` – navigation, language switch and read-aloud
+- `apps/web/src/BookPage.tsx` – artwork, flap and reveal animations
+- `apps/web/src/story.ts` – page text and English fallback
+- `apps/web/src/types.ts` – web story and playback types
+- `apps/web/src/global.css` – shared colors, base layout and reduced motion
+- `apps/web/src/App.css` – language switch, page dots, stage and controls
+- `apps/web/src/BookPage.css` – the approved painted page layout and reveal animation
+- `book/assets/source/audio/` – referenced narration recordings and animal sounds
 - `script.md` – the story, page by page
 
 ## Reuse and vector production

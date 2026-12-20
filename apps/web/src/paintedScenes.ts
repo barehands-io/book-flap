@@ -1,10 +1,5 @@
 // Web adapter for the portable book package. JSON contains no CSS or framework code.
-import manifest from '../book/manifest.json';
-import bush from '../book/scenes/scene-bush-morning.json';
-import tree from '../book/scenes/scene-mango-tree-midday.json';
-import grass from '../book/scenes/scene-tall-grass-afternoon.json';
-import basket from '../book/scenes/scene-basket-sunset.json';
-import coop from '../book/scenes/scene-chicken-coop-night.json';
+import manifest from '../../../output/book-bundle/manifest.json';
 import { requireAssetUrl } from './bookAssets';
 import type { StoryPage } from './types';
 
@@ -44,7 +39,14 @@ interface SharedScene {
 }
 const percent = (value: number) => Math.round(value * 100_000_000) / 1_000_000;
 const percentRect = (rect: number[]) => rect.map(percent) as unknown as Rect;
-const sources = [bush, tree, grass, basket, coop] as SharedScene[];
+const sceneFiles = import.meta.glob<SharedScene>('../../../output/book-bundle/scenes/*.json', {
+  eager: true, import: 'default',
+});
+const sources = manifest.scenes.map(entry => {
+  const scene = sceneFiles[`../../../output/book-bundle/${entry.file}`];
+  if (!scene || scene.storyPageId !== entry.storyPageId) throw new Error(`Invalid scene: ${entry.file}`);
+  return scene;
+});
 
 function adapt(scene: SharedScene): PaintedScene {
   const variant = scene.rendering.languagePanelVariants.ig;

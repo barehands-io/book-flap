@@ -3,10 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "typecheck": "tsc --noEmit",
-    "build": "npm run assets:check && npm run typecheck && vite build",
-    "preview": "vite preview",
+    "dev": "vite apps/web",
+    "typecheck": "npm run assets:bundle && tsc -p apps/web --noEmit",
+    "build": "npm run typecheck && vite build apps/web",
+    "preview": "vite preview apps/web",
     "assets:check": "node scripts/validate-book.mjs",
     "assets:bundle": "node scripts/bundle-book.mjs"
   },

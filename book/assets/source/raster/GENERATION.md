@@ -6,7 +6,7 @@ These approved text-free PNG masters and their JPEG runtime files were moved int
 
 Created with the built-in image generation tool from the approved studies in `output/design/`. The `*-source.png` files are the text-free masters; `.jpg` files are format-converted runtime assets. Originals are preserved. The Igbo coop variant retains the existing rooster story.
 
-Native SVG viewports in `src/paintedScenes.ts` select the closed and open panels without modifying the source pictures. `BookPage.tsx` places HTML questions, answers and accessible button targets over those viewports. The opening animation uses a clipped copy of the closed panel over the transitioning painted states.
+The web adapter in `apps/web/src/paintedScenes.ts` selects the closed and open panels without modifying the source pictures. `BookPage.tsx` places HTML questions, answers and accessible button targets over SVG viewports. The opening animation uses a clipped copy of the closed panel over the transitioning painted states.
 
 ## Final prompts
 

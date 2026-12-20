@@ -1,5 +1,5 @@
-import english from '../book/locales/en.json';
-import igbo from '../book/locales/ig.json';
+import english from '../../../output/book-bundle/locales/en.json';
+import igbo from '../../../output/book-bundle/locales/ig.json';
 import { assetUrl, requireAssetUrl } from './bookAssets';
 import type { AudioStep, Story, StoryPage } from './types';
 

@@ -34,6 +34,7 @@ export async function validateBook(root = repositoryRoot) {
   check(manifest.schemaVersion === 1, 'Unsupported book schema version');
   const catalog = await readJson(safePath(bookRoot, manifest.assetCatalog));
   check(catalog.schemaVersion === 1 && Array.isArray(catalog.assets), 'Invalid asset catalog');
+  check(catalog.pathBase === 'book-root', 'Catalog source paths must be relative to book/');
   unique(catalog.assets.map(a => a.id), 'asset ID');
   unique(catalog.assets.filter(a => a.bundlePath).map(a => a.bundlePath), 'bundle path');
   const byId = new Map(catalog.assets.map(asset => [asset.id, asset]));
@@ -41,11 +42,11 @@ export async function validateBook(root = repositoryRoot) {
   for (const asset of catalog.assets) {
     check(idPattern.test(asset.id), `Invalid asset ID: ${asset.id}`);
     check(['approved-raster','approved-vector','recorded','reference','exploration','planned','draft-vector','needs-recording','deprecated'].includes(asset.status), `Unknown asset status: ${asset.id}`);
-    if (asset.authoringPath) safePath(root, asset.authoringPath);
-    if (asset.bundlePath) safePath(root, asset.bundlePath);
+    if (asset.authoringPath) safePath(bookRoot, asset.authoringPath);
+    if (asset.bundlePath) safePath(bookRoot, asset.bundlePath);
     if (runtimeStatuses.has(asset.status)) check(asset.sourcePath && asset.bundlePath, `Runtime asset lacks a file or bundle path: ${asset.id}`);
     if (asset.sourcePath) {
-      const source = safePath(root, asset.sourcePath);
+      const source = safePath(bookRoot, asset.sourcePath);
       const stat = await fs.stat(source).catch(() => fail(`Missing source file: ${asset.id} → ${asset.sourcePath}`));
       check(stat.isFile() && stat.size > 0, `Asset is empty or not a file: ${asset.id}`);
       if (asset.status === 'approved-vector') {
@@ -92,7 +93,7 @@ export async function validateBook(root = repositoryRoot) {
     const back = assetRef(scene.flap.backAssetId, scene.id);
     if (front.status === 'approved-vector' && back.status === 'approved-vector') {
       const outline = async asset => {
-        const svg = await fs.readFile(safePath(root, asset.sourcePath),'utf8');
+        const svg = await fs.readFile(safePath(bookRoot, asset.sourcePath),'utf8');
         const tag = svg.match(/<path\b[^>]*\bid=["']cut-outline["'][^>]*>/)?.[0];
         const d = tag?.match(/\bd=["']([^"']+)["']/)?.[1];
         check(d,`Missing cut-outline path: ${asset.id}`);
