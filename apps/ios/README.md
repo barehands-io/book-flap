@@ -46,6 +46,26 @@ The sections below document the original bush milestone. Screenshots are
 local review artifacts, not tracked files. `testWholeBook` also attaches
 the four additional reveals and the Igbo ending to the Xcode test report.
 
+## Internal TestFlight
+
+Use the KATALYST TECHNOLOGIES team in Xcode and an App Store Connect
+record for `io.barehands.BookFlap`. Prepare content first. From the root:
+
+```sh
+xcodebuild archive -project apps/ios/BookFlap.xcodeproj -scheme BookFlap \
+  -configuration Release -destination 'generic/platform=iOS' \
+  -archivePath output/ios/DerivedData/BookFlap.xcarchive -allowProvisioningUpdates
+```
+
+The next command uploads to Apple for internal testing only. Xcode manages
+the upload build number. It does not submit the app for public release.
+
+```sh
+xcodebuild -exportArchive -archivePath output/ios/DerivedData/BookFlap.xcarchive \
+  -exportOptionsPlist apps/ios/TestFlight.plist \
+  -exportPath output/ios/DerivedData/TestFlight -allowProvisioningUpdates
+```
+
 ## Gate 2: static previews
 
 Turn a narrow phone sideways. The app bundles [Literata](https://github.com/google/fonts/tree/main/ofl/literata)

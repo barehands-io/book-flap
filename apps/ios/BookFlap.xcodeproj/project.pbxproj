@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		139CE679C9DA9119211E31F1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 76B129B256B4D71571B46364 /* Assets.xcassets */; };
 		180E0A291348A2358A54BDED /* BushTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57BB3E4A42275F4BA34848C6 /* BushTests.swift */; };
 		2A4BF8C7A3D424721C0EF432 /* BookAudioPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDAA43C72DD31BC602CECD36 /* BookAudioPlayer.swift */; };
 		450D2583B88BA92EBA3D37E3 /* BookReaderModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CCB6143CD2B6B7DEB1002EA /* BookReaderModel.swift */; };
@@ -56,6 +57,7 @@
 		5CCB6143CD2B6B7DEB1002EA /* BookReaderModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookReaderModel.swift; sourceTree = "<group>"; };
 		638FADE1354D592ACA774D26 /* Literata.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Literata.ttf; sourceTree = "<group>"; };
 		71A60688114A441315C2346A /* BookReaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookReaderView.swift; sourceTree = "<group>"; };
+		76B129B256B4D71571B46364 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		97CB5083971D07D4C582EF92 /* SceneTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneTests.swift; sourceTree = "<group>"; };
 		9FB4C1795754EFC9AC66B544 /* BookContent */ = {isa = PBXFileReference; lastKnownFileType = folder; name = BookContent; path = ../../output/ios/BookContent; sourceTree = SOURCE_ROOT; };
 		A46A8A32490E12DDAC6CEA24 /* BookFlapApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookFlapApp.swift; sourceTree = "<group>"; };
@@ -145,6 +147,7 @@
 		C14761E9E6F278598053F377 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				76B129B256B4D71571B46364 /* Assets.xcassets */,
 				FFECA44E52E642837C373CE3 /* Fonts */,
 			);
 			path = Resources;
@@ -233,7 +236,17 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
+					2A6BD15E0B7E97DA5C48174B = {
+						DevelopmentTeam = GBV37LL24L;
+						ProvisioningStyle = Automatic;
+					};
+					BDE9D84C9CBF3F3823A4AE2C = {
+						DevelopmentTeam = GBV37LL24L;
+						ProvisioningStyle = Automatic;
+					};
 					E20E5BC37544917FF764AF68 = {
+						DevelopmentTeam = GBV37LL24L;
+						ProvisioningStyle = Automatic;
 						TestTargetID = BDE9D84C9CBF3F3823A4AE2C;
 					};
 				};
@@ -264,6 +277,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				139CE679C9DA9119211E31F1 /* Assets.xcassets in Resources */,
 				DFF5EDC14B85C0D9C2B0FA56 /* BookContent in Resources */,
 				F883B005B404905275D3B335 /* Literata.ttf in Resources */,
 				E391A06F567EBCBAF094210D /* OFL.txt in Resources */,
@@ -357,8 +371,10 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = GBV37LL24L;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -426,6 +442,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
 				INFOPLIST_FILE = BookFlap/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -434,6 +451,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = io.barehands.BookFlap;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -473,8 +491,10 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = GBV37LL24L;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -519,6 +539,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
 				INFOPLIST_FILE = BookFlap/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -527,6 +548,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = io.barehands.BookFlap;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
