@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Where Is the Hen? · Art review</title>
+  <style>
+    :root { color-scheme: light; font-family: Georgia, serif; color: #423d2f; background: #f5f0e6; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; cursor: pointer; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #527955; outline-offset: 4px; }
+    header { padding: 20px 28px; border-bottom: 1px solid #dfd7c6; display: flex; justify-content: space-between; align-items: center; gap: 24px; background: #fffaf1; }
+    .eyebrow { margin: 0 0 4px; font: 11px/1.4 system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #7b7966; }
+    h1 { margin: 0; font-weight: 400; font-size: 25px; }
+    header > p { margin: 0; color: #77715f; font: 13px/1.5 system-ui, sans-serif; }
+    .layout { display: grid; grid-template-columns: 244px minmax(0, 1fr); min-height: calc(100dvh - 90px); }
+    aside { padding: 24px 18px; border-right: 1px solid #dfd7c6; display: flex; flex-direction: column; gap: 24px; }
+    nav { display: grid; gap: 8px; }
+    .page-button { display: flex; align-items: center; gap: 12px; padding: 11px; border: 1px solid transparent; border-radius: 12px; text-align: left; color: inherit; background: transparent; }
+    .page-button:hover { background: #ebe8d8; }
+    .page-button[aria-current="page"] { background: #e6ecd8; border-color: #bdc9a7; }
+    .page-button img { width: 46px; height: 51px; object-fit: cover; border-radius: 5px; }
+    .page-button strong { display: block; font-weight: 400; font-size: 17px; }
+    .page-button small { display: block; margin-top: 4px; font: 11px system-ui, sans-serif; color: #7c7868; }
+    .aside-note { margin: auto 8px 0; font: 12px/1.7 system-ui, sans-serif; color: #77715f; }
+    main { min-width: 0; padding: 18px 24px 24px; }
+    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1180px; margin: 0 auto 14px; }
+    #scene-caption { margin: 0; font: 13px/1.5 system-ui, sans-serif; color: #77715f; }
+    .actions { display: flex; gap: 8px; flex-shrink: 0; }
+    .actions button, .actions a { padding: 8px 12px; border-radius: 8px; border: 1px solid #d4ccb9; background: #fffaf1; color: inherit; font: 12px system-ui, sans-serif; text-decoration: none; }
+    .actions button:hover, .actions a:hover { background: #e6ecd8; }
+    figure { margin: 0; display: flex; flex-direction: column; align-items: center; }
+    #proof { display: block; max-width: 100%; max-height: calc(100dvh - 176px); width: auto; height: auto; box-shadow: 0 8px 28px #61523b12; border-radius: 4px; }
+    .enlarged #proof { max-height: none; width: min(100%, 1200px); }
+    figcaption { margin: 12px 0 0; color: #77715f; font: 11px/1.5 system-ui, sans-serif; text-align: center; }
+    @media (max-width: 760px) {
+      header { padding: 16px; }
+      h1 { font-size: 22px; }
+      header > p { display: none; }
+      .layout { display: block; }
+      aside { padding: 10px; border-right: 0; border-bottom: 1px solid #dfd7c6; }
+      nav { display: flex; overflow-x: auto; }
+      .page-button { flex: 0 0 auto; padding: 9px 12px; }
+      .page-button img, .page-button small, .aside-note { display: none; }
+      .page-button strong { font-size: 14px; }
+      main { padding: 14px 10px 24px; }
+      .toolbar { align-items: flex-start; }
+      #scene-caption { max-width: 44%; font-size: 11px; }
+      .actions { gap: 5px; }
+      .actions button, .actions a { padding: 8px; font-size: 11px; }
+      #proof { max-height: none; width: 100%; }
+    }
+    @media print {
+      header, aside, .toolbar, figcaption { display: none; }
+      .layout { display: block; }
+      main { padding: 0; }
+      #proof { max-height: none; max-width: 100%; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div><p class="eyebrow">Five pages · Closed &amp; open</p><h1>Where Is the Hen?</h1></div>
+    <p>A little journey from morning to moonlight.</p>
+  </header>
+  <div class="layout">
+    <aside>
+      <nav aria-label="Choose a page">
+        <button class="page-button" data-page="0"><img src="bush-page-study.png" alt=""><span><strong>1. The bush</strong><small>Morning · Pig</small></span></button>
+        <button class="page-button" data-page="1"><img src="tree-page-study.png" alt=""><span><strong>2. The mango tree</strong><small>Midday · Goat</small></span></button>
+        <button class="page-button" data-page="2"><img src="grass-page-study.png" alt=""><span><strong>3. The tall grass</strong><small>Afternoon · Duck</small></span></button>
+        <button class="page-button" data-page="3"><img src="basket-page-study.png" alt=""><span><strong>4. The basket</strong><small>Sunset · Kitten</small></span></button>
+        <button class="page-button" data-page="4"><img src="coop-page-study.png" alt=""><span><strong>5. The chicken coop</strong><small>Moonlight · Hen &amp; chicks</small></span></button>
+      </nav>
+      <p class="aside-note">Each sheet shows the hiding place closed above and the discovery below.<br><br>Use the left and right arrow keys to turn pages.</p>
+    </aside>
+    <main>
+      <div class="toolbar">
+        <p id="scene-caption" aria-live="polite"></p>
+        <div class="actions">
+          <button id="previous" aria-label="Previous page">←</button>
+          <button id="next" aria-label="Next page">→</button>
+          <button id="zoom" aria-pressed="false">Enlarge</button>
+          <a id="original" href="bush-page-study.png" target="_blank" rel="noopener">Open image ↗</a>
+        </div>
+      </div>
+      <figure>
+        <img id="proof" src="bush-page-study.png" alt="">
+        <figcaption id="proof-caption"></figcaption>
+      </figure>
+    </main>
+  </div>
+  <script>
+    const pages = [
+      { id: 'bush', file: 'bush-page-study.png', title: 'Morning in the flowering thicket', caption: 'Two little ears. A leafy flap. A pig beside a muddy puddle.', alt: 'Closed and open bush page: pink ears peek above a leafy bush; the lowered flap reveals a smiling pink pig beside a muddy puddle.' },
+      { id: 'tree', file: 'tree-page-study.png', title: 'A shady spot beneath the mango tree', caption: 'The low leaves fold away; the mango tree stays rooted around the goat.', alt: 'Closed and open mango tree page: a horn and ear peek from low foliage; the lowered leaves reveal a cream goat among the roots. Four mangoes and six birds decorate the scene.' },
+      { id: 'grass', file: 'grass-page-study.png', title: 'A rustle in the afternoon meadow', caption: 'The approved grass design, with a little orange foot and a cheerful duck.', alt: 'Closed and open grass page: an orange foot peeks from a broad grass patch; the lowered flap reveals a smiling cream duck in a green meadow clearing beside a path of ants.' },
+      { id: 'basket', file: 'basket-page-study.png', title: 'A game of hide-and-seek at sunset', caption: 'A curling tail gives the kitten away as the fireflies begin to glow.', alt: 'Closed and open sunset basket page: two ears and a striped tail peek from a woven basket with a sage cloth; lowering the basket reveals a playful ginger kitten.' },
+      { id: 'coop', file: 'coop-page-study.png', title: 'Home together under the moonlight', caption: 'A feather beneath the door. A mother hen and three chicks safe inside.', alt: 'Closed and open nighttime coop page: a feather peeks beneath a closed wooden door; the door opens sideways to reveal a mother hen and three yellow chicks in straw beneath eight stars.' },
+    ];
+    const proof = document.querySelector('#proof');
+    const original = document.querySelector('#original');
+    const buttons = [...document.querySelectorAll('[data-page]')];
+    let index = 0;
+    function show(nextIndex, setHash = true) {
+      index = (nextIndex + pages.length) % pages.length;
+      const page = pages[index];
+      proof.src = page.file;
+      proof.alt = page.alt;
+      original.href = page.file;
+      document.querySelector('#scene-caption').textContent = `${index + 1} / 5 · ${page.title}`;
+      document.querySelector('#proof-caption').textContent = page.caption;
+      buttons.forEach((button, i) => {
+        if (i === index) button.setAttribute('aria-current', 'page');
+        else button.removeAttribute('aria-current');
+      });
+      if (setHash) history.replaceState(null, '', '#' + page.id);
+    }
+    function fromHash() {
+      const match = pages.findIndex(page => '#' + page.id === location.hash);
+      show(match < 0 ? 0 : match, false);
+    }
+    buttons.forEach(button => button.addEventListener('click', () => show(Number(button.dataset.page))));
+    document.querySelector('#previous').addEventListener('click', () => show(index - 1));
+    document.querySelector('#next').addEventListener('click', () => show(index + 1));
+    document.querySelector('#zoom').addEventListener('click', event => {
+      const enlarged = document.body.classList.toggle('enlarged');
+      event.currentTarget.setAttribute('aria-pressed', String(enlarged));
+      event.currentTarget.textContent = enlarged ? 'Fit page' : 'Enlarge';
+    });
+    document.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.key === 'ArrowRight') { event.preventDefault(); show(index + 1); }
+      if (event.key === 'ArrowLeft') { event.preventDefault(); show(index - 1); }
+    });
+    addEventListener('hashchange', fromHash);
+    fromHash();
+  </script>
+</body>
+</html>

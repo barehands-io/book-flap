@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "id": "scene-chicken-coop-night",
+  "storyPageId": "pen",
+  "labels": {
+    "en": {
+      "title": "The chicken coop",
+      "time": "Moonlight",
+      "revealDescription": "A mother hen and three little chicks snuggled in straw inside their cozy wooden coop."
+    }
+  },
+  "night": true,
+  "rendering": {
+    "activeMode": "painted-panels",
+    "panelAssetId": "scene-chicken-coop-night-panels",
+    "languagePanelVariants": {
+      "ig": "scene-chicken-coop-night-panels-rooster"
+    },
+    "sourceCanvas": {
+      "width": 1199,
+      "height": 1312
+    },
+    "panels": {
+      "closed": [
+        16,
+        47,
+        1166,
+        513
+      ],
+      "open": [
+        16,
+        618,
+        1166,
+        668
+      ]
+    }
+  },
+  "layout": {
+    "coordinates": "normalized-top-left",
+    "closedHotspot": [
+      0.63,
+      0.37,
+      0.23,
+      0.56
+    ],
+    "openHotspot": [
+      0.37,
+      0.31,
+      0.24,
+      0.5
+    ],
+    "answerBounds": [
+      0.38,
+      0.34,
+      0.21,
+      0.44
+    ]
+  },
+  "flap": {
+    "hinge": {
+      "edge": "left",
+      "point": [
+        0.635,
+        0.68
+      ]
+    },
+    "motion": {
+      "kind": "swing-left",
+      "durationMs": 800
+    },
+    "prototypeClipPolygon": [
+      [
+        0.635,
+        0.9
+      ],
+      [
+        0.635,
+        0.5
+      ],
+      [
+        0.66,
+        0.42
+      ],
+      [
+        0.73,
+        0.38
+      ],
+      [
+        0.8,
+        0.42
+      ],
+      [
+        0.845,
+        0.51
+      ],
+      [
+        0.845,
+        0.9
+      ]
+    ],
+    "frontAssetId": "flap-coop-door-front",
+    "backAssetId": "flap-coop-door-back"
+  },
+  "audio": {
+    "primaryEffectId": "sound-hen-cluck",
+    "secondaryEffectId": "sound-chicks-cheep"
+  },
+  "vectorPlan": {
+    "status": "redraw-required",
+    "layers": [
+      {
+        "assetId": "environment-sky",
+        "role": "background",
+        "zIndex": 0,
+        "visibility": "always",
+        "placement": null
+      },
+      {
+        "assetId": "environment-rolling-hills",
+        "role": "background",
+        "zIndex": 1,
+        "visibility": "always",
+        "placement": null
+      },
+      {
+        "assetId": "environment-meadow-ground",
+        "role": "ground",
+        "zIndex": 2,
+        "visibility": "always",
+        "placement": null
+      },
+      {
+        "assetId": "prop-chicken-coop-shell",
+        "role": "fixed-prop",
+        "zIndex": 10,
+        "visibility": "always",
+        "placement": null
+      },
+      {
+        "assetId": "prop-nest-straw",
+        "role": "fixed-prop",
+        "zIndex": 10,
+        "visibility": "always",
+        "placement": null
+      },
+      {
+        "assetId": "character-hen-nesting",
+        "role": "character",
+        "zIndex": 20,
+        "visibility": "open",
+        "placement": null
+      },
+      {
+        "assetId": "character-rooster-nesting",
+        "role": "character-variant",
+        "zIndex": 20,
+        "visibility": "open",
+        "language": "ig",
+        "placement": null
+      },
+      {
+        "instanceId": "chick-1",
+        "assetId": "character-chick-nestled",
+        "role": "character",
+        "zIndex": 21,
+        "visibility": "open",
+        "placement": null
+      },
+      {
+        "instanceId": "chick-2",
+        "assetId": "character-chick-standing",
+        "role": "character",
+        "zIndex": 22,
+        "visibility": "open",
+        "placement": null
+      },
+      {
+        "instanceId": "chick-3",
+        "assetId": "character-chick-standing",
+        "role": "character",
+        "zIndex": 23,
+        "visibility": "open",
+        "placement": null
+      },
+      {
+        "assetId": "clue-hen-feather",
+        "role": "clue",
+        "zIndex": 30,
+        "visibility": "closed",
+        "placement": null
+      },
+      {
+        "assetId": "flap-coop-door-front",
+        "role": "flap-front",
+        "zIndex": 40,
+        "visibility": "closed",
+        "placement": null
+      },
+      {
+        "assetId": "flap-coop-door-back",
+        "role": "flap-back",
+        "zIndex": 40,
+        "visibility": "open",
+        "placement": null
+      },
+      {
+        "assetId": "environment-foreground-leaves",
+        "role": "foreground",
+        "zIndex": 50,
+        "visibility": "always",
+        "placement": null
+      }
+    ],
+    "countingGroups": [
+      {
+        "assetId": "counting-star",
+        "count": 8,
+        "instances": null
+      }
+    ]
+  }
+}

@@ -15,41 +15,36 @@ Open the local URL printed by Vite. Run `npm run typecheck` to check TypeScript,
 `npm run build` to type-check and generate `dist/`,
 and `npm run preview` to serve the production build locally.
 
+## Current HTML book
+
+The home page now uses the approved painted designs as an interactive five-page book. Tap a hiding place to reveal the animal and the HTML response text; tap its back to close it. Page dots, arrows, keyboard arrows and horizontal swipes change pages. “Read to me” starts narration, “Stop reading” cancels it, and the final page restarts the story. URLs such as `/?page=grass` open a particular page.
+
+- [The shared book library](book/README.md) owns stable asset IDs, scene geometry, story text, audio references and the vector-redraw inventory. `src/paintedScenes.ts` adapts that data for the web.
+- `src/BookPage.tsx` uses native SVG viewports for the closed/open painted panels and a clipped front animation. Story text remains HTML and supports the language switch.
+- `book/assets/source/raster/` contains the approved painted PNG masters and generation prompts; `book/assets/runtime/raster/` contains descriptively named JPEG runtime assets.
+- The English ending uses the hen artwork; the existing Igbo rooster edition uses its matching rooster variant. The changed English coop question uses browser narration pending a replacement recording. Igbo speech requires recordings or an installed Igbo browser voice; otherwise available animal sounds still play.
+- The original closed/open design review remains at `/output/design/index.html` in development.
+
 ## Folders
 
 - `index.html` and `src/main.tsx` – Vite entry and React mount
-- `src/in8/story-en.ts` – **all the English words**, one entry per page. Edit text here.
+- `book/locales/en.json` – **all the English words**, one entry per page. `src/in8/story-en.ts` keeps the existing import path stable.
   Set `showDialogue: false` on a page to skip the question, reply and their `audio.dialogue` clips. The reveal, animal sound and ending still play. Other languages inherit this setting unless they override it.
-- `src/in8/ig.ts` – Igbo draft. Add the MP3s listed in [the recording brief](src/in8/igbo.md) under `assets/audio/ig/`, plus `crow.mp3` for the rooster. Missing clips use an Igbo browser voice if available, otherwise only available effects play.
-- `src/scenes.ts` – which pictures each page uses and where they sit. Pages without art show placeholders.
+- `book/locales/ig.json` – Igbo draft and recording fallbacks. `src/in8/ig.ts` loads this shared file. Add reviewed recordings under `book/assets/source/audio/ig/` using the reserved IDs in the catalog; missing recordings use a matching device voice when available.
 - `src/App.tsx` – navigation, language switch and read-aloud
 - `src/BookPage.tsx` – artwork, flap and reveal animations
 - `src/story.ts` – page text and English fallback
 - `src/types.ts` – shared story, page and artwork types
 - `src/global.css` – shared colors, base layout and reduced motion
 - `src/App.css` – language switch, page dots, stage and controls
-- `src/BookPage.css` – page layout, dialogue and page turns
-- `src/artwork.css` – animals, hiding spots, placeholders and reveal effects
-- `src/flap.css` – flap faces, hint and opening animation
+- `src/BookPage.css` – the approved painted page layout and reveal animation
+- `assets/audio/` – referenced narration recordings and animal sounds
 - `script.md` – the story, page by page
-- `assets/svg/` – background, hiding spots and animals for all five pages
-- `assets/pages/` – full page drawings (Page 3, the duck, two options)
-- [Background pieces](assets/svg/background/) – transparent SVGs for the sun, clouds, trees, flowers, foliage and grass. The original scene is unchanged.
-- `assets/reference/` – original pig pages (English and Ijaw), goat page drawings, sprite preview, duck and grass cut-outs
 
-## Next steps
+## Reuse and vector production
 
-- **Next up: interactive counting.** Each page's background has things to count painted in (1 bush: 2 red flowers, 3 butterflies; 2 tree: 4 mangoes, 6 birds; 3 tall grass: 10 ants, 6 yellow flowers (first-draft background, Sam's pick); 4 basket: 7 fireflies, 3 clouds; 5 pen: 8 stars). For now they are static pictures. Later: tap to count, count prompts, and each item as its own vector.
-- The backgrounds are wide pictures. On narrow screens (phones held upright, and iPads) the sides are cropped, so some counting items are cut off or sit behind the flap. Make portrait versions, or place the counting items as separate vectors in safe spots, when the counting work starts.
-- Have a native speaker review the Igbo draft before recording narration.
-- Move to Phaser later for the iPad app
+Run `npm run assets:check` to validate the shared library and `npm run assets:bundle` to create `output/book-bundle/`, containing framework-free JSON, current images and audio with relative paths. See [the library structure](book/README.md), [naming rules](book/docs/naming.md), [vector inventory](book/docs/vector-inventory.md), and [authoring contract](book/docs/vector-contract.md).
 
-## Credits
+The approved artwork is currently raster. All 49 production vector targets are explicitly planned. Next, redraw the approved characters, paired flap faces, props, clues, countable objects and environment pieces. Author exact layer placements and counting instances, then review the full composition and platform exports. Swift and Kotlin renderers can consume the same content bundle; no native vector export is claimed yet.
 
-- Goat on page 2: [friendly cartoon mountain goat by brgfx on Freepik](https://www.freepik.com/free-vector/friendly-cartoon-mountain-goat-illustration_171969706.htm), free licence with attribution. File: `assets/svg/goat-brgfx.svg`.
-
-## Storybook artwork pass
-
-The active foreground illustrations live in `assets/svg/storybook/`. They are original, editable SVG paths with gradients; the older illustrations and painted grass remain available in their original folders. Each scene has a stationary contact shadow, a small peeking clue, an animal reveal, and a flap whose back uses the same SVG alpha silhouette. The night scene also has a fixed coop around the moving door.
-
-Page 3 uses the smoother `p3-grass-afternoon.jpg` background. The English ending now asks “Is she inside the coop?” and temporarily uses browser narration for that changed question; the existing recording says “on the pen” and needs to be rerecorded. The Igbo draft keeps its intentional rooster variant, with the final question changed to inside the coop; its language and recordings still need the existing native-speaker review.
+Have a native speaker review the Igbo draft before recording narration. The final English coop question also needs a matching recording.

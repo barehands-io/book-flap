@@ -1,0 +1,467 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Portable book scene",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "storyPageId",
+    "night",
+    "labels",
+    "rendering",
+    "layout",
+    "flap",
+    "audio",
+    "vectorPlan"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "storyPageId": {
+      "type": "string"
+    },
+    "night": {
+      "type": "boolean"
+    },
+    "labels": {
+      "type": "object"
+    },
+    "rendering": {
+      "title": "Painted panels",
+      "type": "object",
+      "required": [
+        "activeMode",
+        "panelAssetId",
+        "languagePanelVariants",
+        "sourceCanvas",
+        "panels"
+      ],
+      "properties": {
+        "activeMode": {
+          "const": "painted-panels"
+        },
+        "panelAssetId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+        },
+        "languagePanelVariants": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          }
+        },
+        "sourceCanvas": {
+          "title": "Canvas",
+          "type": "object",
+          "required": [
+            "width",
+            "height"
+          ],
+          "properties": {
+            "width": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "height": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        "panels": {
+          "title": "Pixel crops",
+          "type": "object",
+          "required": [
+            "closed",
+            "open"
+          ],
+          "properties": {
+            "closed": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "open": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0
+              },
+              "minItems": 4,
+              "maxItems": 4
+            }
+          }
+        }
+      }
+    },
+    "layout": {
+      "title": "Normalized layout",
+      "type": "object",
+      "required": [
+        "coordinates",
+        "closedHotspot",
+        "openHotspot",
+        "answerBounds"
+      ],
+      "properties": {
+        "coordinates": {
+          "const": "normalized-top-left"
+        },
+        "closedHotspot": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          ],
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "openHotspot": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          ],
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "answerBounds": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          ],
+          "minItems": 4,
+          "maxItems": 4
+        }
+      }
+    },
+    "flap": {
+      "title": "Flap",
+      "type": "object",
+      "required": [
+        "hinge",
+        "motion",
+        "prototypeClipPolygon",
+        "frontAssetId",
+        "backAssetId"
+      ],
+      "properties": {
+        "hinge": {
+          "title": "Hinge",
+          "type": "object",
+          "required": [
+            "edge",
+            "point"
+          ],
+          "properties": {
+            "edge": {
+              "enum": [
+                "bottom",
+                "left"
+              ]
+            },
+            "point": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        },
+        "motion": {
+          "title": "Motion",
+          "type": "object",
+          "required": [
+            "kind",
+            "durationMs"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "fold-down",
+                "swing-left"
+              ]
+            },
+            "durationMs": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "prototypeClipPolygon": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "frontAssetId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+        },
+        "backAssetId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+        }
+      }
+    },
+    "audio": {
+      "title": "Effects",
+      "type": "object",
+      "required": [
+        "primaryEffectId"
+      ],
+      "properties": {
+        "primaryEffectId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+        },
+        "secondaryEffectId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+        }
+      }
+    },
+    "vectorPlan": {
+      "title": "Vector redraw plan",
+      "type": "object",
+      "required": [
+        "status",
+        "layers",
+        "countingGroups"
+      ],
+      "properties": {
+        "status": {
+          "const": "redraw-required"
+        },
+        "layers": {
+          "type": "array",
+          "items": {
+            "title": "Planned layer",
+            "type": "object",
+            "required": [
+              "assetId",
+              "role",
+              "zIndex",
+              "visibility",
+              "placement"
+            ],
+            "properties": {
+              "assetId": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+              },
+              "role": {
+                "type": "string"
+              },
+              "zIndex": {
+                "type": "integer"
+              },
+              "visibility": {
+                "enum": [
+                  "always",
+                  "open",
+                  "closed"
+                ]
+              },
+              "placement": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    ],
+                    "minItems": 4,
+                    "maxItems": 4
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "language": {
+                "type": "string"
+              },
+              "parentAssetId": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+              },
+              "instanceId": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+              }
+            }
+          }
+        },
+        "countingGroups": {
+          "type": "array",
+          "items": {
+            "title": "Counting group",
+            "type": "object",
+            "required": [
+              "assetId",
+              "count",
+              "instances"
+            ],
+            "properties": {
+              "assetId": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "instances": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "title": "Countable instance",
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "bounds"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                        },
+                        "bounds": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            },
+                            {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            },
+                            {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            },
+                            {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            }
+                          ],
+                          "minItems": 4,
+                          "maxItems": 4
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

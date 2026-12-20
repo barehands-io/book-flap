@@ -1,0 +1,36 @@
+# Painted master provenance
+
+These approved text-free PNG masters and their JPEG runtime files were moved into the shared book library. The following generation notes preserve the prompts as used; historical paths inside prompts refer to their original locations.
+
+# Painted book artwork
+
+Created with the built-in image generation tool from the approved studies in `output/design/`. The `*-source.png` files are the text-free masters; `.jpg` files are format-converted runtime assets. Originals are preserved. The Igbo coop variant retains the existing rooster story.
+
+Native SVG viewports in `src/paintedScenes.ts` select the closed and open panels without modifying the source pictures. `BookPage.tsx` places HTML questions, answers and accessible button targets over those viewports. The opening animation uses a clipped copy of the closed panel over the transitioning painted states.
+
+## Final prompts
+
+### Bush
+
+Edit the supplied approved two-panel children's book proof for use as an HTML artwork asset. Remove ALL typography and letterforms from the image: both repeated question blocks in the sky, all response words on the pale folded flap, and the CLOSED and OPEN panel labels. Reconstruct the original sky and pale paper texture exactly behind the removed letters, and blank ivory margin behind the labels. Keep EVERYTHING ELSE unchanged: the pig, ears, leafy bush, puddle, two coral flowers, three butterflies, all foliage, scene composition, shadows, panel positions, margins, color and painting style. No new text, no new symbols. Preserve the exact source canvas dimensions and aspect ratio, 1200 by 1312 pixels, and the exact panel boundaries. This is careful text removal only, not a redesign.
+
+### Tree
+
+Carefully edit this approved two-panel children's book proof into a text-free artwork asset for an HTML page. Remove ALL printed words and letterforms: both repeated questions in the sky, every response word on the pale lowered flap, and the CLOSED/OPEN labels in the ivory margins. Reconstruct the existing sky, paper and margin textures behind the removed lettering. Preserve the goat, horn and ear, fixed mango tree, exactly four mangoes, six birds, roots, flowers, every leaf, all colors and the pale lowered flap. Keep the scene composition, character design, panel boundaries, original canvas aspect ratio and painting style unchanged. Do not crop, move elements, add animals, change poses, add symbols, add words or redesign anything. Only erase the typography cleanly.
+
+### Grass
+
+Carefully edit this approved two-panel children's book proof into a text-free artwork asset for an HTML page. Remove ALL printed words and letterforms: both repeated questions in the sky, every response word on the pale lowered flap, and the CLOSED/OPEN labels in the ivory margins. Reconstruct the existing sky, paper and margin textures behind the removed lettering. Preserve the duck, orange foot clue, meadow, path, all ten ants, flowers, fixed framing plants, every grass blade, all colors and the pale lowered flap. Keep the scene composition, character design, panel boundaries, original canvas aspect ratio and painting style unchanged. Do not crop, move elements, add animals, change poses, add symbols, add words or redesign anything. Only erase the typography cleanly.
+
+### Basket
+
+Carefully edit this approved two-panel children's book proof into a text-free artwork asset for an HTML page. Remove ALL printed words and letterforms: both repeated question blocks in the sky, every response word on the flap or open door, any ending and chicks dialogue at the lower left, and the CLOSED/OPEN labels in the ivory margins. Reconstruct the existing sky, grass, paper, wood and margin textures behind the removed lettering. Preserve the kitten, ear and tail clues, woven basket and striped cloth, sunset, exactly three clouds, seven fireflies, flowers, all foliage and the pale lowered flap. Keep the scene composition, character design, panel boundaries, original canvas aspect ratio and painting style unchanged. Do not crop, move elements, add animals, change poses, add symbols, add words or redesign anything. Only erase the typography cleanly.
+
+### Coop
+
+Carefully edit this approved two-panel children's book proof into a text-free artwork asset for an HTML page. Remove ALL printed words and letterforms: both repeated question blocks in the sky, every response word on the flap or open door, any ending and chicks dialogue at the lower left, and the CLOSED/OPEN labels in the ivory margins. Reconstruct the existing sky, grass, paper, wood and margin textures behind the removed lettering. Preserve the mother hen, exactly three chicks, fixed chicken coop, side-hinged open and closed door, straw, feather, acacia trees, crescent moon, exactly eight stars, all foliage and all warm lighting. Keep the scene composition, character design, panel boundaries, original canvas aspect ratio and painting style unchanged. Do not crop, move elements, add animals, change poses, add symbols, add words or redesign anything. Only erase the typography cleanly.
+
+### Igbo rooster variant
+
+Edit this text-free two-panel children's book artwork. Preserve the entire upper closed panel exactly. In the lower open panel, change ONLY the adult bird: replace the cream mother hen with an adorable friendly golden-brown ROOSTER, with a red comb, a short curved dark teal tail, and the same warm expressive face and painted style. Keep the adult bird in exactly the same doorway position and size, with all three existing yellow chicks clearly visible around it in the existing positions. Do not change the coop, open door, blank wood door face, straw, moon, eight stars, sky, trees, plants, frame, panel positions, overall aspect ratio, canvas bounds, or any other pixel outside the adult bird. No text. This is the rooster variant for the existing Igbo edition of the same story.
+

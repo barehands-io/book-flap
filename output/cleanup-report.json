@@ -1,0 +1,730 @@
+{
+  "createdAt": "20261220T010008940653Z",
+  "backupDirectory": "/Users/osi/Documents/book-flap-asset-backups/20261220T010008940653Z",
+  "removedFiles": [
+    {
+      "path": "assets/svg/background.svg",
+      "bytes": 253229
+    },
+    {
+      "path": "assets/svg/pen.svg",
+      "bytes": 2081
+    },
+    {
+      "path": "assets/svg/elephant.svg",
+      "bytes": 3657
+    },
+    {
+      "path": "assets/svg/hut.svg",
+      "bytes": 231199
+    },
+    {
+      "path": "assets/svg/tall-grass.svg",
+      "bytes": 177497
+    },
+    {
+      "path": "assets/svg/duck.svg",
+      "bytes": 44109
+    },
+    {
+      "path": "assets/svg/goat.svg",
+      "bytes": 53676
+    },
+    {
+      "path": "assets/svg/pig.svg",
+      "bytes": 42259
+    },
+    {
+      "path": "assets/svg/bush.svg",
+      "bytes": 1975
+    },
+    {
+      "path": "assets/svg/rooster.svg",
+      "bytes": 3173
+    },
+    {
+      "path": "assets/svg/goat-brgfx.svg",
+      "bytes": 224182
+    },
+    {
+      "path": "assets/svg/tree.svg",
+      "bytes": 2484
+    },
+    {
+      "path": "assets/svg/cat.svg",
+      "bytes": 2883
+    },
+    {
+      "path": "assets/svg/chicks.svg",
+      "bytes": 1284
+    },
+    {
+      "path": "assets/svg/basket.svg",
+      "bytes": 2349
+    },
+    {
+      "path": "assets/backgrounds/p1-bush-morning.jpg",
+      "bytes": 52622
+    },
+    {
+      "path": "assets/backgrounds/p3-grass-afternoon-draft.jpg",
+      "bytes": 164178
+    },
+    {
+      "path": "assets/backgrounds/p3-grass-afternoon.jpg",
+      "bytes": 75225
+    },
+    {
+      "path": "assets/backgrounds/p4-basket-sunset.jpg",
+      "bytes": 66074
+    },
+    {
+      "path": "assets/backgrounds/p5-pen-night.jpg",
+      "bytes": 92963
+    },
+    {
+      "path": "assets/backgrounds/p2-no-tree-midday.jpg",
+      "bytes": 65636
+    },
+    {
+      "path": "assets/backgrounds/p2-tree-midday.jpg",
+      "bytes": 73362
+    },
+    {
+      "path": "assets/flaps/mango-tree.png",
+      "bytes": 359660
+    },
+    {
+      "path": "assets/flaps/tall-grass-painted.png",
+      "bytes": 1967774
+    },
+    {
+      "path": "assets/flaps/tall-grass-painted.md",
+      "bytes": 1381
+    },
+    {
+      "path": "assets/pages/page2-goat-option-1-white.png",
+      "bytes": 3274898
+    },
+    {
+      "path": "assets/pages/page3-duck-option-1-white.png",
+      "bytes": 3369470
+    },
+    {
+      "path": "assets/pages/page1-pig-english-white.png",
+      "bytes": 1946803
+    },
+    {
+      "path": "assets/pages/page2-goat-option-1-nobg.png",
+      "bytes": 2401460
+    },
+    {
+      "path": "assets/pages/page3-duck-option-1-nobg.png",
+      "bytes": 2441790
+    },
+    {
+      "path": "assets/pages/page1-pig-english-nobg.png",
+      "bytes": 1488829
+    },
+    {
+      "path": "assets/pages/page1-pig-ijaw-nobg.png",
+      "bytes": 1436719
+    },
+    {
+      "path": "assets/pages/page3-duck-option-2-nobg.png",
+      "bytes": 2419118
+    },
+    {
+      "path": "assets/pages/page2-goat-option-2-white.png",
+      "bytes": 3192409
+    },
+    {
+      "path": "assets/pages/page3-duck-option-2-white.png",
+      "bytes": 3308861
+    },
+    {
+      "path": "assets/pages/page2-goat-option-2-nobg.png",
+      "bytes": 2365962
+    },
+    {
+      "path": "assets/pages/page1-pig-ijaw-white.png",
+      "bytes": 1849470
+    },
+    {
+      "path": "assets/reference/duck-cutout.png",
+      "bytes": 1185934
+    },
+    {
+      "path": "assets/reference/preview-sprites.png",
+      "bytes": 121289
+    },
+    {
+      "path": "assets/reference/tall-grass-cutout.png",
+      "bytes": 2122650
+    },
+    {
+      "path": "assets/reference/with-grey-surface/goat-page-option-2-full.png",
+      "bytes": 5220695
+    },
+    {
+      "path": "assets/reference/with-grey-surface/pig-page-english.png",
+      "bytes": 2304111
+    },
+    {
+      "path": "assets/reference/with-grey-surface/page3-duck-option-2.png",
+      "bytes": 5231842
+    },
+    {
+      "path": "assets/reference/with-grey-surface/page3-duck-option-1.png",
+      "bytes": 5236980
+    },
+    {
+      "path": "assets/reference/with-grey-surface/pig-page-ijaw.png",
+      "bytes": 2623299
+    },
+    {
+      "path": "assets/reference/with-grey-surface/goat-page-option-1-full.png",
+      "bytes": 5286751
+    },
+    {
+      "path": "assets/reference/with-grey-surface/goat-page-option-2.jpg",
+      "bytes": 207969
+    },
+    {
+      "path": "assets/reference/with-grey-surface/goat-page-option-1.jpg",
+      "bytes": 208655
+    },
+    {
+      "path": "assets/reference/backgrounds-png/p1-bush-morning.png",
+      "bytes": 1162709
+    },
+    {
+      "path": "assets/reference/backgrounds-png/p3-grass-afternoon.png",
+      "bytes": 1312746
+    },
+    {
+      "path": "assets/reference/backgrounds-png/p2-no-tree-midday.png",
+      "bytes": 1261667
+    },
+    {
+      "path": "assets/reference/backgrounds-png/p5-pen-night.png",
+      "bytes": 1169560
+    },
+    {
+      "path": "assets/reference/backgrounds-png/p4-basket-sunset.png",
+      "bytes": 1062185
+    },
+    {
+      "path": "assets/reference/backgrounds-png/p2-tree-midday.png",
+      "bytes": 1225426
+    },
+    {
+      "path": "assets/reference/backgrounds-png/first-drafts/p1-bush-morning.png",
+      "bytes": 4699574
+    },
+    {
+      "path": "assets/reference/backgrounds-png/first-drafts/p1-bush-morning.jpg",
+      "bytes": 696468
+    },
+    {
+      "path": "assets/reference/backgrounds-png/first-drafts/p3-grass-afternoon.png",
+      "bytes": 4955254
+    },
+    {
+      "path": "assets/reference/backgrounds-png/first-drafts/p3-grass-afternoon.jpg",
+      "bytes": 755352
+    },
+    {
+      "path": "assets/reference/backgrounds-png/first-drafts/p5-pen-night.png",
+      "bytes": 4767199
+    },
+    {
+      "path": "assets/reference/backgrounds-png/first-drafts/p4-basket-sunset.jpg",
+      "bytes": 586464
+    },
+    {
+      "path": "assets/reference/backgrounds-png/first-drafts/p4-basket-sunset.png",
+      "bytes": 4449659
+    },
+    {
+      "path": "assets/reference/backgrounds-png/first-drafts/p5-pen-night.jpg",
+      "bytes": 675470
+    },
+    {
+      "path": "assets/reference/backgrounds-png/first-drafts/p2-tree-midday.jpg",
+      "bytes": 660863
+    },
+    {
+      "path": "assets/reference/backgrounds-png/first-drafts/p2-tree-midday.png",
+      "bytes": 4694834
+    },
+    {
+      "path": "assets/pages/painted/README.md",
+      "bytes": 399
+    },
+    {
+      "path": "assets/audio/en/p5-pen-closed.mp3",
+      "bytes": 93655
+    },
+    {
+      "path": "assets/svg/background/tree-right.svg",
+      "bytes": 52789
+    },
+    {
+      "path": "assets/svg/background/flower-red-2.svg",
+      "bytes": 3877
+    },
+    {
+      "path": "assets/svg/background/flower-red-1.svg",
+      "bytes": 3856
+    },
+    {
+      "path": "assets/svg/background/grass-14.svg",
+      "bytes": 1217
+    },
+    {
+      "path": "assets/svg/background/grass-15.svg",
+      "bytes": 1352
+    },
+    {
+      "path": "assets/svg/background/grass-01.svg",
+      "bytes": 1232
+    },
+    {
+      "path": "assets/svg/background/grass-17.svg",
+      "bytes": 1992
+    },
+    {
+      "path": "assets/svg/background/grass-03.svg",
+      "bytes": 1391
+    },
+    {
+      "path": "assets/svg/background/grass-02.svg",
+      "bytes": 1237
+    },
+    {
+      "path": "assets/svg/background/grass-16.svg",
+      "bytes": 1122
+    },
+    {
+      "path": "assets/svg/background/tree-left.svg",
+      "bytes": 80038
+    },
+    {
+      "path": "assets/svg/background/grass-12.svg",
+      "bytes": 1385
+    },
+    {
+      "path": "assets/svg/background/grass-06.svg",
+      "bytes": 1302
+    },
+    {
+      "path": "assets/svg/background/grass-07.svg",
+      "bytes": 1103
+    },
+    {
+      "path": "assets/svg/background/grass-13.svg",
+      "bytes": 1133
+    },
+    {
+      "path": "assets/svg/background/grass-05.svg",
+      "bytes": 1140
+    },
+    {
+      "path": "assets/svg/background/grass-11.svg",
+      "bytes": 1081
+    },
+    {
+      "path": "assets/svg/background/grass-10.svg",
+      "bytes": 1751
+    },
+    {
+      "path": "assets/svg/background/grass-04.svg",
+      "bytes": 1469
+    },
+    {
+      "path": "assets/svg/background/grass-09.svg",
+      "bytes": 981
+    },
+    {
+      "path": "assets/svg/background/grass-21.svg",
+      "bytes": 1576
+    },
+    {
+      "path": "assets/svg/background/flower-white-6.svg",
+      "bytes": 943
+    },
+    {
+      "path": "assets/svg/background/grass-20.svg",
+      "bytes": 3831
+    },
+    {
+      "path": "assets/svg/background/grass-08.svg",
+      "bytes": 1263
+    },
+    {
+      "path": "assets/svg/background/flower-white-4.svg",
+      "bytes": 938
+    },
+    {
+      "path": "assets/svg/background/flower-white-5.svg",
+      "bytes": 843
+    },
+    {
+      "path": "assets/svg/background/flower-white-1.svg",
+      "bytes": 1061
+    },
+    {
+      "path": "assets/svg/background/sun.svg",
+      "bytes": 371
+    },
+    {
+      "path": "assets/svg/background/grass-18.svg",
+      "bytes": 1166
+    },
+    {
+      "path": "assets/svg/background/flower-white-2.svg",
+      "bytes": 1060
+    },
+    {
+      "path": "assets/svg/background/flower-white-3.svg",
+      "bytes": 889
+    },
+    {
+      "path": "assets/svg/background/grass-19.svg",
+      "bytes": 2841
+    },
+    {
+      "path": "assets/svg/background/foliage.svg",
+      "bytes": 22438
+    },
+    {
+      "path": "assets/svg/background/cloud-small.svg",
+      "bytes": 1192
+    },
+    {
+      "path": "assets/svg/background/cloud-large.svg",
+      "bytes": 1763
+    },
+    {
+      "path": "assets/svg/storybook/coop.svg",
+      "bytes": 2018
+    },
+    {
+      "path": "assets/svg/storybook/rooster-family.svg",
+      "bytes": 3153
+    },
+    {
+      "path": "assets/svg/storybook/cat-clue.svg",
+      "bytes": 492
+    },
+    {
+      "path": "assets/svg/storybook/duck.svg",
+      "bytes": 1226
+    },
+    {
+      "path": "assets/svg/storybook/goat.svg",
+      "bytes": 1738
+    },
+    {
+      "path": "assets/svg/storybook/goat-clue.svg",
+      "bytes": 295
+    },
+    {
+      "path": "assets/svg/storybook/hen-family.svg",
+      "bytes": 3153
+    },
+    {
+      "path": "assets/svg/storybook/pig-clue.svg",
+      "bytes": 323
+    },
+    {
+      "path": "assets/svg/storybook/pig.svg",
+      "bytes": 1468
+    },
+    {
+      "path": "assets/svg/storybook/bush.svg",
+      "bytes": 3677
+    },
+    {
+      "path": "assets/svg/storybook/ground.svg",
+      "bytes": 244
+    },
+    {
+      "path": "assets/svg/storybook/tree.svg",
+      "bytes": 4797
+    },
+    {
+      "path": "assets/svg/storybook/door.svg",
+      "bytes": 1206
+    },
+    {
+      "path": "assets/svg/storybook/duck-clue.svg",
+      "bytes": 302
+    },
+    {
+      "path": "assets/svg/storybook/cat.svg",
+      "bytes": 1906
+    },
+    {
+      "path": "assets/svg/storybook/grass.svg",
+      "bytes": 4006
+    },
+    {
+      "path": "assets/svg/storybook/basket.svg",
+      "bytes": 2345
+    },
+    {
+      "path": "assets/svg/storybook/feather-clue.svg",
+      "bytes": 366
+    },
+    {
+      "path": "assets/svg/backs/mango-tree.png",
+      "bytes": 6105
+    },
+    {
+      "path": "assets/svg/backs/tall-grass.png",
+      "bytes": 4216
+    },
+    {
+      "path": "assets/svg/backs/pen.png",
+      "bytes": 2260
+    },
+    {
+      "path": "assets/svg/backs/basket.png",
+      "bytes": 3421
+    },
+    {
+      "path": "assets/svg/backs/tree.png",
+      "bytes": 5360
+    },
+    {
+      "path": "assets/svg/backs/bush.png",
+      "bytes": 3316
+    },
+    {
+      "path": "layouts/page-1-bush.svg",
+      "bytes": 170483
+    },
+    {
+      "path": "layouts/page-3-grass.svg",
+      "bytes": 390228
+    },
+    {
+      "path": "layouts/page-4-basket.svg",
+      "bytes": 185693
+    },
+    {
+      "path": "layouts/page-2-tree.svg",
+      "bytes": 237657
+    },
+    {
+      "path": "layouts/page-5-pen.svg",
+      "bytes": 259941
+    },
+    {
+      "path": "src/scenes.ts",
+      "bytes": 4267
+    },
+    {
+      "path": "src/artwork.css",
+      "bytes": 2083
+    },
+    {
+      "path": "src/flap.css",
+      "bytes": 3179
+    }
+  ],
+  "removedCatalogRecords": [
+    {
+      "id": "narration-coop-question-en-legacy",
+      "type": "narration",
+      "format": "mp3",
+      "status": "deprecated",
+      "sourcePath": "assets/audio/en/p5-pen-closed.mp3",
+      "bundlePath": null,
+      "description": "Old recording says on the pen; do not use for the approved coop question."
+    },
+    {
+      "id": "exploration-character-pig-playful",
+      "type": "vector-exploration",
+      "format": "svg",
+      "status": "exploration",
+      "sourcePath": "assets/svg/storybook/pig.svg",
+      "bundlePath": null,
+      "description": "Earlier genuine SVG exploration; does not reproduce the approved painted character or scene.",
+      "productionAssetId": "character-pig-playful"
+    },
+    {
+      "id": "exploration-character-goat-curious",
+      "type": "vector-exploration",
+      "format": "svg",
+      "status": "exploration",
+      "sourcePath": "assets/svg/storybook/goat.svg",
+      "bundlePath": null,
+      "description": "Earlier genuine SVG exploration; does not reproduce the approved painted character or scene.",
+      "productionAssetId": "character-goat-curious"
+    },
+    {
+      "id": "exploration-character-duck-cheerful",
+      "type": "vector-exploration",
+      "format": "svg",
+      "status": "exploration",
+      "sourcePath": "assets/svg/storybook/duck.svg",
+      "bundlePath": null,
+      "description": "Earlier genuine SVG exploration; does not reproduce the approved painted character or scene.",
+      "productionAssetId": "character-duck-cheerful"
+    },
+    {
+      "id": "exploration-character-cat-stretching",
+      "type": "vector-exploration",
+      "format": "svg",
+      "status": "exploration",
+      "sourcePath": "assets/svg/storybook/cat.svg",
+      "bundlePath": null,
+      "description": "Earlier genuine SVG exploration; does not reproduce the approved painted character or scene.",
+      "productionAssetId": "character-cat-stretching"
+    },
+    {
+      "id": "exploration-flap-bush-foliage-front",
+      "type": "vector-exploration",
+      "format": "svg",
+      "status": "exploration",
+      "sourcePath": "assets/svg/storybook/bush.svg",
+      "bundlePath": null,
+      "description": "Earlier genuine SVG exploration; does not reproduce the approved painted character or scene.",
+      "productionAssetId": "flap-bush-foliage-front"
+    },
+    {
+      "id": "exploration-prop-mango-tree",
+      "type": "vector-exploration",
+      "format": "svg",
+      "status": "exploration",
+      "sourcePath": "assets/svg/storybook/tree.svg",
+      "bundlePath": null,
+      "description": "Earlier genuine SVG exploration; does not reproduce the approved painted character or scene.",
+      "productionAssetId": "prop-mango-tree"
+    },
+    {
+      "id": "exploration-flap-tall-grass-front",
+      "type": "vector-exploration",
+      "format": "svg",
+      "status": "exploration",
+      "sourcePath": "assets/svg/storybook/grass.svg",
+      "bundlePath": null,
+      "description": "Earlier genuine SVG exploration; does not reproduce the approved painted character or scene.",
+      "productionAssetId": "flap-tall-grass-front"
+    },
+    {
+      "id": "exploration-flap-woven-basket-front",
+      "type": "vector-exploration",
+      "format": "svg",
+      "status": "exploration",
+      "sourcePath": "assets/svg/storybook/basket.svg",
+      "bundlePath": null,
+      "description": "Earlier genuine SVG exploration; does not reproduce the approved painted character or scene.",
+      "productionAssetId": "flap-woven-basket-front"
+    },
+    {
+      "id": "exploration-prop-chicken-coop-shell",
+      "type": "vector-exploration",
+      "format": "svg",
+      "status": "exploration",
+      "sourcePath": "assets/svg/storybook/coop.svg",
+      "bundlePath": null,
+      "description": "Earlier genuine SVG exploration; does not reproduce the approved painted character or scene.",
+      "productionAssetId": "prop-chicken-coop-shell"
+    },
+    {
+      "id": "exploration-flap-coop-door-front",
+      "type": "vector-exploration",
+      "format": "svg",
+      "status": "exploration",
+      "sourcePath": "assets/svg/storybook/door.svg",
+      "bundlePath": null,
+      "description": "Earlier genuine SVG exploration; does not reproduce the approved painted character or scene.",
+      "productionAssetId": "flap-coop-door-front"
+    },
+    {
+      "id": "exploration-clue-pig-ears",
+      "type": "vector-exploration",
+      "format": "svg",
+      "status": "exploration",
+      "sourcePath": "assets/svg/storybook/pig-clue.svg",
+      "bundlePath": null,
+      "description": "Earlier genuine SVG exploration; does not reproduce the approved painted character or scene.",
+      "productionAssetId": "clue-pig-ears"
+    },
+    {
+      "id": "exploration-clue-goat-ear-horn",
+      "type": "vector-exploration",
+      "format": "svg",
+      "status": "exploration",
+      "sourcePath": "assets/svg/storybook/goat-clue.svg",
+      "bundlePath": null,
+      "description": "Earlier genuine SVG exploration; does not reproduce the approved painted character or scene.",
+      "productionAssetId": "clue-goat-ear-horn"
+    },
+    {
+      "id": "exploration-clue-duck-foot",
+      "type": "vector-exploration",
+      "format": "svg",
+      "status": "exploration",
+      "sourcePath": "assets/svg/storybook/duck-clue.svg",
+      "bundlePath": null,
+      "description": "Earlier genuine SVG exploration; does not reproduce the approved painted character or scene.",
+      "productionAssetId": "clue-duck-foot"
+    },
+    {
+      "id": "exploration-clue-cat-ears-tail",
+      "type": "vector-exploration",
+      "format": "svg",
+      "status": "exploration",
+      "sourcePath": "assets/svg/storybook/cat-clue.svg",
+      "bundlePath": null,
+      "description": "Earlier genuine SVG exploration; does not reproduce the approved painted character or scene.",
+      "productionAssetId": "clue-cat-ears-tail"
+    },
+    {
+      "id": "exploration-clue-hen-feather",
+      "type": "vector-exploration",
+      "format": "svg",
+      "status": "exploration",
+      "sourcePath": "assets/svg/storybook/feather-clue.svg",
+      "bundlePath": null,
+      "description": "Earlier genuine SVG exploration; does not reproduce the approved painted character or scene.",
+      "productionAssetId": "clue-hen-feather"
+    },
+    {
+      "id": "exploration-prop-ground-shadow",
+      "type": "vector-exploration",
+      "format": "svg",
+      "status": "exploration",
+      "sourcePath": "assets/svg/storybook/ground.svg",
+      "bundlePath": null,
+      "description": "Earlier genuine SVG exploration; does not reproduce the approved painted character or scene.",
+      "productionAssetId": "prop-ground-shadow"
+    },
+    {
+      "id": "exploration-character-hen-family",
+      "type": "vector-exploration",
+      "format": "svg",
+      "status": "exploration",
+      "sourcePath": "assets/svg/storybook/hen-family.svg",
+      "bundlePath": null,
+      "description": "Earlier genuine SVG exploration; does not reproduce the approved painted character or scene.",
+      "productionAssetId": null
+    },
+    {
+      "id": "exploration-character-rooster-family",
+      "type": "vector-exploration",
+      "format": "svg",
+      "status": "exploration",
+      "sourcePath": "assets/svg/storybook/rooster-family.svg",
+      "bundlePath": null,
+      "description": "Earlier genuine SVG exploration; does not reproduce the approved painted character or scene.",
+      "productionAssetId": null
+    }
+  ],
+  "removedBytes": 98954907
+}

@@ -1,0 +1,309 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Book locale",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "lang",
+    "name",
+    "speechLang",
+    "title",
+    "ui",
+    "pages"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "lang": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "speechLang": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "ui": {
+      "type": "object",
+      "required": [
+        "lift",
+        "tap",
+        "read",
+        "again",
+        "next",
+        "back",
+        "restart",
+        "theEnd"
+      ],
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "title": "Localized page",
+        "type": "object",
+        "required": [
+          "id",
+          "closed",
+          "open",
+          "sound",
+          "ask",
+          "reply"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "closed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "open": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "sound": {
+            "type": "string"
+          },
+          "ask": {
+            "type": "string"
+          },
+          "reply": {
+            "type": "string"
+          },
+          "showDialogue": {
+            "type": "boolean"
+          },
+          "audio": {
+            "type": "object",
+            "properties": {
+              "closed": {
+                "type": "array",
+                "items": {
+                  "oneOf": [
+                    {
+                      "title": "Effect",
+                      "type": "object",
+                      "required": [
+                        "effect"
+                      ],
+                      "properties": {
+                        "effect": {
+                          "enum": [
+                            "primary",
+                            "secondary"
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "title": "Recording",
+                      "type": "object",
+                      "required": [
+                        "recordingId"
+                      ],
+                      "properties": {
+                        "recordingId": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                        },
+                        "fallbackText": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    },
+                    {
+                      "title": "Speech",
+                      "type": "object",
+                      "required": [
+                        "say"
+                      ],
+                      "properties": {
+                        "say": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "open": {
+                "type": "array",
+                "items": {
+                  "oneOf": [
+                    {
+                      "title": "Effect",
+                      "type": "object",
+                      "required": [
+                        "effect"
+                      ],
+                      "properties": {
+                        "effect": {
+                          "enum": [
+                            "primary",
+                            "secondary"
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "title": "Recording",
+                      "type": "object",
+                      "required": [
+                        "recordingId"
+                      ],
+                      "properties": {
+                        "recordingId": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                        },
+                        "fallbackText": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    },
+                    {
+                      "title": "Speech",
+                      "type": "object",
+                      "required": [
+                        "say"
+                      ],
+                      "properties": {
+                        "say": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "dialogue": {
+                "type": "array",
+                "items": {
+                  "oneOf": [
+                    {
+                      "title": "Effect",
+                      "type": "object",
+                      "required": [
+                        "effect"
+                      ],
+                      "properties": {
+                        "effect": {
+                          "enum": [
+                            "primary",
+                            "secondary"
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "title": "Recording",
+                      "type": "object",
+                      "required": [
+                        "recordingId"
+                      ],
+                      "properties": {
+                        "recordingId": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                        },
+                        "fallbackText": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    },
+                    {
+                      "title": "Speech",
+                      "type": "object",
+                      "required": [
+                        "say"
+                      ],
+                      "properties": {
+                        "say": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "ending": {
+                "type": "array",
+                "items": {
+                  "oneOf": [
+                    {
+                      "title": "Effect",
+                      "type": "object",
+                      "required": [
+                        "effect"
+                      ],
+                      "properties": {
+                        "effect": {
+                          "enum": [
+                            "primary",
+                            "secondary"
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "title": "Recording",
+                      "type": "object",
+                      "required": [
+                        "recordingId"
+                      ],
+                      "properties": {
+                        "recordingId": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                        },
+                        "fallbackText": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    },
+                    {
+                      "title": "Speech",
+                      "type": "object",
+                      "required": [
+                        "say"
+                      ],
+                      "properties": {
+                        "say": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -5,8 +5,10 @@
   "scripts": {
     "dev": "vite",
     "typecheck": "tsc --noEmit",
-    "build": "npm run typecheck && vite build",
-    "preview": "vite preview"
+    "build": "npm run assets:check && npm run typecheck && vite build",
+    "preview": "vite preview",
+    "assets:check": "node scripts/validate-book.mjs",
+    "assets:bundle": "node scripts/bundle-book.mjs"
   },
   "devDependencies": {
     "@types/react": "^19.3.4",

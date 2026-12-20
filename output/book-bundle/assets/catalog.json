@@ -1,0 +1,799 @@
+{
+  "schemaVersion": 1,
+  "id": "where-is-the-hen-assets",
+  "pathBase": "bundle-root",
+  "assets": [
+    {
+      "id": "scene-bush-morning-panels-master",
+      "type": "scene-panels",
+      "format": "png",
+      "status": "reference",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "scene-bush-morning-panels",
+      "type": "scene-panels",
+      "format": "jpeg",
+      "status": "approved-raster",
+      "available": true,
+      "path": "images/scene-bush-morning-panels.jpg"
+    },
+    {
+      "id": "scene-mango-tree-midday-panels-master",
+      "type": "scene-panels",
+      "format": "png",
+      "status": "reference",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "scene-mango-tree-midday-panels",
+      "type": "scene-panels",
+      "format": "jpeg",
+      "status": "approved-raster",
+      "available": true,
+      "path": "images/scene-mango-tree-midday-panels.jpg"
+    },
+    {
+      "id": "scene-tall-grass-afternoon-panels-master",
+      "type": "scene-panels",
+      "format": "png",
+      "status": "reference",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "scene-tall-grass-afternoon-panels",
+      "type": "scene-panels",
+      "format": "jpeg",
+      "status": "approved-raster",
+      "available": true,
+      "path": "images/scene-tall-grass-afternoon-panels.jpg"
+    },
+    {
+      "id": "scene-basket-sunset-panels-master",
+      "type": "scene-panels",
+      "format": "png",
+      "status": "reference",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "scene-basket-sunset-panels",
+      "type": "scene-panels",
+      "format": "jpeg",
+      "status": "approved-raster",
+      "available": true,
+      "path": "images/scene-basket-sunset-panels.jpg"
+    },
+    {
+      "id": "scene-chicken-coop-night-panels-master",
+      "type": "scene-panels",
+      "format": "png",
+      "status": "reference",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "scene-chicken-coop-night-panels",
+      "type": "scene-panels",
+      "format": "jpeg",
+      "status": "approved-raster",
+      "available": true,
+      "path": "images/scene-chicken-coop-night-panels.jpg"
+    },
+    {
+      "id": "scene-chicken-coop-night-panels-rooster-master",
+      "type": "scene-panels",
+      "format": "png",
+      "status": "reference",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "scene-chicken-coop-night-panels-rooster",
+      "type": "scene-panels",
+      "format": "jpeg",
+      "status": "approved-raster",
+      "available": true,
+      "path": "images/scene-chicken-coop-night-panels-rooster.jpg"
+    },
+    {
+      "id": "sound-pig-oink",
+      "type": "sound-effect",
+      "format": "mp3",
+      "status": "recorded",
+      "available": true,
+      "path": "audio/effects/sound-pig-oink.mp3"
+    },
+    {
+      "id": "sound-goat-bleat",
+      "type": "sound-effect",
+      "format": "mp3",
+      "status": "recorded",
+      "available": true,
+      "path": "audio/effects/sound-goat-bleat.mp3"
+    },
+    {
+      "id": "sound-duck-quack",
+      "type": "sound-effect",
+      "format": "mp3",
+      "status": "recorded",
+      "available": true,
+      "path": "audio/effects/sound-duck-quack.mp3"
+    },
+    {
+      "id": "sound-cat-meow",
+      "type": "sound-effect",
+      "format": "mp3",
+      "status": "recorded",
+      "available": true,
+      "path": "audio/effects/sound-cat-meow.mp3"
+    },
+    {
+      "id": "sound-hen-cluck",
+      "type": "sound-effect",
+      "format": "mp3",
+      "status": "recorded",
+      "available": true,
+      "path": "audio/effects/sound-hen-cluck.mp3"
+    },
+    {
+      "id": "sound-chicks-cheep",
+      "type": "sound-effect",
+      "format": "mp3",
+      "status": "recorded",
+      "available": true,
+      "path": "audio/effects/sound-chicks-cheep.mp3"
+    },
+    {
+      "id": "narration-bush-question-en",
+      "type": "narration",
+      "format": "mp3",
+      "status": "recorded",
+      "available": true,
+      "path": "audio/narration/en/narration-bush-question-en.mp3"
+    },
+    {
+      "id": "narration-bush-reveal-en",
+      "type": "narration",
+      "format": "mp3",
+      "status": "recorded",
+      "available": true,
+      "path": "audio/narration/en/narration-bush-reveal-en.mp3"
+    },
+    {
+      "id": "narration-bush-dialogue-en",
+      "type": "narration",
+      "format": "mp3",
+      "status": "recorded",
+      "available": true,
+      "path": "audio/narration/en/narration-bush-dialogue-en.mp3"
+    },
+    {
+      "id": "narration-tree-question-en",
+      "type": "narration",
+      "format": "mp3",
+      "status": "recorded",
+      "available": true,
+      "path": "audio/narration/en/narration-tree-question-en.mp3"
+    },
+    {
+      "id": "narration-tree-reveal-en",
+      "type": "narration",
+      "format": "mp3",
+      "status": "recorded",
+      "available": true,
+      "path": "audio/narration/en/narration-tree-reveal-en.mp3"
+    },
+    {
+      "id": "narration-tree-dialogue-en",
+      "type": "narration",
+      "format": "mp3",
+      "status": "recorded",
+      "available": true,
+      "path": "audio/narration/en/narration-tree-dialogue-en.mp3"
+    },
+    {
+      "id": "narration-grass-question-en",
+      "type": "narration",
+      "format": "mp3",
+      "status": "recorded",
+      "available": true,
+      "path": "audio/narration/en/narration-grass-question-en.mp3"
+    },
+    {
+      "id": "narration-grass-reveal-en",
+      "type": "narration",
+      "format": "mp3",
+      "status": "recorded",
+      "available": true,
+      "path": "audio/narration/en/narration-grass-reveal-en.mp3"
+    },
+    {
+      "id": "narration-grass-dialogue-en",
+      "type": "narration",
+      "format": "mp3",
+      "status": "recorded",
+      "available": true,
+      "path": "audio/narration/en/narration-grass-dialogue-en.mp3"
+    },
+    {
+      "id": "narration-basket-question-en",
+      "type": "narration",
+      "format": "mp3",
+      "status": "recorded",
+      "available": true,
+      "path": "audio/narration/en/narration-basket-question-en.mp3"
+    },
+    {
+      "id": "narration-basket-reveal-en",
+      "type": "narration",
+      "format": "mp3",
+      "status": "recorded",
+      "available": true,
+      "path": "audio/narration/en/narration-basket-reveal-en.mp3"
+    },
+    {
+      "id": "narration-basket-dialogue-en",
+      "type": "narration",
+      "format": "mp3",
+      "status": "recorded",
+      "available": true,
+      "path": "audio/narration/en/narration-basket-dialogue-en.mp3"
+    },
+    {
+      "id": "narration-coop-chicks-en",
+      "type": "narration",
+      "format": "mp3",
+      "status": "recorded",
+      "available": true,
+      "path": "audio/narration/en/narration-coop-chicks-en.mp3"
+    },
+    {
+      "id": "narration-coop-reveal-en",
+      "type": "narration",
+      "format": "mp3",
+      "status": "recorded",
+      "available": true,
+      "path": "audio/narration/en/narration-coop-reveal-en.mp3"
+    },
+    {
+      "id": "narration-book-ending-en",
+      "type": "narration",
+      "format": "mp3",
+      "status": "recorded",
+      "available": true,
+      "path": "audio/narration/en/narration-book-ending-en.mp3"
+    },
+    {
+      "id": "character-pig-playful",
+      "type": "character",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "character-goat-curious",
+      "type": "character",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "character-duck-cheerful",
+      "type": "character",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "character-cat-stretching",
+      "type": "character",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "character-hen-nesting",
+      "type": "character",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "character-rooster-nesting",
+      "type": "character",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "character-chick-standing",
+      "type": "character",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "character-chick-nestled",
+      "type": "character",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "flap-bush-foliage-front",
+      "type": "flap",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "flap-bush-foliage-back",
+      "type": "flap",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "flap-mango-foliage-front",
+      "type": "flap",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "flap-mango-foliage-back",
+      "type": "flap",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "flap-tall-grass-front",
+      "type": "flap",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "flap-tall-grass-back",
+      "type": "flap",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "flap-woven-basket-front",
+      "type": "flap",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "flap-woven-basket-back",
+      "type": "flap",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "flap-coop-door-front",
+      "type": "flap",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "flap-coop-door-back",
+      "type": "flap",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "prop-mango-tree",
+      "type": "prop",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "prop-chicken-coop-shell",
+      "type": "prop",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "prop-nest-straw",
+      "type": "prop",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "prop-basket-cloth",
+      "type": "prop",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "prop-mud-puddle",
+      "type": "prop",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "prop-ground-shadow",
+      "type": "prop",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "clue-pig-ears",
+      "type": "clue",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "clue-goat-ear-horn",
+      "type": "clue",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "clue-duck-foot",
+      "type": "clue",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "clue-cat-ears-tail",
+      "type": "clue",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "clue-hen-feather",
+      "type": "clue",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "environment-sky",
+      "type": "environment",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "environment-rolling-hills",
+      "type": "environment",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "environment-meadow-ground",
+      "type": "environment",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "environment-winding-path",
+      "type": "environment",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "environment-acacia-tree",
+      "type": "environment",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "environment-foreground-leaves",
+      "type": "environment",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "environment-meadow-grass",
+      "type": "environment",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "environment-sun",
+      "type": "environment",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "environment-crescent-moon",
+      "type": "environment",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "counting-flower-coral",
+      "type": "counting-item",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "counting-flower-yellow",
+      "type": "counting-item",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "counting-butterfly-blue",
+      "type": "counting-item",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "counting-butterfly-yellow",
+      "type": "counting-item",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "counting-butterfly-orange",
+      "type": "counting-item",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "counting-mango",
+      "type": "counting-item",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "counting-bird-blue-yellow",
+      "type": "counting-item",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "counting-ant",
+      "type": "counting-item",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "counting-firefly",
+      "type": "counting-item",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "counting-cloud",
+      "type": "counting-item",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "counting-star",
+      "type": "counting-item",
+      "format": "svg",
+      "status": "planned",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "narration-bush-question-ig",
+      "type": "narration",
+      "format": "mp3",
+      "status": "needs-recording",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "narration-bush-reveal-ig",
+      "type": "narration",
+      "format": "mp3",
+      "status": "needs-recording",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "narration-bush-dialogue-ig",
+      "type": "narration",
+      "format": "mp3",
+      "status": "needs-recording",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "narration-tree-question-ig",
+      "type": "narration",
+      "format": "mp3",
+      "status": "needs-recording",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "narration-tree-reveal-ig",
+      "type": "narration",
+      "format": "mp3",
+      "status": "needs-recording",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "narration-tree-dialogue-ig",
+      "type": "narration",
+      "format": "mp3",
+      "status": "needs-recording",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "narration-grass-question-ig",
+      "type": "narration",
+      "format": "mp3",
+      "status": "needs-recording",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "narration-grass-reveal-ig",
+      "type": "narration",
+      "format": "mp3",
+      "status": "needs-recording",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "narration-grass-dialogue-ig",
+      "type": "narration",
+      "format": "mp3",
+      "status": "needs-recording",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "narration-basket-question-ig",
+      "type": "narration",
+      "format": "mp3",
+      "status": "needs-recording",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "narration-basket-reveal-ig",
+      "type": "narration",
+      "format": "mp3",
+      "status": "needs-recording",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "narration-basket-dialogue-ig",
+      "type": "narration",
+      "format": "mp3",
+      "status": "needs-recording",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "narration-coop-question-ig",
+      "type": "narration",
+      "format": "mp3",
+      "status": "needs-recording",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "narration-coop-reveal-ig",
+      "type": "narration",
+      "format": "mp3",
+      "status": "needs-recording",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "narration-coop-crow-ig",
+      "type": "narration",
+      "format": "mp3",
+      "status": "needs-recording",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "narration-coop-chicks-ig",
+      "type": "narration",
+      "format": "mp3",
+      "status": "needs-recording",
+      "available": false,
+      "path": null
+    },
+    {
+      "id": "narration-book-ending-ig",
+      "type": "narration",
+      "format": "mp3",
+      "status": "needs-recording",
+      "available": false,
+      "path": null
+    }
+  ]
+}

@@ -1,60 +1,21 @@
 :root {
   color-scheme: light;
-  --bg: #cfe9f5;
-  --ink: #2b2622;
-  --flap: #fbeea6;
-  --flap-edge: #ecd77a;
-  --accent: #f4b63f;
-  /* Screen layout. --m is the edge margin; --w is the width of the flap (and the hiding spot under it). */
-  --m: clamp(10px, 2vmin, 24px);
-  /* Edge gaps that also clear the iPhone notch and home bar */
-  --ml: calc(var(--m) + env(safe-area-inset-left, 0px));
-  --mr: calc(var(--m) + env(safe-area-inset-right, 0px));
-  --mt: calc(var(--m) + env(safe-area-inset-top, 0px));
-  --mb: calc(var(--m) + env(safe-area-inset-bottom, 0px));
-  /* The open flap sits beside the spot, so two flap widths share the screen width. 1.25 leaves room for tall art above. */
-  --w: min(32vw, 480px, (100dvh - var(--mt) - var(--mb)) / 1.25);
-}
-
-/* Taller screens (iPad): a little bigger, since the words fit above the open flap there. */
-@media (max-aspect-ratio: 16/10) {
-  :root {
-    --w: min(36vw, 480px, (100dvh - var(--mt) - var(--mb)) / 1.25);
-  }
-}
-
-* {
-  box-sizing: border-box;
-  min-width: 0;
-}
-
-html, body {
-  min-height: 100%;
-  height: 100%;
-}
-
-html {
+  --bg: #faf5e9;
+  --ink: #4e4b32;
+  --green: #52653e;
+  --m: clamp(12px, 2vmin, 24px);
+  font-family: Literata, Georgia, serif;
+  color: var(--ink);
   background: var(--bg);
 }
-
-#root {
-  display: contents;
-}
-
-body {
-  margin: 0;
-  background: transparent;
-  font: 17px/1.4 Literata,Georgia,serif;
-  color: var(--ink);
-  padding: 0;
-  overflow: hidden;
-  -webkit-tap-highlight-color: transparent;
-}
-
-@media (prefers-reduced-motion:reduce) {
-  *, *::before, *::after {
-    animation: none !important;
-    transition-duration: .01s !important;
-    transition-delay: 0s !important;
-  }
+* { box-sizing: border-box; min-width: 0; }
+html, body, #root { margin: 0; width: 100%; min-height: 100%; }
+body { overflow: hidden; -webkit-tap-highlight-color: transparent; }
+button { font: inherit; cursor: pointer; color: inherit; }
+button, a { touch-action: manipulation; }
+button:focus-visible, a:focus-visible { outline: 3px solid #60804c; outline-offset: 4px; }
+button:disabled { cursor: default; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
 }

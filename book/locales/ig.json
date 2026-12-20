@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "lang": "ig",
+  "name": "Igbo",
+  "speechLang": "ig-NG",
+  "ui": {
+    "lift": "Welie mkpuchi ahụ!",
+    "tap": "Pịa ka ị hụ",
+    "read": "Gụọ m akụkọ a",
+    "again": "Ọzọ",
+    "next": "Gaa n’ihu",
+    "back": "Laghachi azụ",
+    "restart": "Gụọ ya ọzọ",
+    "theEnd": "Ọgwụgwụ."
+  },
+  "title": "Ebee ka oke ọkpa nọ?",
+  "pages": [
+    {
+      "id": "bush",
+      "closed": [
+        "Ebee ka oke ọkpa nọ?",
+        "Ọ nọ n’ime ọhịa ahụ?"
+      ],
+      "open": [
+        "Mba! Nke a abụghị oke ọkpa.",
+        "Ọ bụ ezi!"
+      ],
+      "sound": "Oink! Oink!",
+      "ask": "“Ezi, ị hụla oke ọkpa?”",
+      "reply": "“Ahụghị m ya! Lee anya n’azụ osisi ahụ!”",
+      "showDialogue": false,
+      "audio": {
+        "closed": [
+          {
+            "recordingId": "narration-bush-question-ig",
+            "fallbackText": "Ebee ka oke ọkpa nọ? Ọ nọ n’ime ọhịa ahụ?"
+          }
+        ],
+        "open": [
+          {
+            "recordingId": "narration-bush-reveal-ig",
+            "fallbackText": "Mba! Nke a abụghị oke ọkpa. Ọ bụ ezi!"
+          },
+          {
+            "effect": "primary"
+          }
+        ],
+        "dialogue": [
+          {
+            "recordingId": "narration-bush-dialogue-ig",
+            "fallbackText": "“Ezi, ị hụla oke ọkpa?” “Ahụghị m ya! Lee anya n’azụ osisi ahụ!”"
+          }
+        ],
+        "ending": []
+      }
+    },
+    {
+      "id": "tree",
+      "closed": [
+        "Ebee ka oke ọkpa nọ?",
+        "Ọ nọ n’azụ osisi ahụ?"
+      ],
+      "open": [
+        "Mba! Nke a abụghị oke ọkpa.",
+        "Ọ bụ ewu!"
+      ],
+      "sound": "Maa! Maa!",
+      "ask": "“Ewu, ị hụla oke ọkpa?”",
+      "reply": "“Ahụghị m ya! Lee anya n’ime ahịhịa toro ogologo!”",
+      "showDialogue": false,
+      "audio": {
+        "closed": [
+          {
+            "recordingId": "narration-tree-question-ig",
+            "fallbackText": "Ebee ka oke ọkpa nọ? Ọ nọ n’azụ osisi ahụ?"
+          }
+        ],
+        "open": [
+          {
+            "recordingId": "narration-tree-reveal-ig",
+            "fallbackText": "Mba! Nke a abụghị oke ọkpa. Ọ bụ ewu!"
+          },
+          {
+            "effect": "primary"
+          }
+        ],
+        "dialogue": [
+          {
+            "recordingId": "narration-tree-dialogue-ig",
+            "fallbackText": "“Ewu, ị hụla oke ọkpa?” “Ahụghị m ya! Lee anya n’ime ahịhịa toro ogologo!”"
+          }
+        ],
+        "ending": []
+      }
+    },
+    {
+      "id": "grass",
+      "closed": [
+        "Ebee ka oke ọkpa nọ?",
+        "Ọ nọ n’ime ahịhịa toro ogologo?"
+      ],
+      "open": [
+        "Mba! Nke a abụghị oke ọkpa.",
+        "Ọ bụ ọbọgwụ!"
+      ],
+      "sound": "Quack! Quack!",
+      "ask": "“Ọbọgwụ, ị hụla oke ọkpa?”",
+      "reply": "“Ahụghị m ya! Lee anya n’azụ nkata ahụ!”",
+      "showDialogue": false,
+      "audio": {
+        "closed": [
+          {
+            "recordingId": "narration-grass-question-ig",
+            "fallbackText": "Ebee ka oke ọkpa nọ? Ọ nọ n’ime ahịhịa toro ogologo?"
+          }
+        ],
+        "open": [
+          {
+            "recordingId": "narration-grass-reveal-ig",
+            "fallbackText": "Mba! Nke a abụghị oke ọkpa. Ọ bụ ọbọgwụ!"
+          },
+          {
+            "effect": "primary"
+          }
+        ],
+        "dialogue": [
+          {
+            "recordingId": "narration-grass-dialogue-ig",
+            "fallbackText": "“Ọbọgwụ, ị hụla oke ọkpa?” “Ahụghị m ya! Lee anya n’azụ nkata ahụ!”"
+          }
+        ],
+        "ending": []
+      }
+    },
+    {
+      "id": "basket",
+      "closed": [
+        "Ebee ka oke ọkpa nọ?",
+        "Ọ nọ n’azụ nkata ahụ?"
+      ],
+      "open": [
+        "Mba! Nke a abụghị oke ọkpa.",
+        "Ọ bụ nwamba!"
+      ],
+      "sound": "Meow! Meow!",
+      "ask": "“Nwamba, ị hụla oke ọkpa?”",
+      "reply": "“Shhh! Gee ntị… Gịnị bụ ụda ahụ?”",
+      "showDialogue": false,
+      "audio": {
+        "closed": [
+          {
+            "recordingId": "narration-basket-question-ig",
+            "fallbackText": "Ebee ka oke ọkpa nọ? Ọ nọ n’azụ nkata ahụ?"
+          }
+        ],
+        "open": [
+          {
+            "recordingId": "narration-basket-reveal-ig",
+            "fallbackText": "Mba! Nke a abụghị oke ọkpa. Ọ bụ nwamba!"
+          },
+          {
+            "effect": "primary"
+          }
+        ],
+        "dialogue": [
+          {
+            "recordingId": "narration-basket-dialogue-ig",
+            "fallbackText": "“Nwamba, ị hụla oke ọkpa?” “Shhh! Gee ntị… Gịnị bụ ụda ahụ?”"
+          }
+        ],
+        "ending": []
+      }
+    },
+    {
+      "id": "pen",
+      "closed": [
+        "Kokorokoo…",
+        "Ebee ka oke ọkpa nọ?",
+        "Ọ nọ n’ime ụlọ ọkụkọ?"
+      ],
+      "open": [
+        "Ewoo!",
+        "Anyị achọtala oke ọkpa!"
+      ],
+      "sound": "Kokorokoo! Kokorokoo!",
+      "ask": "Leekwa ụmụ ọkụkọ ndị ahụ!",
+      "reply": "Chii! Chii! Chii!",
+      "showDialogue": true,
+      "audio": {
+        "closed": [
+          {
+            "recordingId": "narration-coop-question-ig",
+            "fallbackText": "Kokorokoo… Ebee ka oke ọkpa nọ? Ọ nọ n’ime ụlọ ọkụkọ?"
+          }
+        ],
+        "open": [
+          {
+            "recordingId": "narration-coop-reveal-ig",
+            "fallbackText": "Ewoo! Anyị achọtala oke ọkpa!"
+          },
+          {
+            "recordingId": "narration-coop-crow-ig",
+            "fallbackText": "Kokorokoo! Kokorokoo!"
+          }
+        ],
+        "dialogue": [
+          {
+            "recordingId": "narration-coop-chicks-ig",
+            "fallbackText": "Leekwa ụmụ ọkụkọ ndị ahụ!"
+          },
+          {
+            "effect": "secondary"
+          }
+        ],
+        "ending": [
+          {
+            "recordingId": "narration-book-ending-ig",
+            "fallbackText": "Ọgwụgwụ."
+          }
+        ]
+      }
+    }
+  ]
+}

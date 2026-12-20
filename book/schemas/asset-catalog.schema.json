@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Book asset catalog",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "pathBase",
+    "assets"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "pathBase": {
+      "const": "repository-root"
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "title": "Asset",
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "format",
+          "status",
+          "sourcePath",
+          "bundlePath"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "type": {
+            "enum": [
+              "scene-panels",
+              "sound-effect",
+              "narration",
+              "character",
+              "flap",
+              "prop",
+              "clue",
+              "environment",
+              "counting-item",
+              "vector-exploration"
+            ]
+          },
+          "format": {
+            "enum": [
+              "jpeg",
+              "png",
+              "svg",
+              "mp3"
+            ]
+          },
+          "status": {
+            "enum": [
+              "approved-raster",
+              "approved-vector",
+              "recorded",
+              "reference",
+              "exploration",
+              "planned",
+              "draft-vector",
+              "needs-recording",
+              "deprecated"
+            ]
+          },
+          "sourcePath": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "bundlePath": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "authoringPath": {
+            "type": "string",
+            "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"
+          },
+          "description": {
+            "type": "string"
+          },
+          "groupIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+            },
+            "uniqueItems": true
+          },
+          "productionAssetId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "review": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}

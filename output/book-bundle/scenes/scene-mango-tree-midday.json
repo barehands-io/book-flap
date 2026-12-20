@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "id": "scene-mango-tree-midday",
+  "storyPageId": "tree",
+  "labels": {
+    "en": {
+      "title": "The mango tree",
+      "time": "Midday",
+      "revealDescription": "A friendly cream goat standing among the roots of a mango tree with four golden mangoes."
+    }
+  },
+  "night": false,
+  "rendering": {
+    "activeMode": "painted-panels",
+    "panelAssetId": "scene-mango-tree-midday-panels",
+    "languagePanelVariants": {},
+    "sourceCanvas": {
+      "width": 1199,
+      "height": 1312
+    },
+    "panels": {
+      "closed": [
+        15,
+        49,
+        1168,
+        502
+      ],
+      "open": [
+        15,
+        618,
+        1168,
+        676
+      ]
+    }
+  },
+  "layout": {
+    "coordinates": "normalized-top-left",
+    "closedHotspot": [
+      0.43,
+      0.46,
+      0.47,
+      0.49
+    ],
+    "openHotspot": [
+      0.35,
+      0.68,
+      0.55,
+      0.31
+    ],
+    "answerBounds": [
+      0.37,
+      0.69,
+      0.51,
+      0.28
+    ]
+  },
+  "flap": {
+    "hinge": {
+      "edge": "bottom",
+      "point": [
+        0.65,
+        0.94
+      ]
+    },
+    "motion": {
+      "kind": "fold-down",
+      "durationMs": 800
+    },
+    "prototypeClipPolygon": [
+      [
+        0.43,
+        0.92
+      ],
+      [
+        0.43,
+        0.7
+      ],
+      [
+        0.48,
+        0.52
+      ],
+      [
+        0.62,
+        0.47
+      ],
+      [
+        0.75,
+        0.48
+      ],
+      [
+        0.86,
+        0.62
+      ],
+      [
+        0.88,
+        0.92
+      ]
+    ],
+    "frontAssetId": "flap-mango-foliage-front",
+    "backAssetId": "flap-mango-foliage-back"
+  },
+  "audio": {
+    "primaryEffectId": "sound-goat-bleat"
+  },
+  "vectorPlan": {
+    "status": "redraw-required",
+    "layers": [
+      {
+        "assetId": "environment-sky",
+        "role": "background",
+        "zIndex": 0,
+        "visibility": "always",
+        "placement": null
+      },
+      {
+        "assetId": "environment-rolling-hills",
+        "role": "background",
+        "zIndex": 1,
+        "visibility": "always",
+        "placement": null
+      },
+      {
+        "assetId": "environment-meadow-ground",
+        "role": "ground",
+        "zIndex": 2,
+        "visibility": "always",
+        "placement": null
+      },
+      {
+        "assetId": "prop-mango-tree",
+        "role": "fixed-prop",
+        "zIndex": 10,
+        "visibility": "always",
+        "placement": null
+      },
+      {
+        "assetId": "character-goat-curious",
+        "role": "character",
+        "zIndex": 20,
+        "visibility": "open",
+        "placement": null
+      },
+      {
+        "assetId": "clue-goat-ear-horn",
+        "role": "clue",
+        "zIndex": 30,
+        "visibility": "closed",
+        "placement": null
+      },
+      {
+        "assetId": "flap-mango-foliage-front",
+        "role": "flap-front",
+        "zIndex": 40,
+        "visibility": "closed",
+        "placement": null
+      },
+      {
+        "assetId": "flap-mango-foliage-back",
+        "role": "flap-back",
+        "zIndex": 40,
+        "visibility": "open",
+        "placement": null
+      },
+      {
+        "assetId": "environment-foreground-leaves",
+        "role": "foreground",
+        "zIndex": 50,
+        "visibility": "always",
+        "placement": null
+      }
+    ],
+    "countingGroups": [
+      {
+        "assetId": "counting-mango",
+        "count": 4,
+        "instances": null
+      },
+      {
+        "assetId": "counting-bird-blue-yellow",
+        "count": 6,
+        "instances": null
+      }
+    ]
+  }
+}

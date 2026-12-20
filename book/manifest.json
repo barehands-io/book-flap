@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "where-is-the-hen",
+  "contentVersion": "1.0.0",
+  "title": "Where Is the Hen?",
+  "defaultLocale": "en",
+  "assetCatalog": "assets/catalog.json",
+  "coordinateSystem": {
+    "origin": "top-left",
+    "xDirection": "right",
+    "yDirection": "down",
+    "layoutUnits": "normalized-0-to-1",
+    "panelCropUnits": "source-image-pixels",
+    "rectOrder": [
+      "x",
+      "y",
+      "width",
+      "height"
+    ]
+  },
+  "locales": [
+    {
+      "id": "en",
+      "file": "locales/en.json",
+      "review": "existing-script"
+    },
+    {
+      "id": "ig",
+      "file": "locales/ig.json",
+      "review": "native-speaker-review-needed"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-bush-morning",
+      "storyPageId": "bush",
+      "file": "scenes/scene-bush-morning.json"
+    },
+    {
+      "id": "scene-mango-tree-midday",
+      "storyPageId": "tree",
+      "file": "scenes/scene-mango-tree-midday.json"
+    },
+    {
+      "id": "scene-tall-grass-afternoon",
+      "storyPageId": "grass",
+      "file": "scenes/scene-tall-grass-afternoon.json"
+    },
+    {
+      "id": "scene-basket-sunset",
+      "storyPageId": "basket",
+      "file": "scenes/scene-basket-sunset.json"
+    },
+    {
+      "id": "scene-chicken-coop-night",
+      "storyPageId": "pen",
+      "file": "scenes/scene-chicken-coop-night.json"
+    }
+  ],
+  "vectorProduction": {
+    "status": "planned",
+    "approvedVectorCount": 0,
+    "sourceRoot": "assets/source/vector",
+    "contract": "docs/vector-contract.md"
+  }
+}

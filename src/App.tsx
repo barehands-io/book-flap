@@ -1,180 +1,191 @@
 import { useEffect, useRef, useState } from 'react';
 import './App.css';
 import BookPage from './BookPage';
-import scenes from './scenes';
+import scenes, { pageIds } from './paintedScenes';
 import { pageText } from './story';
 import en from './in8/story-en';
 import igbo from './in8/ig';
 import type { AudioStep, Story } from './types';
 
 const languages = [en, igbo];
-
-// Drawn arrows: the ◀ ▶ characters turn into blue emoji boxes on iPhone and iPad.
-function icon(name: 'back' | 'next' | 'restart') {
-  const d = {
-    back: 'M15 4 L5 12 L15 20 Z',
-    next: 'M9 4 L19 12 L9 20 Z',
-    restart: 'M12 4 a8 8 0 1 0 8 8 h-3 a5 5 0 1 1 -5 -5 v3 l5 -4.5 l-5 -4.5 Z',
-  }[name];
-  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>;
+function initialPage() {
+  const id = new URLSearchParams(location.search).get('page');
+  const found = pageIds.findIndex(page => page === id);
+  return found < 0 ? 0 : found;
+}
+function Icon({ name }: { name: 'back' | 'next' | 'restart' | 'sound' | 'stop' | 'again' | 'book' }) {
+  const paths = {
+    back: 'M15 5L8 12L15 19', next: 'M9 5L16 12L9 19',
+    restart: 'M4 10a8 8 0 1 1 1 7M4 4v6h6', again: 'M4 10a8 8 0 1 1 1 7M4 4v6h6',
+    sound: 'M10 5L5 9H2v6h3l5 4V5ZM15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14',
+    stop: 'M6 5h12v14H6Z', book: 'M12 5C8 2 3 3 2 4v15c3-2 7-1 10 1m0-15c4-3 9-2 10-1v15c-3-2-7-1-10 1V5Z',
+  };
+  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d={paths[name]} /></svg>;
 }
 
 export default function App() {
-  const [lang, setLang] = useState(() =>
-    languages.find((l) => l.lang === localStorage.getItem('book-lang')) ?? en);
-  const [index, setIndex] = useState(0);
-  const [turn, setTurn] = useState('');
+  const [langCode, setLangCode] = useState(() => localStorage.getItem('book-lang') ?? 'en');
+  const lang = languages.find(language => language.lang === langCode) ?? en;
+  const [index, setIndex] = useState(initialPage);
   const [isOpen, setOpen] = useState(false);
-  const touchX = useRef<number | null>(null);
+  const [isReading, setReading] = useState(false);
+  const [audioNotice, setAudioNotice] = useState('');
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
   const player = useRef<HTMLAudioElement | null>(null);
+  const queue = useRef(0);
+  const ignoreTapUntil = useRef(0);
   const text = pageText(lang, index);
-  const ui = (key: keyof Story['ui']) => lang.ui[key] || en.ui[key];
-  const last = index === en.pages.length - 1;
-  const ending = last ? ui('theEnd') : '';
+  const scene = scenes.pages[text.id];
+  const last = index === pageIds.length - 1;
   const restart = last && isOpen;
+  const ui = (key: keyof Story['ui']) => lang.ui[key] || en.ui[key];
 
   useEffect(() => {
     document.documentElement.lang = lang.lang;
     document.title = lang.title;
   }, [lang]);
-
-  const queue = useRef(0);
+  useEffect(() => {
+    const url = new URL(location.href);
+    url.searchParams.set('page', pageIds[index] ?? 'bush');
+    history.replaceState(null, '', url);
+    const next = scenes.pages[pageIds[(index + 1) % pageIds.length] ?? 'bush'];
+    const preload = new Image();
+    preload.src = next.src;
+  }, [index]);
+  useEffect(() => () => {
+    queue.current += 1;
+    window.speechSynthesis?.cancel();
+    player.current?.pause();
+  }, []);
 
   function stopReading() {
     queue.current += 1;
     window.speechSynthesis?.cancel();
     player.current?.pause();
+    setReading(false);
   }
-
-  // Play clips one after another. A newer read or a page change cancels the rest.
   async function playClips(clips: AudioStep[]) {
     const run = ++queue.current;
-    const scene: { sound?: string; sound2?: string } = scenes.pages[text.id];
-    for (const clip of clips) {
-      if (run !== queue.current) return;
-      if (typeof clip !== 'string') {
-        const synth = window.speechSynthesis;
-        if (!synth || !lang.speechLang) continue;
-        const voices = synth.getVoices();
-        const voice = voices.find((v) => v.lang.toLowerCase() === lang.speechLang?.toLowerCase())
-          ?? voices.find((v) => v.lang.toLowerCase().split(/[-_]/)[0] === lang.lang);
-        if (!voice) continue;
-        const utterance = new SpeechSynthesisUtterance(clip.say);
-        utterance.voice = voice;
-        utterance.lang = voice.lang;
-        utterance.rate = 0.85;
-        utterance.pitch = 1.15;
-        await new Promise<void>((resolve) => {
-          utterance.onend = () => resolve();
-          utterance.onerror = (event) => {
-            if (run === queue.current) console.error('Cannot read story text', event.error);
+    setReading(true);
+    setAudioNotice('');
+    try {
+      for (const clip of clips) {
+        if (run !== queue.current) return;
+        if (typeof clip !== 'string') {
+          const synth = window.speechSynthesis;
+          if (!synth || !lang.speechLang) continue;
+          const voice = synth.getVoices().find(v => v.lang.toLowerCase() === lang.speechLang?.toLowerCase())
+            ?? synth.getVoices().find(v => v.lang.toLowerCase().split(/[-_]/)[0] === lang.lang);
+          if (!voice && lang.lang !== 'en') {
+            setAudioNotice('An Igbo narration voice is not available on this device.');
+            continue;
+          }
+          const utterance = new SpeechSynthesisUtterance(clip.say);
+          if (voice) utterance.voice = voice;
+          utterance.lang = lang.speechLang;
+          utterance.rate = .85;
+          utterance.pitch = 1.1;
+          await new Promise<void>(resolve => {
+            utterance.onend = () => resolve();
+            utterance.onerror = () => resolve();
+            synth.speak(utterance);
+          });
+          continue;
+        }
+        const src = clip === 'sound' ? scene.sound : clip === 'sound2' ? scene.sound2 : clip;
+        if (!src) continue;
+        const audio = new Audio(src);
+        player.current = audio;
+        await new Promise<void>(resolve => {
+          audio.onended = () => resolve();
+          audio.onerror = () => resolve();
+          audio.onpause = () => resolve();
+          void audio.play().catch(() => {
+            if (run === queue.current) setAudioNotice('Tap Read to me to play the story.');
             resolve();
-          };
-          synth.speak(utterance);
+          });
         });
-        continue;
       }
-      const src = clip === 'sound' ? scene.sound : clip === 'sound2' ? scene.sound2 : clip;
-      if (!src) continue;
-      const audio = new Audio(src);
-      player.current = audio;
-      try {
-        await audio.play();
-        await new Promise((done) => { audio.onended = done; audio.onerror = done; audio.onpause = done; });
-      } catch (error) {
-        console.error('Cannot play story audio', error);
-        return;
-      }
+    } finally {
+      if (run === queue.current) setReading(false);
     }
   }
-
   function read(open: boolean) {
     stopReading();
     void playClips(open ? text.audio.open : text.audio.closed);
   }
-
   function toggle() {
-    if (!isOpen) read(true);
-    setOpen(!isOpen);
-  }
-
-  function show(page: number, direction: '' | 'turn-next' | 'turn-back') {
+    if (Date.now() < ignoreTapUntil.current) return;
     stopReading();
-    setOpen(false);
-    setTurn(direction);
-    setIndex(page);
+    setOpen(!isOpen);
+    if (!isOpen) void playClips(text.audio.open);
   }
-
+  function show(nextIndex: number) {
+    stopReading();
+    setAudioNotice('');
+    setOpen(false);
+    setIndex(nextIndex);
+  }
   function next() {
     if (last && !isOpen) toggle();
-    else show(last ? 0 : index + 1, 'turn-next');
+    else show(last ? 0 : index + 1);
   }
-
-  function back() {
-    if (index > 0) show(index - 1, 'turn-back');
-  }
-
+  function back() { if (index > 0) show(index - 1); }
   function selectLanguage(language: Story) {
     localStorage.setItem('book-lang', language.lang);
-    setLang(language);
-    show(index, '');
+    setLangCode(language.lang);
+    show(index);
   }
-
   useEffect(() => {
-    function onKey(event: KeyboardEvent) {
-      if (event.key === 'ArrowRight') next();
-      if (event.key === 'ArrowLeft') back();
+    function keydown(event: KeyboardEvent) {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key === 'ArrowRight') { event.preventDefault(); next(); }
+      if (event.key === 'ArrowLeft') { event.preventDefault(); back(); }
+      if (event.key === 'Escape') stopReading();
     }
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
+    document.addEventListener('keydown', keydown);
+    return () => document.removeEventListener('keydown', keydown);
   });
 
-  return (
-    <>
-      {/* The scene's sky, hills and grass fill the whole screen behind everything. */}
-      <img className="backdrop" key={text.id} alt="" aria-hidden="true"
-        src={(scenes.pages[text.id] as { backdrop?: string }).backdrop ?? scenes.background} />
-      <header className="top">
-        <div className="langs" id="langs" role="group" aria-label="Language">
-          {languages.map((l) => (
-            <button key={l.lang} data-lang={l.lang} aria-pressed={lang === l}
-              onClick={() => selectLanguage(l)}>{l.name}</button>
-          ))}
-        </div>
-        <div className="dots" id="dots" aria-hidden="true">
-          {en.pages.map((p, i) => <i key={p.id} className={index === i ? 'on' : ''} />)}
-        </div>
-      </header>
-      <main id="stage" className={`stage ${turn}${isOpen ? ' open' : ''}${(scenes.pages[text.id] as { night?: boolean }).night ? ' night' : ''}`} aria-live="polite"
-        onTouchStart={(e) => { touchX.current = e.touches[0]?.clientX ?? null; }}
-        onTouchEnd={(e) => {
-          const start = touchX.current;
-          touchX.current = null;
-          const touch = e.changedTouches[0];
-          if (start === null || !touch) return;
-          const dx = touch.clientX - start;
-          if (dx < -60) next();
-          if (dx > 60) back();
-        }}>
-        <BookPage key={`${lang.lang}-${text.id}`} text={text} lift={ui('lift')} tap={ui('tap')}
-          ending={ending} isOpen={isOpen} onToggle={toggle} />
-      </main>
-      {/* Landscape only: held upright, this covers the game and asks to turn the device. */}
-      <div className="rotate" role="alert">
-        <svg viewBox="0 0 120 120" aria-hidden="true">
-          <rect className="device" x="38" y="18" width="44" height="84" rx="8" />
-          <path className="arrow" d="M96 44 a40 40 0 0 1 0 32 M90 70 l6 7 l6 -7" />
-        </svg>
-        <p>Please turn your device sideways</p>
+  return <div className="book-app">
+    <header className="book-header">
+      <div className="book-brand"><Icon name="book" /><div><h1>{lang.title}</h1><small>{lang.lang === 'en' ? 'A little game of hide-and-seek' : 'Akụkọ ụmụaka'}</small></div></div>
+      <p className="page-count">{index + 1} / {pageIds.length}{lang.lang === 'en' && <span>{scene.time}</span>}</p>
+      <div className="languages" role="group" aria-label="Language">
+        {languages.map(language => <button key={language.lang} lang={language.lang} aria-pressed={lang.lang === language.lang} onClick={() => selectLanguage(language)}>{language.name}</button>)}
       </div>
-      <nav className="bar">
-        <button id="back" disabled={index === 0} aria-label={ui('back')} onClick={back}>{icon('back')}</button>
-        <button id="read" onClick={() => read(isOpen)}>{ui('read')}</button>
-        <button id="again" hidden={!isOpen} onClick={toggle}>{ui('again')}</button>
-        <button id="next" aria-label={ui(restart ? 'restart' : 'next')} onClick={next}>
-          {icon(restart ? 'restart' : 'next')}
-        </button>
+    </header>
+    <main id="stage" className="book-shell"
+      onTouchStart={event => { const touch = event.touches[0]; touchStart.current = touch ? { x: touch.clientX, y: touch.clientY } : null; }}
+      onTouchEnd={event => {
+        const start = touchStart.current; touchStart.current = null;
+        const touch = event.changedTouches[0];
+        if (!start || !touch) return;
+        const dx = touch.clientX - start.x, dy = touch.clientY - start.y;
+        if (Math.abs(dx) < 75 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+        if (dx < 0) next(); else back();
+        ignoreTapUntil.current = Date.now() + 350;
+      }}>
+      <BookPage key={`${lang.lang}-${text.id}`} text={text} lift={ui('lift')} tap={ui('tap')}
+        ending={last ? ui('theEnd') : ''} isOpen={isOpen} onToggle={toggle} />
+    </main>
+    <footer className="book-footer">
+      <nav className="page-dots" aria-label="Story pages">
+        {pageIds.map((id, pageIndex) => <button key={id} aria-label={lang.lang === 'en' ? `Page ${pageIndex + 1}: ${scenes.pages[id].label}` : `${pageIndex + 1} / ${pageIds.length}`}
+          aria-current={index === pageIndex ? 'page' : undefined} onClick={() => show(pageIndex)}><i /></button>)}
       </nav>
-    </>
-  );
+      <nav className="reading-controls" aria-label="Reading controls">
+        <button id="back" className="control arrow" disabled={index === 0} aria-label={ui('back')} onClick={back}><Icon name="back" /></button>
+        <button id="read" className="control read" aria-label={isReading ? (lang.lang === 'en' ? 'Stop reading' : 'Kwụsị') : ui('read')}
+          onClick={() => isReading ? stopReading() : read(isOpen)}><Icon name={isReading ? 'stop' : 'sound'} /><span>{isReading ? (lang.lang === 'en' ? 'Stop reading' : 'Kwụsị') : ui('read')}</span></button>
+        {isOpen && <button className="control again" aria-label={ui('again')} onClick={toggle}><Icon name="again" /></button>}
+        <button id="next" className="control arrow" aria-label={ui(restart ? 'restart' : 'next')} onClick={next}><Icon name={restart ? 'restart' : 'next'} /></button>
+      </nav>
+      <p className="book-hint" role="status">{audioNotice || (isOpen ? (lang.lang === 'en' ? 'Tap the flap to play again' : ui('again')) : ui('tap'))}</p>
+    </footer>
+    <div className="rotate" role="alert">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><rect x="25" y="13" width="50" height="74" rx="8" transform="rotate(30 50 50)" /><path d="M25 7Q5 17 9 42M8 33L9 43L19 39" fill="none" /></svg>
+      <h2>Turn your screen to play</h2><p>The hiding places are waiting.<br />Hold your phone sideways to see the whole picture.</p>
+    </div>
+  </div>;
 }

@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Portable book manifest",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "contentVersion",
+    "title",
+    "defaultLocale",
+    "assetCatalog",
+    "coordinateSystem",
+    "locales",
+    "scenes",
+    "vectorProduction"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "contentVersion": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "defaultLocale": {
+      "type": "string"
+    },
+    "assetCatalog": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"
+    },
+    "coordinateSystem": {
+      "type": "object"
+    },
+    "locales": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "title": "Locale entry",
+        "type": "object",
+        "required": [
+          "id",
+          "file",
+          "review"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "file": {
+            "type": "string",
+            "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"
+          },
+          "review": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "title": "Scene entry",
+        "type": "object",
+        "required": [
+          "id",
+          "storyPageId",
+          "file"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "storyPageId": {
+            "type": "string"
+          },
+          "file": {
+            "type": "string",
+            "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"
+          }
+        }
+      }
+    },
+    "vectorProduction": {
+      "type": "object"
+    }
+  }
+}

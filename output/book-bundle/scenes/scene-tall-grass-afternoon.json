@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "id": "scene-tall-grass-afternoon",
+  "storyPageId": "grass",
+  "labels": {
+    "en": {
+      "title": "The tall grass",
+      "time": "Afternoon",
+      "revealDescription": "A cheerful cream duck in a little meadow clearing, beside a path with ten ants."
+    }
+  },
+  "night": false,
+  "rendering": {
+    "activeMode": "painted-panels",
+    "panelAssetId": "scene-tall-grass-afternoon-panels",
+    "languagePanelVariants": {},
+    "sourceCanvas": {
+      "width": 1199,
+      "height": 1312
+    },
+    "panels": {
+      "closed": [
+        14,
+        51,
+        1170,
+        501
+      ],
+      "open": [
+        14,
+        617,
+        1170,
+        675
+      ]
+    }
+  },
+  "layout": {
+    "coordinates": "normalized-top-left",
+    "closedHotspot": [
+      0.52,
+      0.1,
+      0.44,
+      0.81
+    ],
+    "openHotspot": [
+      0.47,
+      0.61,
+      0.48,
+      0.38
+    ],
+    "answerBounds": [
+      0.49,
+      0.63,
+      0.44,
+      0.33
+    ]
+  },
+  "flap": {
+    "hinge": {
+      "edge": "bottom",
+      "point": [
+        0.72,
+        0.89
+      ]
+    },
+    "motion": {
+      "kind": "fold-down",
+      "durationMs": 800
+    },
+    "prototypeClipPolygon": [
+      [
+        0.53,
+        0.88
+      ],
+      [
+        0.54,
+        0.51
+      ],
+      [
+        0.6,
+        0.25
+      ],
+      [
+        0.69,
+        0.14
+      ],
+      [
+        0.77,
+        0.17
+      ],
+      [
+        0.86,
+        0.35
+      ],
+      [
+        0.9,
+        0.83
+      ]
+    ],
+    "frontAssetId": "flap-tall-grass-front",
+    "backAssetId": "flap-tall-grass-back"
+  },
+  "audio": {
+    "primaryEffectId": "sound-duck-quack"
+  },
+  "vectorPlan": {
+    "status": "redraw-required",
+    "layers": [
+      {
+        "assetId": "environment-sky",
+        "role": "background",
+        "zIndex": 0,
+        "visibility": "always",
+        "placement": null
+      },
+      {
+        "assetId": "environment-rolling-hills",
+        "role": "background",
+        "zIndex": 1,
+        "visibility": "always",
+        "placement": null
+      },
+      {
+        "assetId": "environment-meadow-ground",
+        "role": "ground",
+        "zIndex": 2,
+        "visibility": "always",
+        "placement": null
+      },
+      {
+        "assetId": "character-duck-cheerful",
+        "role": "character",
+        "zIndex": 20,
+        "visibility": "open",
+        "placement": null
+      },
+      {
+        "assetId": "clue-duck-foot",
+        "role": "clue",
+        "zIndex": 30,
+        "visibility": "closed",
+        "placement": null
+      },
+      {
+        "assetId": "flap-tall-grass-front",
+        "role": "flap-front",
+        "zIndex": 40,
+        "visibility": "closed",
+        "placement": null
+      },
+      {
+        "assetId": "flap-tall-grass-back",
+        "role": "flap-back",
+        "zIndex": 40,
+        "visibility": "open",
+        "placement": null
+      },
+      {
+        "assetId": "environment-foreground-leaves",
+        "role": "foreground",
+        "zIndex": 50,
+        "visibility": "always",
+        "placement": null
+      }
+    ],
+    "countingGroups": [
+      {
+        "assetId": "counting-ant",
+        "count": 10,
+        "instances": null
+      }
+    ]
+  }
+}

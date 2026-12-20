@@ -8,7 +8,7 @@ export interface StoryPage {
   showDialogue?: boolean;
   ask: string;
   reply: string;
-  /** Recorded clips played in order. 'sound' / 'sound2' play the page's animal sound from scenes.ts. */
+  /** Web-resolved audio. Shared locale files use recording IDs and primary/secondary effect references. */
   audio?: { closed?: AudioStep[]; open?: AudioStep[]; dialogue?: AudioStep[]; ending?: AudioStep[] };
 }
 
@@ -20,13 +20,3 @@ export interface Story {
   ui: Record<'lift' | 'tap' | 'read' | 'again' | 'next' | 'back' | 'restart' | 'theEnd', string>;
   pages: StoryPage[];
 }
-
-export type Piece = {
-  left: number;
-  bottom: number;
-  width: number;
-  tint?: string;
-  front?: boolean;
-  hideUntilOpen?: boolean;
-  reveal?: { x: number; y: number };
-} & ({ src: string; alt: string } | { emoji: string; label: string });

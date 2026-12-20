@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "id": "scene-basket-sunset",
+  "storyPageId": "basket",
+  "labels": {
+    "en": {
+      "title": "The basket",
+      "time": "Sunset",
+      "revealDescription": "A playful ginger kitten stretching in the sunset meadow, with seven glowing fireflies nearby."
+    }
+  },
+  "night": false,
+  "rendering": {
+    "activeMode": "painted-panels",
+    "panelAssetId": "scene-basket-sunset-panels",
+    "languagePanelVariants": {},
+    "sourceCanvas": {
+      "width": 1199,
+      "height": 1312
+    },
+    "panels": {
+      "closed": [
+        14,
+        45,
+        1170,
+        505
+      ],
+      "open": [
+        14,
+        616,
+        1170,
+        677
+      ]
+    }
+  },
+  "layout": {
+    "coordinates": "normalized-top-left",
+    "closedHotspot": [
+      0.52,
+      0.15,
+      0.43,
+      0.81
+    ],
+    "openHotspot": [
+      0.44,
+      0.63,
+      0.52,
+      0.36
+    ],
+    "answerBounds": [
+      0.46,
+      0.65,
+      0.47,
+      0.31
+    ]
+  },
+  "flap": {
+    "hinge": {
+      "edge": "bottom",
+      "point": [
+        0.72,
+        0.96
+      ]
+    },
+    "motion": {
+      "kind": "fold-down",
+      "durationMs": 800
+    },
+    "prototypeClipPolygon": [
+      [
+        0.53,
+        0.87
+      ],
+      [
+        0.52,
+        0.47
+      ],
+      [
+        0.59,
+        0.23
+      ],
+      [
+        0.7,
+        0.17
+      ],
+      [
+        0.82,
+        0.23
+      ],
+      [
+        0.92,
+        0.47
+      ],
+      [
+        0.9,
+        0.88
+      ],
+      [
+        0.76,
+        0.97
+      ],
+      [
+        0.62,
+        0.96
+      ]
+    ],
+    "frontAssetId": "flap-woven-basket-front",
+    "backAssetId": "flap-woven-basket-back"
+  },
+  "audio": {
+    "primaryEffectId": "sound-cat-meow"
+  },
+  "vectorPlan": {
+    "status": "redraw-required",
+    "layers": [
+      {
+        "assetId": "environment-sky",
+        "role": "background",
+        "zIndex": 0,
+        "visibility": "always",
+        "placement": null
+      },
+      {
+        "assetId": "environment-rolling-hills",
+        "role": "background",
+        "zIndex": 1,
+        "visibility": "always",
+        "placement": null
+      },
+      {
+        "assetId": "environment-meadow-ground",
+        "role": "ground",
+        "zIndex": 2,
+        "visibility": "always",
+        "placement": null
+      },
+      {
+        "assetId": "character-cat-stretching",
+        "role": "character",
+        "zIndex": 20,
+        "visibility": "open",
+        "placement": null
+      },
+      {
+        "assetId": "clue-cat-ears-tail",
+        "role": "clue",
+        "zIndex": 30,
+        "visibility": "closed",
+        "placement": null
+      },
+      {
+        "assetId": "flap-woven-basket-front",
+        "role": "flap-front",
+        "zIndex": 40,
+        "visibility": "closed",
+        "placement": null
+      },
+      {
+        "assetId": "flap-woven-basket-back",
+        "role": "flap-back",
+        "zIndex": 40,
+        "visibility": "open",
+        "placement": null
+      },
+      {
+        "assetId": "prop-basket-cloth",
+        "role": "flap-decoration",
+        "parentAssetId": "flap-woven-basket-front",
+        "zIndex": 41,
+        "visibility": "closed",
+        "placement": null
+      },
+      {
+        "assetId": "environment-foreground-leaves",
+        "role": "foreground",
+        "zIndex": 50,
+        "visibility": "always",
+        "placement": null
+      }
+    ],
+    "countingGroups": [
+      {
+        "assetId": "counting-cloud",
+        "count": 3,
+        "instances": null
+      },
+      {
+        "assetId": "counting-firefly",
+        "count": 7,
+        "instances": null
+      }
+    ]
+  }
+}

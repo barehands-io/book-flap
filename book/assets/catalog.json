@@ -1,0 +1,1340 @@
+{
+  "schemaVersion": 1,
+  "id": "where-is-the-hen-assets",
+  "pathBase": "repository-root",
+  "assets": [
+    {
+      "id": "scene-bush-morning-panels-master",
+      "type": "scene-panels",
+      "format": "png",
+      "status": "reference",
+      "sourcePath": "book/assets/source/raster/scene-bush-morning-panels-master.png",
+      "bundlePath": null,
+      "description": "Approved painted reference master; contains raster artwork."
+    },
+    {
+      "id": "scene-bush-morning-panels",
+      "type": "scene-panels",
+      "format": "jpeg",
+      "status": "approved-raster",
+      "sourcePath": "book/assets/runtime/raster/scene-bush-morning-panels.jpg",
+      "bundlePath": "images/scene-bush-morning-panels.jpg",
+      "description": "Current painted runtime panels; not vector artwork."
+    },
+    {
+      "id": "scene-mango-tree-midday-panels-master",
+      "type": "scene-panels",
+      "format": "png",
+      "status": "reference",
+      "sourcePath": "book/assets/source/raster/scene-mango-tree-midday-panels-master.png",
+      "bundlePath": null,
+      "description": "Approved painted reference master; contains raster artwork."
+    },
+    {
+      "id": "scene-mango-tree-midday-panels",
+      "type": "scene-panels",
+      "format": "jpeg",
+      "status": "approved-raster",
+      "sourcePath": "book/assets/runtime/raster/scene-mango-tree-midday-panels.jpg",
+      "bundlePath": "images/scene-mango-tree-midday-panels.jpg",
+      "description": "Current painted runtime panels; not vector artwork."
+    },
+    {
+      "id": "scene-tall-grass-afternoon-panels-master",
+      "type": "scene-panels",
+      "format": "png",
+      "status": "reference",
+      "sourcePath": "book/assets/source/raster/scene-tall-grass-afternoon-panels-master.png",
+      "bundlePath": null,
+      "description": "Approved painted reference master; contains raster artwork."
+    },
+    {
+      "id": "scene-tall-grass-afternoon-panels",
+      "type": "scene-panels",
+      "format": "jpeg",
+      "status": "approved-raster",
+      "sourcePath": "book/assets/runtime/raster/scene-tall-grass-afternoon-panels.jpg",
+      "bundlePath": "images/scene-tall-grass-afternoon-panels.jpg",
+      "description": "Current painted runtime panels; not vector artwork."
+    },
+    {
+      "id": "scene-basket-sunset-panels-master",
+      "type": "scene-panels",
+      "format": "png",
+      "status": "reference",
+      "sourcePath": "book/assets/source/raster/scene-basket-sunset-panels-master.png",
+      "bundlePath": null,
+      "description": "Approved painted reference master; contains raster artwork."
+    },
+    {
+      "id": "scene-basket-sunset-panels",
+      "type": "scene-panels",
+      "format": "jpeg",
+      "status": "approved-raster",
+      "sourcePath": "book/assets/runtime/raster/scene-basket-sunset-panels.jpg",
+      "bundlePath": "images/scene-basket-sunset-panels.jpg",
+      "description": "Current painted runtime panels; not vector artwork."
+    },
+    {
+      "id": "scene-chicken-coop-night-panels-master",
+      "type": "scene-panels",
+      "format": "png",
+      "status": "reference",
+      "sourcePath": "book/assets/source/raster/scene-chicken-coop-night-panels-master.png",
+      "bundlePath": null,
+      "description": "Approved painted reference master; contains raster artwork."
+    },
+    {
+      "id": "scene-chicken-coop-night-panels",
+      "type": "scene-panels",
+      "format": "jpeg",
+      "status": "approved-raster",
+      "sourcePath": "book/assets/runtime/raster/scene-chicken-coop-night-panels.jpg",
+      "bundlePath": "images/scene-chicken-coop-night-panels.jpg",
+      "description": "Current painted runtime panels; not vector artwork."
+    },
+    {
+      "id": "scene-chicken-coop-night-panels-rooster-master",
+      "type": "scene-panels",
+      "format": "png",
+      "status": "reference",
+      "sourcePath": "book/assets/source/raster/scene-chicken-coop-night-panels-rooster-master.png",
+      "bundlePath": null,
+      "description": "Approved painted reference master; contains raster artwork."
+    },
+    {
+      "id": "scene-chicken-coop-night-panels-rooster",
+      "type": "scene-panels",
+      "format": "jpeg",
+      "status": "approved-raster",
+      "sourcePath": "book/assets/runtime/raster/scene-chicken-coop-night-panels-rooster.jpg",
+      "bundlePath": "images/scene-chicken-coop-night-panels-rooster.jpg",
+      "description": "Current painted runtime panels; not vector artwork."
+    },
+    {
+      "id": "sound-pig-oink",
+      "type": "sound-effect",
+      "format": "mp3",
+      "status": "recorded",
+      "sourcePath": "assets/audio/sfx/oink.mp3",
+      "bundlePath": "audio/effects/sound-pig-oink.mp3"
+    },
+    {
+      "id": "sound-goat-bleat",
+      "type": "sound-effect",
+      "format": "mp3",
+      "status": "recorded",
+      "sourcePath": "assets/audio/sfx/maa.mp3",
+      "bundlePath": "audio/effects/sound-goat-bleat.mp3"
+    },
+    {
+      "id": "sound-duck-quack",
+      "type": "sound-effect",
+      "format": "mp3",
+      "status": "recorded",
+      "sourcePath": "assets/audio/sfx/quack.mp3",
+      "bundlePath": "audio/effects/sound-duck-quack.mp3"
+    },
+    {
+      "id": "sound-cat-meow",
+      "type": "sound-effect",
+      "format": "mp3",
+      "status": "recorded",
+      "sourcePath": "assets/audio/sfx/meow.mp3",
+      "bundlePath": "audio/effects/sound-cat-meow.mp3"
+    },
+    {
+      "id": "sound-hen-cluck",
+      "type": "sound-effect",
+      "format": "mp3",
+      "status": "recorded",
+      "sourcePath": "assets/audio/sfx/cluck.mp3",
+      "bundlePath": "audio/effects/sound-hen-cluck.mp3"
+    },
+    {
+      "id": "sound-chicks-cheep",
+      "type": "sound-effect",
+      "format": "mp3",
+      "status": "recorded",
+      "sourcePath": "assets/audio/sfx/cheep.mp3",
+      "bundlePath": "audio/effects/sound-chicks-cheep.mp3"
+    },
+    {
+      "id": "narration-bush-question-en",
+      "type": "narration",
+      "format": "mp3",
+      "status": "recorded",
+      "sourcePath": "assets/audio/en/p1-bush-closed.mp3",
+      "bundlePath": "audio/narration/en/narration-bush-question-en.mp3"
+    },
+    {
+      "id": "narration-bush-reveal-en",
+      "type": "narration",
+      "format": "mp3",
+      "status": "recorded",
+      "sourcePath": "assets/audio/en/p1-bush-open.mp3",
+      "bundlePath": "audio/narration/en/narration-bush-reveal-en.mp3"
+    },
+    {
+      "id": "narration-bush-dialogue-en",
+      "type": "narration",
+      "format": "mp3",
+      "status": "recorded",
+      "sourcePath": "assets/audio/en/p1-bush-talk.mp3",
+      "bundlePath": "audio/narration/en/narration-bush-dialogue-en.mp3"
+    },
+    {
+      "id": "narration-tree-question-en",
+      "type": "narration",
+      "format": "mp3",
+      "status": "recorded",
+      "sourcePath": "assets/audio/en/p2-tree-closed.mp3",
+      "bundlePath": "audio/narration/en/narration-tree-question-en.mp3"
+    },
+    {
+      "id": "narration-tree-reveal-en",
+      "type": "narration",
+      "format": "mp3",
+      "status": "recorded",
+      "sourcePath": "assets/audio/en/p2-tree-open.mp3",
+      "bundlePath": "audio/narration/en/narration-tree-reveal-en.mp3"
+    },
+    {
+      "id": "narration-tree-dialogue-en",
+      "type": "narration",
+      "format": "mp3",
+      "status": "recorded",
+      "sourcePath": "assets/audio/en/p2-tree-talk.mp3",
+      "bundlePath": "audio/narration/en/narration-tree-dialogue-en.mp3"
+    },
+    {
+      "id": "narration-grass-question-en",
+      "type": "narration",
+      "format": "mp3",
+      "status": "recorded",
+      "sourcePath": "assets/audio/en/p3-grass-closed.mp3",
+      "bundlePath": "audio/narration/en/narration-grass-question-en.mp3"
+    },
+    {
+      "id": "narration-grass-reveal-en",
+      "type": "narration",
+      "format": "mp3",
+      "status": "recorded",
+      "sourcePath": "assets/audio/en/p3-grass-open.mp3",
+      "bundlePath": "audio/narration/en/narration-grass-reveal-en.mp3"
+    },
+    {
+      "id": "narration-grass-dialogue-en",
+      "type": "narration",
+      "format": "mp3",
+      "status": "recorded",
+      "sourcePath": "assets/audio/en/p3-grass-talk.mp3",
+      "bundlePath": "audio/narration/en/narration-grass-dialogue-en.mp3"
+    },
+    {
+      "id": "narration-basket-question-en",
+      "type": "narration",
+      "format": "mp3",
+      "status": "recorded",
+      "sourcePath": "assets/audio/en/p4-basket-closed.mp3",
+      "bundlePath": "audio/narration/en/narration-basket-question-en.mp3"
+    },
+    {
+      "id": "narration-basket-reveal-en",
+      "type": "narration",
+      "format": "mp3",
+      "status": "recorded",
+      "sourcePath": "assets/audio/en/p4-basket-open.mp3",
+      "bundlePath": "audio/narration/en/narration-basket-reveal-en.mp3"
+    },
+    {
+      "id": "narration-basket-dialogue-en",
+      "type": "narration",
+      "format": "mp3",
+      "status": "recorded",
+      "sourcePath": "assets/audio/en/p4-basket-talk.mp3",
+      "bundlePath": "audio/narration/en/narration-basket-dialogue-en.mp3"
+    },
+    {
+      "id": "narration-coop-chicks-en",
+      "type": "narration",
+      "format": "mp3",
+      "status": "recorded",
+      "sourcePath": "assets/audio/en/p5-pen-chicks.mp3",
+      "bundlePath": "audio/narration/en/narration-coop-chicks-en.mp3"
+    },
+    {
+      "id": "narration-coop-reveal-en",
+      "type": "narration",
+      "format": "mp3",
+      "status": "recorded",
+      "sourcePath": "assets/audio/en/p5-pen-open.mp3",
+      "bundlePath": "audio/narration/en/narration-coop-reveal-en.mp3"
+    },
+    {
+      "id": "narration-book-ending-en",
+      "type": "narration",
+      "format": "mp3",
+      "status": "recorded",
+      "sourcePath": "assets/audio/en/the-end.mp3",
+      "bundlePath": "audio/narration/en/narration-book-ending-en.mp3"
+    },
+    {
+      "id": "character-pig-playful",
+      "type": "character",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/characters/character-pig-playful.svg",
+      "authoringPath": "book/assets/source/vector/characters/character-pig-playful.svg",
+      "description": "Redraw the approved pig as an independent, layered vector.",
+      "groupIds": [
+        "body",
+        "head",
+        "eye-left",
+        "eye-right",
+        "mouth",
+        "ear-left",
+        "ear-right",
+        "feet",
+        "tail"
+      ],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "character-goat-curious",
+      "type": "character",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/characters/character-goat-curious.svg",
+      "authoringPath": "book/assets/source/vector/characters/character-goat-curious.svg",
+      "description": "Redraw the approved goat as an independent, layered vector.",
+      "groupIds": [
+        "body",
+        "head",
+        "eye-left",
+        "eye-right",
+        "mouth",
+        "ear-left",
+        "ear-right",
+        "feet",
+        "tail"
+      ],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "character-duck-cheerful",
+      "type": "character",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/characters/character-duck-cheerful.svg",
+      "authoringPath": "book/assets/source/vector/characters/character-duck-cheerful.svg",
+      "description": "Redraw the approved duck as an independent, layered vector.",
+      "groupIds": [
+        "body",
+        "head",
+        "eye-left",
+        "eye-right",
+        "mouth",
+        "wing-left",
+        "wing-right",
+        "feet",
+        "tail"
+      ],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "character-cat-stretching",
+      "type": "character",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/characters/character-cat-stretching.svg",
+      "authoringPath": "book/assets/source/vector/characters/character-cat-stretching.svg",
+      "description": "Redraw the approved cat as an independent, layered vector.",
+      "groupIds": [
+        "body",
+        "head",
+        "eye-left",
+        "eye-right",
+        "mouth",
+        "ear-left",
+        "ear-right",
+        "feet",
+        "tail"
+      ],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "character-hen-nesting",
+      "type": "character",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/characters/character-hen-nesting.svg",
+      "authoringPath": "book/assets/source/vector/characters/character-hen-nesting.svg",
+      "description": "Redraw the approved hen as an independent, layered vector.",
+      "groupIds": [
+        "body",
+        "head",
+        "eye-left",
+        "eye-right",
+        "mouth",
+        "wing-left",
+        "wing-right",
+        "feet",
+        "tail"
+      ],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "character-rooster-nesting",
+      "type": "character",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/characters/character-rooster-nesting.svg",
+      "authoringPath": "book/assets/source/vector/characters/character-rooster-nesting.svg",
+      "description": "Redraw the approved rooster as an independent, layered vector.",
+      "groupIds": [
+        "body",
+        "head",
+        "eye-left",
+        "eye-right",
+        "mouth",
+        "wing-left",
+        "wing-right",
+        "feet",
+        "tail"
+      ],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "character-chick-standing",
+      "type": "character",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/characters/character-chick-standing.svg",
+      "authoringPath": "book/assets/source/vector/characters/character-chick-standing.svg",
+      "description": "Redraw the approved chick as an independent, layered vector.",
+      "groupIds": [
+        "body",
+        "head",
+        "eye-left",
+        "eye-right",
+        "mouth",
+        "wing-left",
+        "wing-right",
+        "feet",
+        "tail"
+      ],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "character-chick-nestled",
+      "type": "character",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/characters/character-chick-nestled.svg",
+      "authoringPath": "book/assets/source/vector/characters/character-chick-nestled.svg",
+      "description": "Redraw the approved chick as an independent, layered vector.",
+      "groupIds": [
+        "body",
+        "head",
+        "eye-left",
+        "eye-right",
+        "mouth",
+        "wing-left",
+        "wing-right",
+        "feet",
+        "tail"
+      ],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "flap-bush-foliage-front",
+      "type": "flap",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/flaps/flap-bush-foliage-front.svg",
+      "authoringPath": "book/assets/source/vector/flaps/flap-bush-foliage-front.svg",
+      "description": "front of the bush-foliage flap; must share an identical local cut-out outline with its paired face.",
+      "groupIds": [
+        "surface",
+        "edge",
+        "lift-tab"
+      ],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "flap-bush-foliage-back",
+      "type": "flap",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/flaps/flap-bush-foliage-back.svg",
+      "authoringPath": "book/assets/source/vector/flaps/flap-bush-foliage-back.svg",
+      "description": "back of the bush-foliage flap; must share an identical local cut-out outline with its paired face.",
+      "groupIds": [
+        "surface",
+        "edge",
+        "answer-area"
+      ],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "flap-mango-foliage-front",
+      "type": "flap",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/flaps/flap-mango-foliage-front.svg",
+      "authoringPath": "book/assets/source/vector/flaps/flap-mango-foliage-front.svg",
+      "description": "front of the mango-foliage flap; must share an identical local cut-out outline with its paired face.",
+      "groupIds": [
+        "surface",
+        "edge",
+        "lift-tab"
+      ],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "flap-mango-foliage-back",
+      "type": "flap",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/flaps/flap-mango-foliage-back.svg",
+      "authoringPath": "book/assets/source/vector/flaps/flap-mango-foliage-back.svg",
+      "description": "back of the mango-foliage flap; must share an identical local cut-out outline with its paired face.",
+      "groupIds": [
+        "surface",
+        "edge",
+        "answer-area"
+      ],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "flap-tall-grass-front",
+      "type": "flap",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/flaps/flap-tall-grass-front.svg",
+      "authoringPath": "book/assets/source/vector/flaps/flap-tall-grass-front.svg",
+      "description": "front of the tall-grass flap; must share an identical local cut-out outline with its paired face.",
+      "groupIds": [
+        "surface",
+        "edge",
+        "lift-tab"
+      ],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "flap-tall-grass-back",
+      "type": "flap",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/flaps/flap-tall-grass-back.svg",
+      "authoringPath": "book/assets/source/vector/flaps/flap-tall-grass-back.svg",
+      "description": "back of the tall-grass flap; must share an identical local cut-out outline with its paired face.",
+      "groupIds": [
+        "surface",
+        "edge",
+        "answer-area"
+      ],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "flap-woven-basket-front",
+      "type": "flap",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/flaps/flap-woven-basket-front.svg",
+      "authoringPath": "book/assets/source/vector/flaps/flap-woven-basket-front.svg",
+      "description": "front of the woven-basket flap; must share an identical local cut-out outline with its paired face.",
+      "groupIds": [
+        "surface",
+        "edge",
+        "lift-tab"
+      ],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "flap-woven-basket-back",
+      "type": "flap",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/flaps/flap-woven-basket-back.svg",
+      "authoringPath": "book/assets/source/vector/flaps/flap-woven-basket-back.svg",
+      "description": "back of the woven-basket flap; must share an identical local cut-out outline with its paired face.",
+      "groupIds": [
+        "surface",
+        "edge",
+        "answer-area"
+      ],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "flap-coop-door-front",
+      "type": "flap",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/flaps/flap-coop-door-front.svg",
+      "authoringPath": "book/assets/source/vector/flaps/flap-coop-door-front.svg",
+      "description": "front of the coop-door flap; must share an identical local cut-out outline with its paired face.",
+      "groupIds": [
+        "surface",
+        "edge",
+        "lift-tab"
+      ],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "flap-coop-door-back",
+      "type": "flap",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/flaps/flap-coop-door-back.svg",
+      "authoringPath": "book/assets/source/vector/flaps/flap-coop-door-back.svg",
+      "description": "back of the coop-door flap; must share an identical local cut-out outline with its paired face.",
+      "groupIds": [
+        "surface",
+        "edge",
+        "answer-area"
+      ],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "prop-mango-tree",
+      "type": "prop",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/props/prop-mango-tree.svg",
+      "authoringPath": "book/assets/source/vector/props/prop-mango-tree.svg",
+      "description": "Fixed mango tree with crown, trunk and roots; mango fruit stays separate.",
+      "groupIds": [],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "prop-chicken-coop-shell",
+      "type": "prop",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/props/prop-chicken-coop-shell.svg",
+      "authoringPath": "book/assets/source/vector/props/prop-chicken-coop-shell.svg",
+      "description": "Fixed coop roof, walls and doorway; door and nesting straw stay separate.",
+      "groupIds": [],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "prop-nest-straw",
+      "type": "prop",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/props/prop-nest-straw.svg",
+      "authoringPath": "book/assets/source/vector/props/prop-nest-straw.svg",
+      "description": "Reusable nesting straw behind the chicks.",
+      "groupIds": [],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "prop-basket-cloth",
+      "type": "prop",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/props/prop-basket-cloth.svg",
+      "authoringPath": "book/assets/source/vector/props/prop-basket-cloth.svg",
+      "description": "Sage striped cloth attached to the basket flap.",
+      "groupIds": [],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "prop-mud-puddle",
+      "type": "prop",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/props/prop-mud-puddle.svg",
+      "authoringPath": "book/assets/source/vector/props/prop-mud-puddle.svg",
+      "description": "Pig puddle and muddy ground.",
+      "groupIds": [],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "prop-ground-shadow",
+      "type": "prop",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/props/prop-ground-shadow.svg",
+      "authoringPath": "book/assets/source/vector/props/prop-ground-shadow.svg",
+      "description": "Reusable contact shadow.",
+      "groupIds": [],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "clue-pig-ears",
+      "type": "clue",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/clues/clue-pig-ears.svg",
+      "authoringPath": "book/assets/source/vector/clues/clue-pig-ears.svg",
+      "description": "Peeking pig ears.",
+      "groupIds": [],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "clue-goat-ear-horn",
+      "type": "clue",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/clues/clue-goat-ear-horn.svg",
+      "authoringPath": "book/assets/source/vector/clues/clue-goat-ear-horn.svg",
+      "description": "Peeking goat ear and horn.",
+      "groupIds": [],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "clue-duck-foot",
+      "type": "clue",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/clues/clue-duck-foot.svg",
+      "authoringPath": "book/assets/source/vector/clues/clue-duck-foot.svg",
+      "description": "Peeking webbed foot.",
+      "groupIds": [],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "clue-cat-ears-tail",
+      "type": "clue",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/clues/clue-cat-ears-tail.svg",
+      "authoringPath": "book/assets/source/vector/clues/clue-cat-ears-tail.svg",
+      "description": "Peeking kitten ears and curling tail.",
+      "groupIds": [],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "clue-hen-feather",
+      "type": "clue",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/clues/clue-hen-feather.svg",
+      "authoringPath": "book/assets/source/vector/clues/clue-hen-feather.svg",
+      "description": "Small feather beneath the coop door.",
+      "groupIds": [],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "environment-sky",
+      "type": "environment",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/environment/environment-sky.svg",
+      "authoringPath": "book/assets/source/vector/environment/environment-sky.svg",
+      "description": "Reusable sky; scene colors and placement are configured separately.",
+      "groupIds": [],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "environment-rolling-hills",
+      "type": "environment",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/environment/environment-rolling-hills.svg",
+      "authoringPath": "book/assets/source/vector/environment/environment-rolling-hills.svg",
+      "description": "Reusable rolling-hills; scene colors and placement are configured separately.",
+      "groupIds": [],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "environment-meadow-ground",
+      "type": "environment",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/environment/environment-meadow-ground.svg",
+      "authoringPath": "book/assets/source/vector/environment/environment-meadow-ground.svg",
+      "description": "Reusable meadow-ground; scene colors and placement are configured separately.",
+      "groupIds": [],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "environment-winding-path",
+      "type": "environment",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/environment/environment-winding-path.svg",
+      "authoringPath": "book/assets/source/vector/environment/environment-winding-path.svg",
+      "description": "Reusable winding-path; scene colors and placement are configured separately.",
+      "groupIds": [],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "environment-acacia-tree",
+      "type": "environment",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/environment/environment-acacia-tree.svg",
+      "authoringPath": "book/assets/source/vector/environment/environment-acacia-tree.svg",
+      "description": "Reusable acacia-tree; scene colors and placement are configured separately.",
+      "groupIds": [],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "environment-foreground-leaves",
+      "type": "environment",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/environment/environment-foreground-leaves.svg",
+      "authoringPath": "book/assets/source/vector/environment/environment-foreground-leaves.svg",
+      "description": "Reusable foreground-leaves; scene colors and placement are configured separately.",
+      "groupIds": [],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "environment-meadow-grass",
+      "type": "environment",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/environment/environment-meadow-grass.svg",
+      "authoringPath": "book/assets/source/vector/environment/environment-meadow-grass.svg",
+      "description": "Reusable meadow-grass; scene colors and placement are configured separately.",
+      "groupIds": [],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "environment-sun",
+      "type": "environment",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/environment/environment-sun.svg",
+      "authoringPath": "book/assets/source/vector/environment/environment-sun.svg",
+      "description": "Reusable sun; scene colors and placement are configured separately.",
+      "groupIds": [],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "environment-crescent-moon",
+      "type": "environment",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/environment/environment-crescent-moon.svg",
+      "authoringPath": "book/assets/source/vector/environment/environment-crescent-moon.svg",
+      "description": "Reusable crescent-moon; scene colors and placement are configured separately.",
+      "groupIds": [],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "counting-flower-coral",
+      "type": "counting-item",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/counting/counting-flower-coral.svg",
+      "authoringPath": "book/assets/source/vector/counting/counting-flower-coral.svg",
+      "description": "One independent flower-coral, instanced and counted by scene layout.",
+      "groupIds": [],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "counting-flower-yellow",
+      "type": "counting-item",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/counting/counting-flower-yellow.svg",
+      "authoringPath": "book/assets/source/vector/counting/counting-flower-yellow.svg",
+      "description": "One independent flower-yellow, instanced and counted by scene layout.",
+      "groupIds": [],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "counting-butterfly-blue",
+      "type": "counting-item",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/counting/counting-butterfly-blue.svg",
+      "authoringPath": "book/assets/source/vector/counting/counting-butterfly-blue.svg",
+      "description": "One independent butterfly-blue, instanced and counted by scene layout.",
+      "groupIds": [],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "counting-butterfly-yellow",
+      "type": "counting-item",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/counting/counting-butterfly-yellow.svg",
+      "authoringPath": "book/assets/source/vector/counting/counting-butterfly-yellow.svg",
+      "description": "One independent butterfly-yellow, instanced and counted by scene layout.",
+      "groupIds": [],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "counting-butterfly-orange",
+      "type": "counting-item",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/counting/counting-butterfly-orange.svg",
+      "authoringPath": "book/assets/source/vector/counting/counting-butterfly-orange.svg",
+      "description": "One independent butterfly-orange, instanced and counted by scene layout.",
+      "groupIds": [],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "counting-mango",
+      "type": "counting-item",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/counting/counting-mango.svg",
+      "authoringPath": "book/assets/source/vector/counting/counting-mango.svg",
+      "description": "One independent mango, instanced and counted by scene layout.",
+      "groupIds": [],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "counting-bird-blue-yellow",
+      "type": "counting-item",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/counting/counting-bird-blue-yellow.svg",
+      "authoringPath": "book/assets/source/vector/counting/counting-bird-blue-yellow.svg",
+      "description": "One independent bird-blue-yellow, instanced and counted by scene layout.",
+      "groupIds": [],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "counting-ant",
+      "type": "counting-item",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/counting/counting-ant.svg",
+      "authoringPath": "book/assets/source/vector/counting/counting-ant.svg",
+      "description": "One independent ant, instanced and counted by scene layout.",
+      "groupIds": [],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "counting-firefly",
+      "type": "counting-item",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/counting/counting-firefly.svg",
+      "authoringPath": "book/assets/source/vector/counting/counting-firefly.svg",
+      "description": "One independent firefly, instanced and counted by scene layout.",
+      "groupIds": [],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "counting-cloud",
+      "type": "counting-item",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/counting/counting-cloud.svg",
+      "authoringPath": "book/assets/source/vector/counting/counting-cloud.svg",
+      "description": "One independent cloud, instanced and counted by scene layout.",
+      "groupIds": [],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "counting-star",
+      "type": "counting-item",
+      "format": "svg",
+      "status": "planned",
+      "sourcePath": null,
+      "bundlePath": "vectors/counting/counting-star.svg",
+      "authoringPath": "book/assets/source/vector/counting/counting-star.svg",
+      "description": "One independent star, instanced and counted by scene layout.",
+      "groupIds": [],
+      "review": {
+        "geometry": "pending",
+        "visualMatch": "pending",
+        "nativeExport": "pending"
+      }
+    },
+    {
+      "id": "narration-bush-question-ig",
+      "type": "narration",
+      "format": "mp3",
+      "status": "needs-recording",
+      "sourcePath": null,
+      "bundlePath": "audio/narration/ig/narration-bush-question-ig.mp3",
+      "authoringPath": "book/assets/source/audio/ig/narration-bush-question-ig.mp3"
+    },
+    {
+      "id": "narration-bush-reveal-ig",
+      "type": "narration",
+      "format": "mp3",
+      "status": "needs-recording",
+      "sourcePath": null,
+      "bundlePath": "audio/narration/ig/narration-bush-reveal-ig.mp3",
+      "authoringPath": "book/assets/source/audio/ig/narration-bush-reveal-ig.mp3"
+    },
+    {
+      "id": "narration-bush-dialogue-ig",
+      "type": "narration",
+      "format": "mp3",
+      "status": "needs-recording",
+      "sourcePath": null,
+      "bundlePath": "audio/narration/ig/narration-bush-dialogue-ig.mp3",
+      "authoringPath": "book/assets/source/audio/ig/narration-bush-dialogue-ig.mp3"
+    },
+    {
+      "id": "narration-tree-question-ig",
+      "type": "narration",
+      "format": "mp3",
+      "status": "needs-recording",
+      "sourcePath": null,
+      "bundlePath": "audio/narration/ig/narration-tree-question-ig.mp3",
+      "authoringPath": "book/assets/source/audio/ig/narration-tree-question-ig.mp3"
+    },
+    {
+      "id": "narration-tree-reveal-ig",
+      "type": "narration",
+      "format": "mp3",
+      "status": "needs-recording",
+      "sourcePath": null,
+      "bundlePath": "audio/narration/ig/narration-tree-reveal-ig.mp3",
+      "authoringPath": "book/assets/source/audio/ig/narration-tree-reveal-ig.mp3"
+    },
+    {
+      "id": "narration-tree-dialogue-ig",
+      "type": "narration",
+      "format": "mp3",
+      "status": "needs-recording",
+      "sourcePath": null,
+      "bundlePath": "audio/narration/ig/narration-tree-dialogue-ig.mp3",
+      "authoringPath": "book/assets/source/audio/ig/narration-tree-dialogue-ig.mp3"
+    },
+    {
+      "id": "narration-grass-question-ig",
+      "type": "narration",
+      "format": "mp3",
+      "status": "needs-recording",
+      "sourcePath": null,
+      "bundlePath": "audio/narration/ig/narration-grass-question-ig.mp3",
+      "authoringPath": "book/assets/source/audio/ig/narration-grass-question-ig.mp3"
+    },
+    {
+      "id": "narration-grass-reveal-ig",
+      "type": "narration",
+      "format": "mp3",
+      "status": "needs-recording",
+      "sourcePath": null,
+      "bundlePath": "audio/narration/ig/narration-grass-reveal-ig.mp3",
+      "authoringPath": "book/assets/source/audio/ig/narration-grass-reveal-ig.mp3"
+    },
+    {
+      "id": "narration-grass-dialogue-ig",
+      "type": "narration",
+      "format": "mp3",
+      "status": "needs-recording",
+      "sourcePath": null,
+      "bundlePath": "audio/narration/ig/narration-grass-dialogue-ig.mp3",
+      "authoringPath": "book/assets/source/audio/ig/narration-grass-dialogue-ig.mp3"
+    },
+    {
+      "id": "narration-basket-question-ig",
+      "type": "narration",
+      "format": "mp3",
+      "status": "needs-recording",
+      "sourcePath": null,
+      "bundlePath": "audio/narration/ig/narration-basket-question-ig.mp3",
+      "authoringPath": "book/assets/source/audio/ig/narration-basket-question-ig.mp3"
+    },
+    {
+      "id": "narration-basket-reveal-ig",
+      "type": "narration",
+      "format": "mp3",
+      "status": "needs-recording",
+      "sourcePath": null,
+      "bundlePath": "audio/narration/ig/narration-basket-reveal-ig.mp3",
+      "authoringPath": "book/assets/source/audio/ig/narration-basket-reveal-ig.mp3"
+    },
+    {
+      "id": "narration-basket-dialogue-ig",
+      "type": "narration",
+      "format": "mp3",
+      "status": "needs-recording",
+      "sourcePath": null,
+      "bundlePath": "audio/narration/ig/narration-basket-dialogue-ig.mp3",
+      "authoringPath": "book/assets/source/audio/ig/narration-basket-dialogue-ig.mp3"
+    },
+    {
+      "id": "narration-coop-question-ig",
+      "type": "narration",
+      "format": "mp3",
+      "status": "needs-recording",
+      "sourcePath": null,
+      "bundlePath": "audio/narration/ig/narration-coop-question-ig.mp3",
+      "authoringPath": "book/assets/source/audio/ig/narration-coop-question-ig.mp3"
+    },
+    {
+      "id": "narration-coop-reveal-ig",
+      "type": "narration",
+      "format": "mp3",
+      "status": "needs-recording",
+      "sourcePath": null,
+      "bundlePath": "audio/narration/ig/narration-coop-reveal-ig.mp3",
+      "authoringPath": "book/assets/source/audio/ig/narration-coop-reveal-ig.mp3"
+    },
+    {
+      "id": "narration-coop-crow-ig",
+      "type": "narration",
+      "format": "mp3",
+      "status": "needs-recording",
+      "sourcePath": null,
+      "bundlePath": "audio/narration/ig/narration-coop-crow-ig.mp3",
+      "authoringPath": "book/assets/source/audio/ig/narration-coop-crow-ig.mp3"
+    },
+    {
+      "id": "narration-coop-chicks-ig",
+      "type": "narration",
+      "format": "mp3",
+      "status": "needs-recording",
+      "sourcePath": null,
+      "bundlePath": "audio/narration/ig/narration-coop-chicks-ig.mp3",
+      "authoringPath": "book/assets/source/audio/ig/narration-coop-chicks-ig.mp3"
+    },
+    {
+      "id": "narration-book-ending-ig",
+      "type": "narration",
+      "format": "mp3",
+      "status": "needs-recording",
+      "sourcePath": null,
+      "bundlePath": "audio/narration/ig/narration-book-ending-ig.mp3",
+      "authoringPath": "book/assets/source/audio/ig/narration-book-ending-ig.mp3"
+    }
+  ]
+}
