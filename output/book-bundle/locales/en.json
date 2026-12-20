@@ -167,7 +167,7 @@
         "We found the hen!"
       ],
       "sound": "Cluck! Cluck!",
-      "ask": "And look… her little chicks!",
+      "ask": "",
       "reply": "Cheep! Cheep! Cheep!",
       "showDialogue": true,
       "audio": {
@@ -185,9 +185,6 @@
           }
         ],
         "dialogue": [
-          {
-            "recordingId": "narration-coop-chicks-en"
-          },
           {
             "effect": "secondary"
           }

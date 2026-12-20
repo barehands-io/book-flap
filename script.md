@@ -43,7 +43,7 @@ A lift-the-flap picture book for children aged 5 and under.
 **Flap closed:** Cluck… cluck… Where is the hen? Is she on the pen?
 
 **Flap open:** Hooray! We found the hen! *Cluck! Cluck!*
-And look… her little chicks! *Cheep! Cheep! Cheep!*
+*Cheep! Cheep! Cheep!*
 
 The End.
 

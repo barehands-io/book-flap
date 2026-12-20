@@ -58,7 +58,8 @@ export default function BookPage({ text, lift, tap, ending, isOpen, onToggle }: 
       <p className="answer-sound">{text.sound.value}</p>
     </div>
     {ending && <div className={`story-ending${isOpen && showEnding ? ' visible' : ''}`} aria-hidden={!isOpen || !showEnding}>
-      <p>{text.ask.value}</p><p>{text.reply.value}</p><p className="the-end">{ending}</p>
+      {text.ask.value && <p>{text.ask.value}</p>}
+      <p>{text.reply.value}</p><p className="the-end">{ending}</p>
     </div>}
     <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
       {isOpen ? [...text.open.value, text.sound.value, ...(showEnding && ending ? [text.ask.value, text.reply.value, ending] : [])].join(' ') : ''}
