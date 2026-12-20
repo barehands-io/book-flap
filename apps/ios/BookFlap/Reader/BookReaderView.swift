@@ -108,6 +108,8 @@ struct BookReaderView: View {
                     .accessibilityAddTraits(locale.lang == item.id ? .isSelected : [])
                 }
             }
+            Toggle("Automatic narration", isOn: Binding(get: { model.automaticNarration },
+                                                         set: model.setAutomaticNarration))
             Button("Read text", systemImage: "text.book.closed", action: showReadingSheet)
                 .keyboardShortcut("t", modifiers: .command)
             if model.phase.revealsAnswer {
@@ -160,14 +162,12 @@ struct BookReaderView: View {
                 let label = reading ? stop : (locale.ui["read"] ?? "Read to me")
                 Button(action: model.readOrStop) {
                     Label(label, systemImage: reading ? "stop.fill" : "speaker.wave.2.fill")
+                        .labelStyle(.iconOnly)
                         .font(.system(size: layout.compact ? 16 : 18, weight: .medium))
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.8)
-                        .padding(.horizontal, layout.compact ? 16 : 22)
-                        .frame(minHeight: 44)
-                        .background(BookTheme.background.opacity(0.95), in: Capsule())
-                        .overlay(Capsule().strokeBorder(.white.opacity(0.7), lineWidth: 1))
-                        .contentShape(Capsule())
+                        .frame(width: 44, height: 44)
+                        .background(BookTheme.background.opacity(0.95), in: Circle())
+                        .overlay(Circle().strokeBorder(.white.opacity(0.7), lineWidth: 1))
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(label)
@@ -253,8 +253,7 @@ struct BookReaderView: View {
                 .accessibilitySortPriority(1)
                 .accessibilityIdentifier("flap")
                 if model.phase == .open {
-                    ForEach(model.edition.soundTargets.indices, id: \.self) { index in
-                        let target = model.edition.soundTargets[index]
+                    ForEach(model.edition.soundTargets) { target in
                         let area = SceneLayout.rect(target.bounds, in: proxy.size)
                         Button { model.playSound(target) } label: {
                             Color.clear.contentShape(Rectangle())
@@ -263,7 +262,7 @@ struct BookReaderView: View {
                         .frame(width: max(44, area.width), height: max(44, area.height))
                         .position(x: area.midX, y: area.midY)
                         .accessibilityLabel(Text(locale.spokenText(target.label)))
-                        .accessibilityIdentifier("animal-sound-\(index)")
+                        .accessibilityIdentifier("animal-sound-\(target.id)")
                     }
                 }
             }

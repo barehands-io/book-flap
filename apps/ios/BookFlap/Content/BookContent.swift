@@ -25,7 +25,8 @@ struct BookContent {
     }
 
     struct Edition {
-        struct SoundTarget {
+        struct SoundTarget: Identifiable {
+            let id: Int
             let bounds: [Double]
             let label: String
             let source: AudioSource

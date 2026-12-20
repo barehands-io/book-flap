@@ -14,11 +14,16 @@ The final scene uses the shared hen or rooster artwork for that language.
 
 The reader follows the [approved closed/open layout concept](../../output/design/immersive-reader-concept.png).
 Artwork reaches the screen edges, with no cream header, card border or shadow.
-A small top-right Book options menu contains English/Igbo, Read text and Again.
+A small top-right Book options menu contains English/Igbo, Automatic narration,
+Read text and Again. Turn off Automatic narration to read the story aloud
+yourself. This stops playback immediately and is remembered between launches.
+Flaps still reveal the story, and tapping an animal still plays its sound.
 When the menu sits over tablet artwork, it moves down the right edge on the
 tree, basket and night pages to keep the sun, clouds and stars visible.
-The five progress dots and Read to me / Stop reading float between the large
-navigation arrows. The separate title and numeric counter are removed.
+The five progress dots and the speaker/stop button float between the large
+navigation arrows. The speaker plays narration on demand, even with Automatic
+narration off. VoiceOver calls it Read to me or Stop reading.
+The separate title and numeric counter are removed.
 
 `SceneLayout` reserves a lower control area (84 points on compact phones,
 120 on tablets, plus the bottom safe inset). All story artwork, questions,

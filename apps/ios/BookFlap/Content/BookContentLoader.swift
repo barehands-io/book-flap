@@ -144,10 +144,12 @@ struct BookContentLoader {
             var targets: [BookContent.Edition.SoundTarget] = []
             if let bounds = scene.layout.animalHotspot {
                 let effect = scene.audio.languagePrimaryEffectIds?[locale.lang] ?? scene.audio.primaryEffectId
-                targets.append(.init(bounds: bounds, label: page.sound, source: try effectSource(effect)))
+                targets.append(.init(id: targets.count, bounds: bounds, label: page.sound,
+                                     source: try effectSource(effect)))
             }
             for bounds in scene.layout.chickHotspots ?? [] {
-                targets.append(.init(bounds: bounds, label: page.reply, source: try effectSource(scene.audio.secondaryEffectId)))
+                targets.append(.init(id: targets.count, bounds: bounds, label: page.reply,
+                                     source: try effectSource(scene.audio.secondaryEffectId)))
             }
             editions[locale.lang] = try BookContent.Edition(
                 panels: artwork, locale: locale, page: page, closedAudio: page.audio.closed.map(resolve),

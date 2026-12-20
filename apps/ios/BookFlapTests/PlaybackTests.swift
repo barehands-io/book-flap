@@ -31,6 +31,42 @@ extension XCTestCase {
 
 final class PlaybackTests: XCTestCase {
     @MainActor
+    func testDisablingAutomaticNarrationStopsPlaybackAndOnlyPreventsAutoplay() throws {
+        let output = TestPlayback()
+        let reader = try makeReader(BookContentLoader.bundled(), output: output)
+        let firstClip = try XCTUnwrap(reader.edition.openAudio.first)
+        let animal = try XCTUnwrap(reader.edition.soundTargets.first)
+        reader.toggle(reduceMotion: false)
+        XCTAssertEqual(output.clips, [firstClip])
+        let complete = try XCTUnwrap(output.completions.last)
+        let transition = reader.generation
+
+        reader.setAutomaticNarration(false)
+        complete(true)
+        XCTAssertFalse(reader.audio.isReading)
+        reader.finish(transition)
+        XCTAssertEqual(reader.phase, .open)
+        reader.toggle(reduceMotion: true)
+        reader.toggle(reduceMotion: true)
+        XCTAssertEqual(reader.phase, .open)
+        XCTAssertEqual(output.clips, [firstClip])
+
+        reader.playSound(animal)
+        XCTAssertEqual(output.clips, [firstClip, animal.source])
+        try XCTUnwrap(output.completions.last)(true)
+        reader.readOrStop()
+        XCTAssertEqual(output.clips, [firstClip, animal.source, firstClip])
+        reader.readOrStop()
+        XCTAssertFalse(reader.audio.isReading)
+
+        reader.setAutomaticNarration(true)
+        XCTAssertFalse(reader.audio.isReading)
+        reader.toggle(reduceMotion: true)
+        reader.toggle(reduceMotion: true)
+        XCTAssertEqual(output.clips, [firstClip, animal.source, firstClip, firstClip])
+    }
+
+    @MainActor
     func testAnimalTapReplacesNarrationWithoutClosingOrAdvancing() throws {
         let output = TestPlayback()
         let reader = try makeReader(BookContentLoader.bundled(), output: output)

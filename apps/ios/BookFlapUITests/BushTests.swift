@@ -2,10 +2,11 @@ import XCTest
 
 final class BushTests: XCTestCase {
     @MainActor
-    private func launchReader(largeText: Bool = false) -> XCUIApplication {
+    private func launchReader(largeText: Bool = false, arguments: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
+        app.launchArguments = arguments
         if largeText {
-            app.launchArguments = ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"]
+            app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"]
         }
         app.launch()
         XCUIDevice.shared.orientation = .landscapeLeft
@@ -21,6 +22,33 @@ final class BushTests: XCTestCase {
         let option = app.buttons[label]
         XCTAssertTrue(option.waitForExistence(timeout: 3))
         option.tap()
+    }
+
+    @MainActor
+    func testAutomaticNarrationOptionPersists() {
+        let device = XCUIDevice.shared
+        let original = device.orientation
+        defer { device.orientation = original }
+        let option = "Automatic narration"
+        let app = launchReader(arguments: ["-bookAutomaticNarration", "YES"])
+        chooseOption(option, in: app)
+        app.terminate()
+        app.launchArguments = []
+        app.launch()
+        device.orientation = .landscapeLeft
+
+        let flap = app.buttons["flap"]
+        let read = app.buttons["Read to me"]
+        let stop = app.buttons["Stop reading"]
+        XCTAssertTrue(flap.waitForExistence(timeout: 5))
+        flap.tap()
+        XCTAssertTrue(app.staticTexts["It's a pig!"].waitForExistence(timeout: 3))
+        XCTAssertTrue(read.exists)
+        read.tap()
+        XCTAssertTrue(stop.waitForExistence(timeout: 2))
+        stop.tap()
+        XCTAssertTrue(read.waitForExistence(timeout: 2))
+        chooseOption(option, in: app)
     }
 
     @MainActor

@@ -13,7 +13,9 @@ final class BookReaderModel {
     private(set) var book: BookContent
     let audio: BookAudioPlayer
     private let preferences: UserDefaults
+    private static let automaticNarrationKey = "bookAutomaticNarration"
     private(set) var edition: BookContent.Edition
+    private(set) var automaticNarration: Bool
     private(set) var phase: Phase = .closed
     private(set) var generation = 0
     private(set) var started = ContinuousClock.now
@@ -26,6 +28,7 @@ final class BookReaderModel {
         self.audio = BookAudioPlayer(output: output)
         let saved = preferences.string(forKey: "bookLanguage")
         self.edition = saved.flatMap { book.editions[$0] } ?? edition
+        self.automaticNarration = preferences.object(forKey: Self.automaticNarrationKey) as? Bool ?? true
     }
 
     var duration: Double {
@@ -37,12 +40,19 @@ final class BookReaderModel {
         generation += 1
         started = .now
         phase = phase == .closed ? .opening : .closing
-        if phase == .opening {
+        if phase == .opening && automaticNarration {
             audio.read(edition, open: true)
         } else {
             audio.stop()
         }
         if reduceMotion { settle() }
+    }
+
+    func setAutomaticNarration(_ enabled: Bool) {
+        guard automaticNarration != enabled else { return }
+        automaticNarration = enabled
+        preferences.set(enabled, forKey: Self.automaticNarrationKey)
+        if !enabled { audio.stop() }
     }
 
     func playSound(_ target: BookContent.Edition.SoundTarget) {

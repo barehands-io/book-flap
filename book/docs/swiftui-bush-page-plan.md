@@ -140,7 +140,7 @@ Render the open picture as the bottom layer. Above it, place the closed picture 
 
 | Action | Required result |
 |---|---|
-| Tap closed hotspot | Begin opening; cancel prior audio, then start the locale's open sequence immediately |
+| Tap closed hotspot | Begin opening and cancel prior audio; start the locale's open sequence immediately if Automatic narration is on |
 | Opening | Closed image fades out over `450 ms`; clipped copy folds down over the scene's `800 ms` |
 | Fold | X-axis rotation, scene hinge `[0.7, 0.88]`, ending at `-112°`; ease curve `(0.4, 0.05, 0.25, 1)` |
 | Fold opacity | Hold at `1` through 12%; reach `0.8` at 75%; reach `0` at 100% |
@@ -175,11 +175,11 @@ Use a native header with locale title, `1 / 5` from manifest order, and English/
 Playback rules:
 
 1. First load and locale change are silent. Read to me plays the current closed/open sequence from its beginning. During `opening`, use the intended open sequence; during `closing`, use the intended closed sequence. While playing, that control becomes Stop reading.
-2. Opening starts `audio.open` at the tap, independently of animation completion. English resolves `narration-bush-reveal-en`, then `sound-pig-oink` through `{effect: "primary"}`. Closed Read resolves `narration-bush-question-en`.
+2. With Automatic narration on (the default), opening starts `audio.open` at the tap, independently of animation completion. English resolves `narration-bush-reveal-en`, then `sound-pig-oink` through `{effect: "primary"}`. Closed Read resolves `narration-bush-question-en`. Turning off Automatic narration in Book options stops current playback and saves the preference, without disabling manual playback or animal taps.
 3. Consume declarative steps in order: `{recordingId}`, `{recordingId, fallbackText}`, `{say}`, `{effect}`. Resolve effect names through `scene.audio`, not a hard-coded filename.
 4. Prefer an available bundled recording. For an unavailable recording with `fallbackText`, use device speech only with a matching locale voice. For Igbo, try `ig-NG`, then an `ig` language match; never pass Igbo to an English/default voice. If none exists, show an unobtrusive narration-unavailable notice and continue to available effects. Do not promise an installed Igbo voice or downloadable narration.
 5. Only one queue runs at a time. Stop, closing, locale/scene change, inactivity, interruption or leaving the reader cancels both recordings and speech, and invalidates pending completions. An old completion must not start the next clip or change a newer queue's state. A recoverable clip error must release the queue and update the notice, not leave Stop reading stuck.
-6. Again only closes the flap; reopening starts the reveal again. No background music, extra animal dialogue or new effects in this milestone. Keep system volume under user control.
+6. Again only closes the flap; reopening starts the reveal again, with playback governed by Automatic narration. No background music, extra animal dialogue or new effects in this milestone. Keep system volume under user control.
 
 Use native-only localization for control/status strings absent from the shared `ui` object, such as Close the flap, Stop reading, Read text and narration availability. Reuse existing web wording where present; flag new Igbo wording for review rather than inventing translations or editing story copy.
 
