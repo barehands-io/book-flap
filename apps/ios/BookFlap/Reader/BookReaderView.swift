@@ -26,7 +26,8 @@ struct BookReaderView: View {
                     scene(compact: layout.compact)
                         .aspectRatio(layout.ratio, contentMode: .fit)
                         .shadow(color: .brown.opacity(0.14), radius: 12, y: 6)
-                    footer.dynamicTypeSize(...DynamicTypeSize.xLarge)
+                    footer(buttonSize: layout.compact ? 60 : 84)
+                        .dynamicTypeSize(...DynamicTypeSize.xLarge)
                 }
                 .padding(layout.compact ? 6 : 18)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -89,19 +90,21 @@ struct BookReaderView: View {
         }
     }
 
-    private var footer: some View {
+    private func footer(buttonSize: CGFloat) -> some View {
         ViewThatFits(in: .horizontal) {
-            controls.labelStyle(.titleAndIcon)
-            controls.labelStyle(.iconOnly)
+            controls(buttonSize: buttonSize).labelStyle(.titleAndIcon)
+            controls(buttonSize: buttonSize).labelStyle(.iconOnly)
         }
         .frame(maxWidth: .infinity)
     }
 
-    private var controls: some View {
+    private func controls(buttonSize: CGFloat) -> some View {
         HStack(spacing: 12) {
             Button { model.go(to: book.index - 1) } label: {
-                Image(systemName: "chevron.left").frame(width: 44, height: 44)
+                pageArrow("chevron.left", size: buttonSize)
             }
+            .buttonStyle(.plain)
+            .opacity(book.index == 0 ? 0.35 : 1)
             .accessibilityLabel(locale.ui["back"] ?? "Back")
             .keyboardShortcut(.leftArrow, modifiers: [])
             .disabled(book.index == 0)
@@ -141,14 +144,23 @@ struct BookReaderView: View {
             Spacer()
             let restart = book.isLast && model.phase.revealsAnswer
             Button { model.next(reduceMotion: reduceMotion) } label: {
-                Image(systemName: restart ? "arrow.clockwise" : "chevron.right")
-                    .frame(width: 44, height: 44)
+                pageArrow(restart ? "arrow.clockwise" : "chevron.right", size: buttonSize)
             }
+            .buttonStyle(.plain)
             .accessibilityLabel(restart ? (locale.ui["restart"] ?? "Read it again") : (locale.ui["next"] ?? "Next"))
             .keyboardShortcut(.rightArrow, modifiers: [])
             .disabled(book.isLast && model.phase.moving)
         }
-        .frame(height: 44)
+        .frame(height: buttonSize)
+    }
+
+    private func pageArrow(_ symbol: String, size: CGFloat) -> some View {
+        Image(systemName: symbol)
+            .font(.system(size: size * 0.46, weight: .heavy, design: .rounded))
+            .foregroundStyle(.white)
+            .frame(width: size, height: size)
+            .background(BookTheme.accent, in: Circle())
+            .contentShape(Rectangle())
     }
 
     private func scene(compact: Bool) -> some View {

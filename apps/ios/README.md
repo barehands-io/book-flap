@@ -2,6 +2,7 @@
 
 The native reader now covers all five scenes in manifest order. Back and
 Next (or the arrow keys) stop narration and start each new page closed.
+Both arrows have 84-point targets, or 60 points in compact landscape.
 On the last page Next opens the coop; the restart arrow then returns to
 the beginning. Switching language keeps the current page and closes it.
 The final scene uses the shared hen or rooster artwork for that language.

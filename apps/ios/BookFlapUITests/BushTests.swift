@@ -23,6 +23,11 @@ final class BushTests: XCTestCase {
         let next = app.buttons["Next"]
         let back = app.buttons["Back"]
         let flap = app.buttons["flap"]
+        let minimum: CGFloat = app.frame.height <= 500 ? 60 : 84
+        for button in [back, next] {
+            XCTAssertGreaterThanOrEqual(button.frame.width, minimum)
+            XCTAssertGreaterThanOrEqual(button.frame.height, minimum)
+        }
         XCTAssertFalse(back.isEnabled)
         next.tap()
         back.tap()
