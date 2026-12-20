@@ -34,3 +34,7 @@ Carefully edit this approved two-panel children's book proof into a text-free ar
 
 Edit this text-free two-panel children's book artwork. Preserve the entire upper closed panel exactly. In the lower open panel, change ONLY the adult bird: replace the cream mother hen with an adorable friendly golden-brown ROOSTER, with a red comb, a short curved dark teal tail, and the same warm expressive face and painted style. Keep the adult bird in exactly the same doorway position and size, with all three existing yellow chicks clearly visible around it in the existing positions. Do not change the coop, open door, blank wood door face, straw, moon, eight stars, sky, trees, plants, frame, panel positions, overall aspect ratio, canvas bounds, or any other pixel outside the adult bird. No text. This is the rooster variant for the existing Igbo edition of the same story.
 
+
+## Basket page fireflies
+
+`scene-basket-sunset-panels-fireflies-master.png` is the basket master with its seven golden dots replaced by seven painted fireflies, in the same spots in both panels. One generated firefly cut-out was placed seven times. The earlier dot version, `scene-basket-sunset-panels-master.png`, is kept but no longer used.

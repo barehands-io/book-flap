@@ -62,7 +62,7 @@
       "type": "scene-panels",
       "format": "png",
       "status": "reference",
-      "sourcePath": "assets/source/raster/scene-basket-sunset-panels-master.png",
+      "sourcePath": "assets/source/raster/scene-basket-sunset-panels-fireflies-master.png",
       "bundlePath": null,
       "description": "Approved painted reference master; contains raster artwork."
     },
@@ -71,7 +71,7 @@
       "type": "scene-panels",
       "format": "jpeg",
       "status": "approved-raster",
-      "sourcePath": "assets/runtime/raster/scene-basket-sunset-panels.jpg",
+      "sourcePath": "assets/runtime/raster/scene-basket-sunset-panels-fireflies.jpg",
       "bundlePath": "images/scene-basket-sunset-panels.jpg",
       "description": "Current painted runtime panels; not vector artwork."
     },
