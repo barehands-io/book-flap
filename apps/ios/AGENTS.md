@@ -8,4 +8,4 @@ Before changing this native app, read [the SwiftUI bush-page plan](../../book/do
 - Keep implementation under this folder and generated resource staging/review evidence under `output/ios/`.
 - Update the plan when an implementation decision changes. Report the completed gate, validation results, screenshots and remaining limitations at handoff.
 
-This folder currently contains handoff instructions only. App/project files are planned in the linked document.
+Gates 1 through 4 are complete. Gate 5 simulator checks passed; physical-device review is pending. See [setup, evidence and remaining checks](README.md) before continuing.

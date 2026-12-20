@@ -1,0 +1,87 @@
+import AVFoundation
+import Observation
+
+@MainActor @Observable
+final class BookReaderModel {
+    enum Phase {
+        case closed, opening, open, closing
+
+        var moving: Bool { self == .opening || self == .closing }
+        var revealsAnswer: Bool { self == .opening || self == .open }
+    }
+
+    let book: BookContent
+    let audio: BookAudioPlayer
+    private let preferences: UserDefaults
+    private(set) var edition: BookContent.Edition
+    private(set) var phase: Phase = .closed
+    private(set) var generation = 0
+    private(set) var started = ContinuousClock.now
+    nonisolated static let fade = 0.45
+
+    init(book: BookContent, edition: BookContent.Edition, output: ClipPlayback,
+         preferences: UserDefaults = .standard) {
+        self.book = book
+        self.preferences = preferences
+        self.audio = BookAudioPlayer(output: output)
+        let saved = preferences.string(forKey: "bookLanguage")
+        self.edition = saved.flatMap { book.editions[$0] } ?? edition
+    }
+
+    var duration: Double {
+        phase == .opening ? Double(book.scene.flap.motion.durationMs) / 1000 : Self.fade
+    }
+
+    func toggle(reduceMotion: Bool) {
+        guard !phase.moving else { return }
+        generation += 1
+        started = .now
+        phase = phase == .closed ? .opening : .closing
+        if phase == .opening {
+            audio.read(edition, open: true)
+        } else {
+            audio.stop()
+        }
+        if reduceMotion { settle() }
+    }
+
+    func readOrStop() {
+        if audio.isReading {
+            audio.stop()
+        } else {
+            audio.read(edition, open: phase.revealsAnswer)
+        }
+    }
+
+    func suspend() {
+        audio.stop()
+        settle()
+    }
+
+    func handleInterruption(_ notification: Notification) {
+        if let type = notification.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
+           type == AVAudioSession.InterruptionType.began.rawValue {
+            audio.stop()
+        }
+    }
+
+    func select(_ language: String) {
+        guard let next = book.editions[language], language != edition.locale.lang else { return }
+        audio.stop()
+        preferences.set(language, forKey: "bookLanguage")
+        generation += 1
+        phase = .closed
+        edition = next
+    }
+
+    func settle() {
+        guard phase.moving else { return }
+        generation += 1
+        phase = phase.revealsAnswer ? .open : .closed
+    }
+
+    func finish(_ token: Int) {
+        guard token == generation else { return }
+        settle()
+    }
+}

@@ -1,6 +1,6 @@
 # SwiftUI bush page: implementation plan
 
-Status: ready for implementation; no native app is implemented by this document.
+Status: Gates 1 through 4 complete. Gate 5 simulator review passed; manual device checks remain. [Native setup, screenshots and verification](../../apps/ios/README.md).
 
 Build the approved bush page as a native SwiftUI reader, with the same artwork, words, hiding clue and reveal as the web book. This is the reference implementation for later SwiftUI pages. Keep content portable so Kotlin can consume the same book bundle later.
 
@@ -200,17 +200,17 @@ Use meaningful tests for bundle decoding/asset resolution, coordinate mapping, d
 
 ### Acceptance checklist
 
-- [ ] `npm run assets:check` and `npm run assets:bundle` pass from the repository root.
-- [ ] The native project builds and its content/state/audio tests pass on an available simulator; README records exact commands and simulator/OS used.
-- [ ] Offline launch shows the closed bush without audio. No browser or local development server is required.
-- [ ] Closed/open screenshots match at an ordinary iPad landscape viewport and a compact iPhone landscape viewport. Save native screenshots under `output/ios/review/`, recording scene dimensions and locale for each comparison.
-- [ ] Both coral flowers and all three butterflies remain visible; closed ears peek without exposing the pig's face; the open pig and puddle are unobstructed.
-- [ ] Question stays visible; the answer fits the peach flap back in English and Igbo. No baked English text or unreviewed replacement artwork appears.
-- [ ] Opening, closing, Again, Stop and changing locale behave as specified. Changing locale mid-sentence stops the old queue and closes the page.
-- [ ] Missing Igbo recordings never trigger English speech. With no matching voice, the availability notice and shared oink still work.
+- [x] `npm run assets:check` and `npm run assets:bundle` pass from the repository root.
+- [x] The native project builds and its content/state/audio tests pass on an available simulator; README records exact commands and simulator/OS used.
+- [x] Offline launch shows the closed bush without audio. No browser or local development server is required.
+- [x] Closed/open screenshots match at an ordinary iPad landscape viewport and a compact iPhone landscape viewport. Save native screenshots under `output/ios/review/`, recording scene dimensions and locale for each comparison.
+- [x] Both coral flowers and all three butterflies remain visible; closed ears peek without exposing the pig's face; the open pig and puddle are unobstructed.
+- [x] Question stays visible; the answer fits the peach flap back in English and Igbo. No baked English text or unreviewed replacement artwork appears.
+- [x] Opening, closing, Again, Stop and changing locale behave as specified. Changing locale mid-sentence stops the old queue and closes the page.
+- [x] Missing Igbo recordings never trigger English speech. With no matching voice, the availability notice and shared oink still work.
 - [ ] VoiceOver cannot discover the closed answer; labels/state update; Reduce Motion has no fold or delayed answer.
 - [ ] Portrait prompt, safe areas, larger text reading sheet, backgrounding and audio interruption have been checked. None causes unintended replay.
-- [ ] Handoff states what passed, what is pending, and any temporary font or platform differences. Raster parity is not described as completed vector production.
+- [x] Handoff states what passed, what is pending, and any temporary font or platform differences. Raster parity is not described as completed vector production.
 
 ## 9. Instructions for the next agent
 

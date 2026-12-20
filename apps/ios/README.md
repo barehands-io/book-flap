@@ -1,0 +1,91 @@
+# BookFlap for iPhone and iPad
+
+The app targets iOS/iPadOS 17+. From the repository root, prepare resources
+before the first build and whenever the shared book changes:
+
+```sh
+npm run assets:check
+sh apps/ios/prepare-content.sh
+```
+
+The script runs `npm run assets:bundle` and mirrors the export into
+`output/ios/BookContent/`. Edit `book/`, not either generated directory.
+Open `apps/ios/BookFlap.xcodeproj` and run the BookFlap scheme. No server
+or network connection is needed at runtime. Only regenerate the project
+after source membership or project settings change: update `project.yml`,
+then run `xcodegen generate --spec apps/ios/project.yml` (XcodeGen 2.44.1).
+
+## Clean verification
+
+Tested with Xcode 26.2 on iPhone 17 Pro and iPad Pro 11-inch (M5) simulators, OS 26.2:
+
+```sh
+xcodebuild clean test -project apps/ios/BookFlap.xcodeproj -scheme BookFlap \
+  -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=26.2' \
+  -destination 'platform=iOS Simulator,name=iPad Pro 11-inch (M5),OS=26.2' \
+  -derivedDataPath output/ios/DerivedData -parallel-testing-enabled NO
+diff -qr output/book-bundle output/ios/DerivedData/Build/Products/Debug-iphonesimulator/BookFlap.app/BookContent
+```
+
+Twelve unit tests and three UI tests passed on each device: packaged crops and English audio decoding, Igbo fallback
+and shared effect, missing artwork, invalid crop/hotspot rejection,
+coordinate mapping, static scene rendering with bundled Literata, interrupted
+transitions, fold timing, reveal/reset, playback, cancellation, saved language,
+interruption notifications, sheet disclosure, accessibility audits and backgrounding.
+All 37 packaged files matched the export. XCTest results are under
+`output/ios/DerivedData/Logs/Test/`.
+
+## Gate 2: static previews
+
+Turn a narrow phone sideways. The app bundles [Literata](https://github.com/google/fonts/tree/main/ofl/literata)
+and its [license](BookFlap/Resources/Fonts/OFL.txt).
+
+`testStaticScenes` saves eight native renders as XCTest attachments.
+The [review folder](../../output/ios/review/) contains `en` and `ig` closed/open
+renders at 630 x 300 and 975 x 500, plus the iPhone portrait prompt.
+Compared with the web at those scene sizes: both flowers, three butterflies,
+ear tips and open pig are visible as intended; both answers fit the flap.
+These are scene comparisons, not full-device landscape screenshots.
+
+## Gate 3: interaction
+
+Tap the [bush](../../output/ios/review/gate3-closed.png) to reveal the pig.
+Tap the [answer](../../output/ios/review/gate3-open.png) or Again to reset.
+These iPhone 17 Pro landscape screenshots come from `BushTests`.
+Changing language closes the flap. Reduce Motion skips the fold and fades.
+The reader uses a continuous clock; tests supply elapsed times to verify
+the animation separately from the simulator's frame rate.
+
+## Gate 4: narration and language
+
+[Read to me](../../output/ios/review/gate4-closed.png) plays the current side.
+Opening starts the [reveal and oink](../../output/ios/review/gate4-open.png).
+Stop, closing, switching languages and leaving the reader cancel playback.
+Only the language is saved. Launch is silent and closed.
+
+The simulator had no matching [Igbo voice](../../output/ios/review/gate4-ig-open.png).
+The reader shows the web notice and continues to the shared effect without
+English speech. Igbo wording still needs native-speaker review.
+
+## Gate 5: native review
+
+Read text (Command-T) stops playback and opens the scrollable Literata
+sheet at the system text size. Done or Escape returns to the same side.
+The closed sheet omits the answer. The app does not resume audio on return.
+
+Simulator evidence in [review](../../output/ios/review/), with landscape
+scene sizes measured in screenshot pixels, excluding reader controls:
+
+| Device | English closed / open | Igbo closed / open | Other |
+| --- | --- | --- | --- |
+| iPhone 17 Pro, 1726 x 822 | [Closed](../../output/ios/review/iPhone-closed.png) / [Open](../../output/ios/review/iPhone-open.png) | [Closed](../../output/ios/review/iPhone-ig-closed.png) / [Open](../../output/ios/review/iPhone-ig-open.png) | [Large text](../../output/ios/review/iPhone-large-text.png), [Portrait](../../output/ios/review/iPhone-portrait.png) |
+| iPad Pro 11-inch, 2348 x 1204 | [Closed](../../output/ios/review/iPad-closed.png) / [Open](../../output/ios/review/iPad-open.png) | [Closed](../../output/ios/review/iPad-ig-closed.png) / [Open](../../output/ios/review/iPad-ig-open.png) | [Large text](../../output/ios/review/iPad-large-text.png), [Portrait](../../output/ios/review/iPad-portrait.png) |
+
+XCUITest checked the closed page's hit regions and element descriptions,
+expanded/collapsed values, hidden answers, scrolling at Accessibility XL,
+rotation and return from Home. Reduce Motion and interruption handling were
+tested in the model, not with a physical phone call or the device setting.
+Before sign-off, verify VoiceOver order and announcement timing, keyboard
+navigation, Reduce Motion, sound quality and a real interruption on hardware.
+Read text, Done and native accessibility status strings still need reviewed
+Igbo translations. This milestone uses approved raster panels only.
